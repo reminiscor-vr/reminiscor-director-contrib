@@ -1,0 +1,46 @@
+# A reminiscor-director plugin: several finished audio files mixed into one WAV
+# with ffmpeg, outside any film. No AI. Free, runs on any computer.
+
+[plugin]
+name = "mixer"
+description = "Several audio files mixed into one WAV (levels, offsets, fades, pan), no AI"
+run = "uv"
+entry = "mixer"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 1
+gpu = "none"
+disk_gb = 0.1
+
+[[commands]]
+name = "mix"
+description = "Mix audio files into one stereo WAV, each with its own level, start, cut, fades and pan"
+takes = { tracks = "file:audio[]", mix = "file:json?", seconds = "number?" }
+returns = { audio = "file:audio" }
+
+[[config]]
+name = "sample_rate"
+label = "Sample rate"
+type = "choice"
+choices = ["48000", "44100"]
+default = "48000"
+
+[[config]]
+name = "limiter"
+label = "Limiter at -1 dB"
+type = "bool"
+default = true
+description = "keeps the mix's peaks under -1 dBFS"
+
+[[config]]
+name = "loudness"
+label = "Loudness target"
+type = "text"
+default = "off"
+description = "off, or a LUFS target such as -14 (streaming) or -23 (broadcast)"

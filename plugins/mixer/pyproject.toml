@@ -1,0 +1,23 @@
+[project]
+name = "reminiscor-mixer"
+version = "0.1.0"
+description = "reminiscor-director plugin: several audio files mixed into one WAV, no AI"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.scripts]
+mixer = "mixer.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mixer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
