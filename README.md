@@ -92,7 +92,7 @@ Checked before install, and again before the first run. A computer that lacks so
 | `…[]` | a list of them |
 | `…?` | optional |
 
-The kind of a returned file decides what it becomes in a project with `--project`: `audio` an audio asset, `video` a source, `image` a reference, anything else a document. Each run again makes the next version of that asset.
+The kind of a returned file decides what it becomes in a project with `--project`: `audio` an audio asset, `video` a source, `image` a reference, anything else a document. The asset is named after the plugin and its first input file (`sampler_drums` from `drums.mid`), or `--asset-name <name>`; a run under the same name again is its next version. A command with several file outputs adds each output's name (`<name>_<output>`).
 
 `price` makes a command paid: a [JSONata](https://jsonata.org) formula, as ComfyUI's price badges are, over `{inputs, config}`, where a file input counts as how many files it is. It gives `{"type": "usd", "usd": n}`, `{"type": "range_usd", "min_usd": a, "max_usd": b}` or `{"type": "list_usd", "usd": [...]}`. A paid command runs only after the creator says yes to its Run card, once per yes. Leave `price` out for a free command.
 
