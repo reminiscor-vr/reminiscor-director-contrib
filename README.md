@@ -7,6 +7,7 @@ Each folder under `plugins/` is one plugin.
 | Plugin | What it does |
 |---|---|
 | [sampler](plugins/sampler) | Music from your own samples and a score (MIDI or a JSON pattern), no AI |
+| [ableton](plugins/ableton) | Music for the film in Ableton Live: score to picture, then record it back as a track (Mac, Windows) |
 
 ## Install one
 

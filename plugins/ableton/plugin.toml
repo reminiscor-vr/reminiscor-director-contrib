@@ -1,0 +1,63 @@
+# A reminiscor-director plugin (#175): music for the film made in Ableton Live,
+# then recorded back as an audio asset. Talks to Live through a MIDI Remote
+# Script (ReminiscorDirector, from opendining/ableton-mcp-server, MIT) that
+# `install` puts in Live's User Library. Free.
+
+[plugin]
+name = "ableton"
+description = "Music for the film in Ableton Live: score to picture, then record it back as a track"
+run = "uv"
+entry = "ableton"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib/tree/main/plugins/ableton"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "windows-x64"]   # Live doesn't run on Linux
+ram_gb = 1
+gpu = "none"
+disk_gb = 0.1
+
+[[commands]]
+name = "install"
+description = "Put the Live bridge (a Remote Script) in Live's User Library, with a fresh token; once"
+returns = { report = "text" }
+
+[[commands]]
+name = "status"
+description = "Is Live open and the bridge answering? Live's version, tempo, tracks and locators"
+returns = { report = "text" }
+
+[[commands]]
+name = "prepare"
+description = "The film's sound on a guide track, the cuts as named clips on a track, the tempo"
+takes = { film = "file:video", cues = "text?", tempo = "number?" }
+returns = { report = "text" }
+
+[[commands]]
+name = "exec"
+description = "Run Python in Live on its main thread: tracks, clips, notes, devices (see INSTRUCTIONS.md)"
+takes = { code = "text" }
+returns = { result = "text" }
+
+[[commands]]
+name = "render"
+description = "Record the Arrangement in real time (start..end seconds, without the guide track) into a WAV"
+takes = { start = "number?", end = "number?" }
+returns = { audio = "file:audio" }
+
+[[config]]
+name = "port"
+label = "Bridge port"
+type = "number"
+default = 16620
+description = "the local port the bridge in Live listens on; after a change, run install again and restart Live"
+
+[[config]]
+name = "user_library"
+label = "Live User Library folder"
+type = "text"
+default = ""
+description = "empty: found from Live's settings; else the folder Live shows in Settings → Library"
