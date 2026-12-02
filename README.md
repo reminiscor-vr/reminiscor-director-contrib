@@ -16,6 +16,14 @@ reminiscor-director plugin add reminiscor-vr/reminiscor-director-contrib/plugins
 
 Without `--commit` it takes the latest commit of the default branch; `--commit <id>` pins one (this repo is SHA-256, so commit ids are 64 hex). Nothing of a plugin runs until the creator ticks **Trusted** on its card on the director's plugins page (`http://127.0.0.1:8765/plugins`), and an update asks again.
 
+A creator doesn't type any of this: they ask Claude to add the plugin, and Claude runs `plugin add` and sends them to the page.
+
+- **Update:** the same `plugin add` again. Plugins don't update by themselves; a new commit is a new version, which waits for Trusted again.
+- **Remove:** Delete on its card, or `reminiscor-director plugin remove <name>`.
+- **What's installed:** `reminiscor-director plugin list`.
+
+It needs a reminiscor-director with plugins: `reminiscor-director plugin --help` answers.
+
 ---
 
 # Making a plugin
@@ -201,7 +209,19 @@ reminiscor-director plugin run <name> <command> --<input> <value> --project <p>
 
 ## Adding a plugin to this repo
 
-A PR with a new folder under `plugins/` and a row in the table above. Before it:
+From your folder to everyone's director:
+
+1. **Write and try it locally** (§ Trying it locally): `plugin add ./plugins/<name>`, Trusted, `plugin run`, until it works.
+2. **Open a PR** with the new folder under `plugins/` and a row in the table at the top. This repo is SHA-256: git older than 2.42 can't clone or push it (`fatal: the receiving end does not support this repository's hash algorithm`); on a Mac use Homebrew's git (`brew install git`, then `/opt/homebrew/bin/git`).
+3. **Try it from GitHub before the merge**, at the PR's last commit: GitHub serves any commit of the repo, a branch's too.
+
+   ```bash
+   reminiscor-director plugin add reminiscor-vr/reminiscor-director-contrib/plugins/<name> --commit <commit id>
+   ```
+
+4. **After the merge** anyone installs it without `--commit` (§ Install one), and gets the latest `main`.
+
+Before the PR:
 
 - [ ] `plugin add ./plugins/<name>` passes on a clean data folder, and each command runs through the director on every system in `requires.systems` you claim.
 - [ ] Every command's `returns` matches what the program really writes; an error exits non-zero with a sentence on stderr.
