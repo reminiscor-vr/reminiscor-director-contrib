@@ -7,6 +7,7 @@ Each folder under `plugins/` is one plugin.
 | Plugin | What it does |
 |---|---|
 | [sampler](plugins/sampler) | Music from your own samples and a score (MIDI or a JSON pattern), no AI |
+| [mixer](plugins/mixer) | Several audio files mixed into one WAV, each with its own level, start, cut, fades and pan, no AI |
 
 ## Install one
 
