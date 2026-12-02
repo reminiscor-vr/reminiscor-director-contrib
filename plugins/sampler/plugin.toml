@@ -42,3 +42,12 @@ name = "normalize"
 label = "Normalize to -1 dB"
 type = "bool"
 default = true
+
+# How a score looks on the Canvas: a piano roll in the card of any JSON file
+# with `bpm` and `tracks` (a mixer's mix has no bpm).
+[[views]]
+name = "score"
+title = "Piano roll"
+file = "views/score.html"
+ext = ["json"]
+keys = ["bpm", "tracks"]

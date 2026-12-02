@@ -40,7 +40,7 @@ plugins/<name>/
   workflows/…        optional: ComfyUI workflows in API format
 ```
 
-`plugin.toml` and `INSTRUCTIONS.md` are required. A plugin does at least one thing: a `[[commands]]` entry or a `[comfy]` workflow.
+`plugin.toml` and `INSTRUCTIONS.md` are required. `views/` holds optional Canvas views (§ `[[views]]`). A plugin does at least one thing: a `[[commands]]` entry or a `[comfy]` workflow.
 
 ## plugin.toml
 
@@ -121,6 +121,48 @@ workflows = ["workflows/upscale.json", { file = "workflows/clean.json", name = "
 
 - `nodes`: node packs installed into ComfyUI at the first run after the creator's yes, pinned to a commit. A pack is refused when its Python packages would change any package ComfyUI already has (a dry run of the same `uv pip install` setup does), and a plugin never replaces a pack it didn't install. `name` is its `custom_nodes` folder; default is the repo's name.
 - `workflows`: ComfyUI workflows in API format (ComfyUI: Workflow → Export (API)). `plugin workflow <plugin> <name> --project P` adds one to a project as `<plugin>-<name>`; then it is priced, shown on a Run card and generated like any workflow.
+
+### `[[views]]` (optional): how its files look on the Canvas
+
+A plugin can draw the files it reads in their Canvas cards: the sampler shows a score as a piano roll instead of JSON text.
+
+```toml
+[[views]]
+name = "score"
+title = "Piano roll"
+file = "views/score.html"
+ext = ["json"]
+keys = ["bpm", "tracks"]     # JSON only: the top-level keys a file must have
+```
+
+The view applies to a project file whose extension is in `ext` and, for JSON, whose top-level object has every key in `keys`. Pick keys that only your files have: the mixer's mix has `tracks` too, but no `bpm`. When several plugins' views fit, the first trusted one wins.
+
+The view is one HTML file with its CSS and JavaScript inline. It only gets the file's text and draws it: it runs **sandboxed**, in a frame of its own with no origin, and the policy that does it comes before any line of yours, so the view can't loosen it. What that means when you write one:
+
+- **One file, all inline.** No `<script src>`, no stylesheet, font or image from a URL, no `@import`. Bundle a library into the file if you need one.
+- **No network.** `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` fail, to the internet and to the director alike. The view can't send anything anywhere.
+- **No `eval`.** `eval` and `new Function` throw: a library that compiles code at run time won't work.
+- **Nothing kept.** `localStorage`, `sessionStorage`, `IndexedDB` and cookies throw a `SecurityError`. Zoom, scroll and the like start afresh on every reload.
+- **Read only.** It can't change the file or call the director. It can't reach the Canvas page either, only `postMessage` to it, and the page answers only `reminiscor-view-ready`, with that card's file.
+- **Images and fonts only from `data:` and `blob:`.** Draw on a `<canvas>`, use SVG, or make images in the view itself.
+- **No `<audio>` or `<video>`.** Media elements can't load, not even a `blob:` URL. The Web Audio API (`AudioContext`, oscillators) does run.
+- **No popups, dialogs, forms or workers.** `window.open` gives `null`, `alert`/`confirm`/`prompt` do nothing, forms don't submit, a link can't open a window or leave the card, `new Worker` fails.
+- **Text only.** The file comes as text: a view suits JSON, TOML, YAML, CSV and other text, not binary files.
+
+The protocol, both ways by `postMessage`:
+
+```js
+// the view, once loaded:
+parent.postMessage({type: "reminiscor-view-ready"}, "*");
+// the page answers with the card's file:
+window.addEventListener("message", (e) => {
+  if (e.source !== parent || e.data?.type !== "reminiscor-view-file") return;
+  const {name, text, error} = e.data;   // text: the file as text; error when it couldn't be read
+  draw(JSON.parse(text));
+});
+```
+
+It is shown only while the plugin is trusted, in a frame about 240 px high and as wide as the card: scroll inside it for more. Follow `prefers-color-scheme` for dark mode. To try it, open the project's Canvas after `plugin add` and Trusted; after a change, `plugin add` again and Trusted again, then reload the Canvas.
 
 ## How a command runs
 

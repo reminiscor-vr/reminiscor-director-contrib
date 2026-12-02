@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- The sampler's score as a piano roll, a reminiscor-director plugin view.
+     Runs sandboxed in a Canvas card: no network. It asks the page for the
+     file ({type: "reminiscor-view-ready"}) and draws the JSON score it gets
+     back ({type: "reminiscor-view-file", name, text}). -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #fbfaf7; --fg: #24211c; --muted: #8a8478; --grid: #ece8df; --bar: #d4cebf; --lane: #f4f1ea;
+          color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1b19; --fg: #ece8df; --muted: #8f897d; --grid: #2a2825; --bar: #3d3a35; --lane: #232220; }
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font: 11px/1.3 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  header { display: flex; gap: 8px; align-items: center; padding: 4px 6px; height: 20px; white-space: nowrap; overflow: hidden; }
+  header .sp { flex: 1; }
+  header .legend span { display: inline-flex; align-items: center; gap: 3px; margin-right: 6px; }
+  header .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  header button { font: inherit; padding: 0 6px; border: 1px solid var(--bar); background: transparent; color: var(--fg);
+                  border-radius: 4px; cursor: pointer; }
+  #roll { position: absolute; top: 28px; left: 0; right: 0; bottom: 0; overflow: auto; }
+  canvas { display: block; }
+  .msg { padding: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><b id="title">score</b><span id="facts" class="muted"></span><span class="legend" id="legend"></span><span class="sp"></span>
+  <button id="out" title="zoom out">−</button><button id="in" title="zoom in">+</button></header>
+<div id="roll"><div class="msg">waiting for the score…</div></div>
+<script>
+"use strict";
+const COLORS = ["#c8553d", "#2f7f8a", "#d49a2a", "#6a5acd", "#4f8a3a", "#b5487a", "#3b6fb6", "#8a6a3a"];
+const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+const LABEL_W = 70, LANE_H = 14, NOTE_H = 6, BAR_H = 14;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const noteName = (p) => NAMES[((p % 12) + 12) % 12] + (Math.floor(p / 12) - 1);
+let score = null, pxPerBeat = 12;
+
+// The tracks as the sampler reads them (src/sampler/score.py): a steps track
+// is hits on a lane; a notes track is notes on pitch rows.
+function parse(s) {
+  const tracks = (s.tracks || []).map((t, i) => {
+    const color = COLORS[i % COLORS.length];
+    if (t.steps !== undefined) {
+      const step = Number(t.step || 0.25);
+      const chars = [...String(t.steps)].filter((c) => !/\s/.test(c) && c !== "|");
+      const hits = [];
+      chars.forEach((c, n) => { if (c === "x" || c === "X") hits.push({ beat: n * step, len: step, accent: c === "X" }); });
+      return { kind: "steps", name: t.sample, color, hits, end: chars.length * step };
+    }
+    const notes = (t.notes || []).map((n) => ({ beat: Number(n.beat || 0), len: Number(n.beats || 0.25),
+      pitch: n.pitch === undefined ? null : Number(n.pitch), vel: Number(n.velocity || 100) }));
+    return { kind: "notes", name: t.sample, color, notes,
+             end: Math.max(0, ...notes.map((n) => n.beat + n.len)) };
+  });
+  const pattern = Number(s.beats || 0) || Math.max(0, ...tracks.map((t) => t.end));
+  const loops = Math.max(1, parseInt(s.loop || 1, 10));
+  const pitched = tracks.flatMap((t) => t.kind === "notes" ? t.notes.map((n) => n.pitch).filter((p) => p !== null) : []);
+  const lo = pitched.length ? Math.min(...pitched) : 60, hi = pitched.length ? Math.max(...pitched) : 60;
+  return { bpm: Number(s.bpm || 120), tracks, pattern, loops, lo, hi, hasNotes: tracks.some((t) => t.kind === "notes") };
+}
+
+function draw() {
+  if (!score) return;
+  const { tracks, pattern, loops, lo, hi, bpm, hasNotes } = score;
+  const total = pattern * loops;
+  const lanes = tracks.filter((t) => t.kind === "steps");
+  const rows = hasNotes ? hi - lo + 1 : 0;
+  const W = LABEL_W + Math.ceil(total * pxPerBeat) + 8;
+  const H = BAR_H + lanes.length * LANE_H + (rows ? 6 + rows * NOTE_H : 0) + 4;
+  const roll = document.getElementById("roll");
+  const keep = roll.scrollLeft / Math.max(1, roll.scrollWidth);
+  roll.innerHTML = "";
+  const cv = document.createElement("canvas");
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.min(32000, W * dpr); cv.height = H * dpr;
+  cv.style.width = (cv.width / dpr) + "px"; cv.style.height = H + "px";
+  roll.appendChild(cv);
+  const g = cv.getContext("2d");
+  g.scale(dpr, dpr);
+  const x = (beat) => LABEL_W + beat * pxPerBeat;
+  // lanes' and rows' backgrounds
+  g.fillStyle = css("--lane");
+  lanes.forEach((_, i) => { if (i % 2 === 0) g.fillRect(LABEL_W, BAR_H + i * LANE_H, W, LANE_H); });
+  const rollTop = BAR_H + lanes.length * LANE_H + (rows ? 6 : 0);
+  for (let p = lo; p <= hi && rows; p++) {
+    if ([1, 3, 6, 8, 10].includes(((p % 12) + 12) % 12)) g.fillRect(LABEL_W, rollTop + (hi - p) * NOTE_H, W, NOTE_H);
+  }
+  // beats and bars, a loop's start stronger
+  for (let b = 0; b <= total; b++) {
+    const bar = b % 4 === 0;
+    if (!bar && pxPerBeat < 6) continue;
+    g.fillStyle = b % pattern === 0 && b > 0 && loops > 1 ? css("--muted") : bar ? css("--bar") : css("--grid");
+    g.fillRect(Math.round(x(b)), BAR_H, 1, H - BAR_H);
+    if (bar && (pxPerBeat * 4 >= 22 || (b / 4) % 4 === 0)) {
+      g.fillStyle = css("--muted"); g.font = "10px ui-sans-serif, system-ui"; g.fillText(String(b / 4 + 1), x(b) + 2, 10);
+    }
+  }
+  // what plays: every loop, the copies after the first a little fainter
+  for (let k = 0; k < loops; k++) {
+    const off = k * pattern;
+    g.globalAlpha = k === 0 ? 1 : 0.7;
+    lanes.forEach((t, i) => {
+      g.fillStyle = t.color;
+      const y = BAR_H + i * LANE_H;
+      for (const h of t.hits) {
+        const w = Math.max(2, h.len * pxPerBeat - 1), hh = h.accent ? LANE_H - 2 : LANE_H - 6;
+        g.fillRect(x(h.beat + off), y + (LANE_H - hh) / 2, w, hh);
+      }
+    });
+    tracks.filter((t) => t.kind === "notes").forEach((t) => {
+      for (const n of t.notes) {
+        const p = n.pitch === null ? lo : n.pitch;
+        g.fillStyle = t.color;
+        g.globalAlpha = (k === 0 ? 1 : 0.7) * (0.45 + 0.55 * Math.min(1, n.vel / 127));
+        g.fillRect(x(n.beat + off), rollTop + (hi - p) * NOTE_H + 0.5, Math.max(2, n.len * pxPerBeat - 1), NOTE_H - 1);
+      }
+    });
+  }
+  g.globalAlpha = 1;
+  // the labels, over a band that stays put as the roll scrolls (drawn at the canvas's left; see onscroll)
+  const labels = () => {
+    const sx = roll.scrollLeft;
+    g.fillStyle = css("--bg"); g.fillRect(sx, 0, LABEL_W, H);
+    g.fillStyle = css("--fg"); g.font = "10px ui-sans-serif, system-ui";
+    lanes.forEach((t, i) => g.fillText(String(t.name).slice(0, 11), sx + 4, BAR_H + i * LANE_H + 10));
+    for (let p = lo; p <= hi && rows; p++) {
+      if (p % 12 === 0 || p === lo || p === hi || rows <= 16) {
+        g.fillStyle = p % 12 === 0 ? css("--fg") : css("--muted");
+        g.fillText(noteName(p), sx + 4, rollTop + (hi - p) * NOTE_H + NOTE_H);
+      }
+    }
+  };
+  labels();
+  roll.onscroll = () => { draw.pending || (draw.pending = requestAnimationFrame(() => { draw.pending = 0; draw(); })); };
+  roll.scrollLeft = keep * roll.scrollWidth;
+  if (roll.scrollLeft) labels();
+  // header
+  const secs = total * 60 / bpm;
+  document.getElementById("facts").textContent =
+    `${bpm} BPM · ${(total / 4).toFixed(total % 4 ? 1 : 0)} bars · ${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, "0")}`
+    + (loops > 1 ? ` · ×${loops}` : "");
+  const legend = document.getElementById("legend");
+  legend.innerHTML = "";
+  for (const t of tracks) {
+    const s = document.createElement("span"), i = document.createElement("i");
+    i.style.background = t.color; s.append(i, document.createTextNode(t.name)); legend.append(s);
+  }
+}
+
+function zoom(f) { pxPerBeat = Math.max(1.5, Math.min(64, pxPerBeat * f)); draw(); }
+document.getElementById("in").onclick = () => zoom(1.5);
+document.getElementById("out").onclick = () => zoom(1 / 1.5);
+document.getElementById("roll").addEventListener("wheel", (e) => {
+  if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2); }
+}, { passive: false });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+window.addEventListener("message", (e) => {
+  if (e.source !== parent || e.data?.type !== "reminiscor-view-file") return;
+  const roll = document.getElementById("roll");
+  if (e.data.error || e.data.text == null) { roll.innerHTML = `<div class="msg">couldn't read the file: ${e.data.error || "empty"}</div>`; return; }
+  try {
+    score = parse(JSON.parse(e.data.text));
+  } catch (err) {
+    roll.innerHTML = '<div class="msg">this file is no sampler score</div>'; return;
+  }
+  // a long score starts zoomed out to show about the first 16 bars
+  const total = score.pattern * score.loops;
+  pxPerBeat = Math.max(1.5, Math.min(24, (innerWidth - LABEL_W) / Math.min(total || 16, 64)));
+  draw();
+});
+parent.postMessage({ type: "reminiscor-view-ready" }, "*");
+</script>
+</body>
+</html>
