@@ -71,12 +71,19 @@ result = clip.name
 - Read the set: `[(t.name, [(c.name, c.start_time, c.end_time) for c in t.arrangement_clips]) for t in song.tracks]`.
 - The cuts: `[(c.name, c.start_time) for c in find_track("Film cuts").arrangement_clips]` (in beats).
 - Loading: `load_to(track, browser.instruments | browser.drums | browser.sounds | browser.audio_effects, "<name>")`. Put `time.sleep(0.3)` between two loads in one call, or loads silently fail.
-- Mixer: `track.mixer_device.volume.value` (0–1, 0.85 ≈ 0 dB), `.panning.value` (−1…1).
+- Swap an instrument: `track.delete_device(0)`, then `load_to(...)`; the new one goes first, the effects after it stay.
+- Device parameters are numbers, often 0–1 whatever the knob shows. Read the real unit with `p.str_for_value(v)` and search for the value that gives the one you want; quantized ones list their choices in `p.value_items` (set the index).
+- Mixer: `track.mixer_device.volume.value` (0–1, 0.85 = 0 dB; find a dB with `str_for_value`), `.panning.value` (−1…1). The fader comes after the devices: turning a distorted track down keeps its distortion.
+- Levels while playing: `track.output_meter_level` (0–1, Live's meter scale), `song.master_track.output_meter_level`. For a real measure, `render` a part and check it with ffmpeg.
+- Sidechain (a ducking "pump"): a Compressor's `input_routing_type` from `available_input_routing_types` by `display_name` (the kick track), and its `S/C On` parameter. Release shorter than a beat, or the pump comes and goes.
+- Automation can't be written into an Arrangement clip (`create_automation_envelope` refuses). Build a Session copy instead: `slot.create_clip(len)`, copy the notes, `env = clip.create_automation_envelope(param)`, `env.insert_step(start, length, value)` per step, then `track.duplicate_clip_to_arrangement(clip, start)` (replaces what's there) and `slot.delete_clip()`.
+- Arrangement notes: `clip.get_notes_extended(0, 128, 0.0, clip.length)`, change `.pitch`/`.velocity`/`.duration` and `clip.apply_note_modifications(notes)`; `clip.remove_notes_by_id([...])`.
 - A call has 12 s on Live's main thread. Split long work into several calls.
 - Stopped, Live ignores `song.current_song_time = x`: set the start marker, `song.start_time = x`, then `song.start_playing()`. While playing, `current_song_time` jumps.
 - Use `find_track(name)`, not indexes: indexes shift when tracks are added or removed.
 - Multi-line code that fails halfway has done its first half. `song.undo()` takes back one step.
 - Tell the creator what you put in the set; it's their set. Don't delete their tracks or clips unless they ask.
+- The creator may work in Live at the same time: read the set again (devices, faders, mutes) before each change and keep what they changed. Muting is undone with one click; prefer it to deleting.
 
 ## Settings (`plugin config ableton`)
 
@@ -87,7 +94,7 @@ result = clip.name
 
 - **Live closed, or the control surface not chosen**: every command but `install` stops with a sentence saying which. Ask the creator; you can't open Live or choose it for them.
 - **"Live refused the token"**: Live is running an older bridge. Ask the creator to restart Live.
-- `render` records what Live plays: everything not muted, live. Solo'd tracks, a count-in (Settings → Record) or an audio device that is off show up in the result. The creator shouldn't touch Live while it records; pressing Stop ends the render with an error.
+- `render` records what Live plays: everything not muted, live. Solo'd tracks or an audio device that is off show up in the result; a count-in (Settings → Record) only delays it. The creator shouldn't touch Live while it records; pressing Stop ends the render with an error.
 - The guide is unwarped audio; tempo automation in the set would move the music against it. Keep one tempo, or tell the creator.
 - `render` returns 24-bit WAV at Live's sample rate. Check it with `project loudness` before the final render.
 - Anything `exec` runs is real Python in Live with the creator's files in reach: only run code you wrote for this set.
