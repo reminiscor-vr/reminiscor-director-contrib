@@ -1,0 +1,44 @@
+# A reminiscor-director plugin (#175): music from your own samples and a score
+# (MIDI or a JSON pattern), no AI. Free, runs on any computer.
+
+[plugin]
+name = "sampler"
+description = "Music from your own samples and a score (MIDI or a JSON pattern), no AI"
+run = "uv"
+entry = "sampler"
+
+[plugin.meta]
+license = "Apache-2.0"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 1
+gpu = "none"
+disk_gb = 0.2
+
+[[commands]]
+name = "render"
+description = "Play a score with your samples into one WAV: a drum pattern, a MIDI file, or a melody on one sample"
+takes = { score = "file:midi|json", samples = "file:audio[]", map = "text?", tempo = "number?", seconds = "number?" }
+returns = { audio = "file:audio" }
+
+[[config]]
+name = "root_note"
+label = "Root note of a melodic sample"
+type = "number"
+default = 60
+description = "the MIDI note a sample plays at its own pitch (60 = middle C)"
+
+[[config]]
+name = "sample_rate"
+label = "Sample rate"
+type = "choice"
+choices = ["48000", "44100"]
+default = "48000"
+
+[[config]]
+name = "normalize"
+label = "Normalize to -1 dB"
+type = "bool"
+default = true

@@ -1,0 +1,17 @@
+[project]
+name = "reminiscor-sampler"
+version = "0.1.0"
+description = "reminiscor-director plugin: music from samples and a score, no AI"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["mido>=1.3", "numpy>=1.26"]
+
+[project.scripts]
+sampler = "sampler.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sampler"]
