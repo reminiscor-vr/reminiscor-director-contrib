@@ -140,12 +140,12 @@ The view is one HTML file with its CSS and JavaScript inline. It only gets the f
 
 - **One file, all inline.** No `<script src>`, no stylesheet, font or image from a URL, no `@import`. Bundle a library into the file if you need one.
 - **No network.** `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` fail, to the internet and to the director alike. The view can't send anything anywhere.
-- **No `eval`.** `eval`, `new Function` and string timers throw: a library that compiles code at run time won't work.
+- **No `eval`.** `eval` and `new Function` throw: a library that compiles code at run time won't work.
 - **Nothing kept.** `localStorage`, `sessionStorage`, `IndexedDB` and cookies throw a `SecurityError`. Zoom, scroll and the like start afresh on every reload.
 - **Read only.** It can't change the file or call the director. It can't reach the Canvas page either, only `postMessage` to it, and the page answers only `reminiscor-view-ready`, with that card's file.
 - **Images and fonts only from `data:` and `blob:`.** Draw on a `<canvas>`, use SVG, or make images in the view itself.
 - **No `<audio>` or `<video>`.** Media elements can't load, not even a `blob:` URL. The Web Audio API (`AudioContext`, oscillators) does run.
-- **No popups, dialogs, forms or workers.** `window.open` gives `null`, `alert`/`confirm`/`prompt` do nothing, forms don't submit, links don't open, `new Worker` fails.
+- **No popups, dialogs, forms or workers.** `window.open` gives `null`, `alert`/`confirm`/`prompt` do nothing, forms don't submit, a link can't open a window or leave the card, `new Worker` fails.
 - **Text only.** The file comes as text: a view suits JSON, TOML, YAML, CSV and other text, not binary files.
 
 The protocol, both ways by `postMessage`:
