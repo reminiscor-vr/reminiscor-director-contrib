@@ -279,7 +279,7 @@ if end is None:
         end = max(ends) * spb if ends else None
 if not end or end <= P["start"]:
     raise ValueError("nothing to render: the Arrangement is empty before the end; give --end in seconds")
-state = {"metronome": song.metronome, "loop": song.loop, "time": song.current_song_time,
+state = {"metronome": song.metronome, "loop": song.loop, "start_time": song.start_time,
          "guide_mute": guide.mute if guide else None,
          "armed": [t.name for t in song.tracks if t.can_be_armed and t.arm]}
 routes = []
@@ -301,18 +301,19 @@ r.input_routing_type = routes[0]
 r.current_monitoring_state = 2
 r.arm = True
 song.back_to_arranger = False
-song.current_song_time = P["start"] / spb
+song.start_time = P["start"] / spb
 result = {"state": state, "end": end, "spb": spb}
 """
 
-# a separate call: Live moves the playhead between calls, not within one
-RENDER_GO = "song.record_mode = True\nsong.continue_playing()\nresult = song.current_song_time"
+# Stopped, Live ignores song.current_song_time: start_playing() and continue_playing() start from the
+# start marker (song.start_time) or the last stop. So render sets start_time, then plays in a second call.
+RENDER_GO = "song.record_mode = True\nsong.start_playing()\nresult = True"
 
 RENDER_STOP = "song.stop_playing()\nsong.record_mode = False\nresult = True"
 
 RENDER_FILE = r"""
 r = find_track(P["render"])
-result = [c.file_path for c in r.arrangement_clips] if r else None
+result = [(c.file_path, c.start_time) for c in r.arrangement_clips] if r else None
 """
 
 RENDER_RESTORE = r"""
@@ -330,7 +331,7 @@ if g and S["guide_mute"] is not None:
 for t in song.tracks:
     if t.name in S["armed"] and t.can_be_armed:
         t.arm = True
-song.current_song_time = S["time"]
+song.start_time = S["start_time"]
 result = True
 """
 
@@ -363,9 +364,14 @@ def render(inputs: dict, config: dict, out: Path) -> dict:
             deadline = time.time() + seconds * 1.5 + 30
             began = time.time()
             while True:
-                now = b.run("(song.is_playing, song.current_song_time)")
-                playing, beat = now
-                if beat * spb >= end + TAIL:
+                # a count-in (Settings → Record; read-only from the API) isn't playing yet
+                playing, beat, counting = b.run(
+                    "(song.is_playing, song.current_song_time, getattr(song, 'is_counting_in', False))")
+                if counting:
+                    began = time.time()
+                    time.sleep(0.25)
+                    continue
+                if playing and beat * spb >= end + TAIL:
                     break
                 if not playing and time.time() - began > 2:
                     raise BridgeError("playback stopped before the end (did someone press Stop in Live?)")
@@ -381,12 +387,15 @@ def render(inputs: dict, config: dict, out: Path) -> dict:
                 time.sleep(0.25)
             if not files:
                 raise BridgeError("Live recorded nothing: is an audio device chosen in Settings → Audio?")
-            rec = Path(files[0])
+            rec, at = Path(files[0][0]), float(files[0][1]) * spb
             settle(rec)
+            lead = start - at  # > 0: the recording began early; < 0: late, pad with silence
             dst = out / "ableton.wav"
             ff = shutil.which("ffmpeg")
             if ff:
-                done = subprocess.run([ff, "-y", "-v", "error", "-i", str(rec), "-t", f"{seconds:.3f}",
+                align = ["-ss", f"{lead:.4f}"] if lead > 0 else \
+                    ["-af", f"adelay={-lead * 1000:.1f}:all=1"] if lead < 0 else []
+                done = subprocess.run([ff, "-y", "-v", "error", "-i", str(rec), *align, "-t", f"{seconds:.3f}",
                                        "-c:a", "pcm_s24le", str(dst)], capture_output=True, text=True)
                 if done.returncode != 0:
                     raise BridgeError(f"could not convert the recording: {done.stderr.strip()[-300:]}")
@@ -398,6 +407,7 @@ def render(inputs: dict, config: dict, out: Path) -> dict:
                 b.run(code(RENDER_RESTORE, state=state, guide=GUIDE, render=RENDER))
             except BridgeError as e:
                 log(f"could not put the set back as it was: {e}")
+    log(f"the recording began {abs(lead):.3f} s {'before' if lead >= 0 else 'after'} {start:g} s; aligned")
     note = (f"Recorded {start:g}–{end:g} s ({seconds:.1f} s) of the Arrangement from Live's master, without "
             f"\"{GUIDE}\". It starts at {start:g} s of the film: place it there on the timeline.")
     return {"outputs": {"audio": dst.name}, "note": note}

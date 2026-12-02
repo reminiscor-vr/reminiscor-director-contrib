@@ -73,7 +73,7 @@ result = clip.name
 - Loading: `load_to(track, browser.instruments | browser.drums | browser.sounds | browser.audio_effects, "<name>")`. Put `time.sleep(0.3)` between two loads in one call, or loads silently fail.
 - Mixer: `track.mixer_device.volume.value` (0–1, 0.85 ≈ 0 dB), `.panning.value` (−1…1).
 - A call has 12 s on Live's main thread. Split long work into several calls.
-- Within one call Live doesn't move the playhead: `song.current_song_time = x` shows up only in the next call.
+- Stopped, Live ignores `song.current_song_time = x`: set the start marker, `song.start_time = x`, then `song.start_playing()`. While playing, `current_song_time` jumps.
 - Use `find_track(name)`, not indexes: indexes shift when tracks are added or removed.
 - Multi-line code that fails halfway has done its first half. `song.undo()` takes back one step.
 - Tell the creator what you put in the set; it's their set. Don't delete their tracks or clips unless they ask.
