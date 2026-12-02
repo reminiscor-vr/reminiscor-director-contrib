@@ -212,7 +212,7 @@ reminiscor-director plugin run <name> <command> --<input> <value> --project <p>
 From your folder to everyone's director:
 
 1. **Write and try it locally** (§ Trying it locally): `plugin add ./plugins/<name>`, Trusted, `plugin run`, until it works.
-2. **Open a PR** with the new folder under `plugins/` and a row in the table at the top. This repo is SHA-256: git older than 2.42 can't clone or push it (`fatal: the receiving end does not support this repository's hash algorithm`); on a Mac use Homebrew's git (`brew install git`, then `/opt/homebrew/bin/git`).
+2. **Open a PR** with the new folder under `plugins/` and a row in the table at the top.
 3. **Try it from GitHub before the merge**, at the PR's last commit: GitHub serves any commit of the repo, a branch's too.
 
    ```bash
