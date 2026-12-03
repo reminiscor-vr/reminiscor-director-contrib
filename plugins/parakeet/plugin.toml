@@ -26,6 +26,13 @@ description = "Speech in a video or sound file as a transcript JSON: segments an
 takes = { media = "file:video|audio", language = "text?" }
 returns = { transcript = "file:json", seconds = "number", segments = "number" }
 
+[[views]]
+name = "transcript"
+title = "Speech at a glance"
+file = "views/transcript.html"
+ext = ["json"]
+keys = ["segments", "dropped", "model"]
+
 [[commands]]
 name = "find"
 description = "Where a phrase is said in a transcript: each place as IN-OUT seconds, ready for project cut --stretches"
