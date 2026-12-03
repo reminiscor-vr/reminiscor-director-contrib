@@ -29,6 +29,8 @@ It needs a reminiscor-director with plugins: `reminiscor-director plugin --help`
 
 # Making a plugin
 
+A plugin is a program with a described JSON input and output, ComfyUI node packs and workflows, or both, plus `INSTRUCTIONS.md` for Claude. It may also bring cards for the Canvas, views that draw its files, themes and the rules of the model its workflow runs. Some come with the program itself (`check`, `video-ops`, `music`, `finishing`); they follow the same rules, and `reminiscor-director plugin list` shows them.
+
 ## The folder
 
 ```
@@ -37,10 +39,13 @@ plugins/<name>/
   INSTRUCTIONS.md    for Claude: when to use it and how
   pyproject.toml     for run = "uv": a Python project with a console script
   src/<name>/…       its code
-  workflows/…        optional: ComfyUI workflows in API format
+  workflows/…        optional: ComfyUI workflows in API format, with test/ and parms/ beside them
+  views/…            optional: Canvas views, one HTML file each
+  models/…           optional: model files, in the program's workflows/models/ format
+  themes/…           optional: CSS themes
 ```
 
-`plugin.toml` and `INSTRUCTIONS.md` are required. `views/` holds optional Canvas views (§ `[[views]]`). A plugin does at least one thing: a `[[commands]]` entry or a `[comfy]` workflow.
+`plugin.toml` and `INSTRUCTIONS.md` are required. A plugin does at least one thing: a `[[commands]]` entry or a `[comfy]` workflow.
 
 ## plugin.toml
 
@@ -58,7 +63,7 @@ license = "Apache-2.0"
 homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
 
 [requires]
-plugin_api = 1                         # the protocol below; the program refuses another
+plugin_api = 1                         # 1, or 2 when it uses [[records]] / makes
 systems = ["mac-arm64", "linux-x64", "windows-x64"]
 ram_gb = 1
 gpu = "none"                           # none, any, nvidia, apple
@@ -72,6 +77,7 @@ description = "Play a score with your samples into one WAV"
 takes = { score = "file:midi|json", samples = "file:audio[]", tempo = "number?" }
 returns = { audio = "file:audio" }
 # price = "{'type': 'usd', 'usd': 0.05 * inputs.samples}"   # only for a paid command
+# makes = ["note"]                    # plugin_api 2: the record kinds its answer may carry
 
 [[config]]
 name = "root_note"
@@ -90,6 +96,8 @@ description = "the MIDI note a sample plays at its own pitch"
 
 Checked before install, and again before the first run. A computer that lacks something gets a refusal that says what. All keys are optional; `systems` defaults to all three.
 
+`plugin_api` is the protocol the plugin is spoken to in (§ How a command runs). The program speaks 1 and 2 and refuses any other at `add`. 1: files, texts and numbers in and out. 2: also records (`[[records]]`, `makes`); a manifest that uses them must say 2. A version 1 plugin runs unchanged.
+
 ### `[[commands]]`
 
 `takes` and `returns` map a name to a type:
@@ -101,13 +109,17 @@ Checked before install, and again before the first run. A computer that lacks so
 | `…[]` | a list of them |
 | `…?` | optional |
 
-The kind of a returned file decides what it becomes in a project with `--project`: `audio` an audio asset, `video` a source, `image` a reference, anything else a document. The asset is named after the plugin and its first input file (`sampler_drums` from `drums.mid`), or `--asset-name <name>`; a run under the same name again is its next version. A command with several file outputs adds each output's name (`<name>_<output>`).
+The kind of a returned file decides what it becomes in a project with `--project`: `audio` an audio asset, `video` a source, `image` a reference, anything else a document. The asset is named after the plugin and its first input file (`sampler_drums` from `drums.mid`), or `--asset-name <name>`; a run under the same name again is its next version. A command with several file outputs adds each output's name (`<name>_<output>`). With `--take <shot>` each video it returns becomes that shot's next take (one off the project's ratio is taken with a warning); a sound stays an audio asset.
 
-`price` makes a command paid: a [JSONata](https://jsonata.org) formula, as ComfyUI's price badges are, over `{inputs, config}`, where a file input counts as how many files it is. It gives `{"type": "usd", "usd": n}`, `{"type": "range_usd", "min_usd": a, "max_usd": b}` or `{"type": "list_usd", "usd": [...]}`. A paid command runs only after the creator says yes to its Run card, once per yes. Leave `price` out for a free command.
+A file input, with `--project`, may be anything the director knows, not only a path: `asset:drums`, `take:3/2`, `frame:2/1`, `panel:g12#4`, `render:r7`, or a name the creator gave. The plugin gets each as a file; the asset the run makes records the plugin, command, settings and every input, and the Canvas draws a line from each input to it.
+
+`price` makes a command paid: a [JSONata](https://jsonata.org) formula, as ComfyUI's price badges are, over `{inputs, config}`, where a file input counts as how many files it is. It gives `{"type": "usd", "usd": n}`, `{"type": "range_usd", "min_usd": a, "max_usd": b}` or `{"type": "list_usd", "usd": [...]}`. A paid command runs only after the creator says yes to its Run card, once per yes: the run claims its id before the program starts, so a failed paid run has used its yes too. Leave `price` out for a free command. With `--project` a paid run is a line of the project's spend: the `usd` its answer gives (§ How a command runs), else the price.
+
+`makes` (plugin API 2) lists the record kinds its answer may carry, each a `[[records]]` kind. A command that makes records needs `--project`, and may return no files at all.
 
 ### `[[config]]`
 
-Settings the creator sets on the plugins page, or Claude with `plugin config <name> key=value`. `name` is lowercase letters, digits and `_`. Types: `text`, `number`, `bool`, `choice` (with `choices = [...]`), `file`, `secret`. `required = true` stops runs until it's set.
+Settings the creator sets on the plugins page, or Claude with `plugin config <name> key=value`. `name` is lowercase letters, digits and `_`. Types: `text`, `number`, `bool`, `choice` (with `choices = [...]`), `file`, `secret`. `required = true` stops runs until it's set. Settings survive updates of the plugin.
 
 A `secret` (the plugin's own API key) is typed only on the page, never in chat, and reaches the program only as the environment variable `PLUGIN_<NAME>` (`token` → `PLUGIN_TOKEN`). It has no default.
 
@@ -119,8 +131,24 @@ nodes = [{ repo = "owner/ComfyUI-SomeNodes", commit = "<full commit id>", name =
 workflows = ["workflows/upscale.json", { file = "workflows/clean.json", name = "clean", description = "…" }]
 ```
 
+or, a workflow per table:
+
+```toml
+[[comfy.workflows]]
+file = "workflows/upscale_pruna.json"
+name = "upscale_pruna"
+description = "one video upscaled to 1080p at 30 fps (PARM_VIDEO_0), as a take in mode reference"
+serves = { kinds = ["take"], modes = ["reference"] }
+```
+
 - `nodes`: node packs installed into ComfyUI at the first run after the creator's yes, pinned to a commit. A pack is refused when its Python packages would change any package ComfyUI already has (a dry run of the same `uv pip install` setup does), and a plugin never replaces a pack it didn't install. `name` is its `custom_nodes` folder; default is the repo's name.
-- `workflows`: ComfyUI workflows in API format (ComfyUI: Workflow → Export (API)). `plugin workflow <plugin> <name> --project P` adds one to a project as `<plugin>-<name>`; then it is priced, shown on a Run card and generated like any workflow.
+- `workflows`: ComfyUI workflows in API format (ComfyUI: Workflow → Export (API)). An entry takes `file`, `name`, `description`, `serves`. `plugin workflow <plugin> <name> --project P` adds one to a project as `<plugin>-<name>`; then it is priced, shown on a Run card and generated like any workflow.
+- `serves`: what the workflow makes, in the keys of `[serves]` in the program's own workflow library (`workflows/parms/*.toml` next to the executable): `kinds` (`grid`, `frame`, `take`, `sheet`, `plate`, `track`), `modes` for a take (`text`, `reference`, `first-last frame`, `swap`, `edit`, `extend`), `task_type` (a mode = its task type), `sized`. A plugin's workflow is never a default, but where a kind and mode have no default Claude is shown the trusted plugins' workflows that serve it. Without `serves` it is still usable, by name.
+- Next to a workflow, in the library's layout and both optional: its free test twin `test/<same file name>` (used while testing, instead of the paid one) and its param spec `parms/<stem>.toml` (the library's format, without `[serves]`, which goes on the entry). Without a spec its params are read from ComfyUI as any project workflow's.
+
+### `models/` (optional): a model's rules
+
+When a workflow runs a partner model the director has no file for, its runs get a "rules not declared" warning and only the director's own checks. A model file in the plugin's `models/`, in the format of the program's `workflows/models/*.toml` (`name`, `[recognise]`, `[checks]`, `[limits]`, `[advice]`, an image model's `[size]`), gives its runs that model's rules. Files are checked at `add`; a bad one is a bad manifest. They count only while the plugin is trusted, and after the library's: the program's own file for a model wins.
 
 ### `[[views]]` (optional): how its files look on the Canvas
 
@@ -135,7 +163,7 @@ ext = ["json"]
 keys = ["bpm", "tracks"]     # JSON only: the top-level keys a file must have
 ```
 
-The view applies to a project file whose extension is in `ext` and, for JSON, whose top-level object has every key in `keys`. Pick keys that only your files have: the mixer's mix has `tracks` too, but no `bpm`. When several plugins' views fit, the first trusted one wins.
+The view applies to a project file whose extension is in `ext` and, for JSON, whose top-level object has every key in `keys`. Pick keys that only your files have: the mixer's mix has `tracks` too, but no `bpm`. When several plugins' views fit, the first trusted one wins. A view without `ext` applies to no file: it is a record kind's own view (§ `[[records]]`).
 
 The view is one HTML file with its CSS and JavaScript inline. It only gets the file's text and draws it: it runs **sandboxed**, in a frame of its own with no origin, and the policy that does it comes before any line of yours, so the view can't loosen it. What that means when you write one:
 
@@ -143,11 +171,11 @@ The view is one HTML file with its CSS and JavaScript inline. It only gets the f
 - **No network.** `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` fail, to the internet and to the director alike. The view can't send anything anywhere.
 - **No `eval`.** `eval` and `new Function` throw: a library that compiles code at run time won't work.
 - **Nothing kept.** `localStorage`, `sessionStorage`, `IndexedDB` and cookies throw a `SecurityError`. Zoom, scroll and the like start afresh on every reload.
-- **Read only.** It can't change the file or call the director. It can't reach the Canvas page either, only `postMessage` to it, and the page answers only `reminiscor-view-ready`, with that card's file.
+- **Read only.** It can't change the file or call the director. It can't reach the Canvas page either, only `postMessage` to it, and the page answers only `reminiscor-view-ready`, with that card's file or record.
 - **Images and fonts only from `data:` and `blob:`.** Draw on a `<canvas>`, use SVG, or make images in the view itself.
 - **No `<audio>` or `<video>`.** Media elements can't load, not even a `blob:` URL. The Web Audio API (`AudioContext`, oscillators) does run.
 - **No popups, dialogs, forms or workers.** `window.open` gives `null`, `alert`/`confirm`/`prompt` do nothing, forms don't submit, a link can't open a window or leave the card, `new Worker` fails.
-- **Text only.** The file comes as text: a view suits JSON, TOML, YAML, CSV and other text, not binary files.
+- **Text only.** A file comes as text: a file view suits JSON, TOML, YAML, CSV and other text, not binary files.
 
 The protocol, both ways by `postMessage`:
 
@@ -164,6 +192,53 @@ window.addEventListener("message", (e) => {
 
 It is shown only while the plugin is trusted, in a frame about 240 px high and as wide as the card: scroll inside it for more. Follow `prefers-color-scheme` for dark mode. To try it, open the project's Canvas after `plugin add` and Trusted; after a change, `plugin add` again and Trusted again, then reload the Canvas.
 
+### `[[records]]` (optional, plugin API 2): cards on the Canvas
+
+A record is a remark a command leaves in a project: a card on the Canvas next to what it is about, such as the slide of the `check` plugin that comes with the program (a still and a note). It is never material of the film: no ref names it as an input, it is never in a template package, and the creator renames, discards and restores it like any card. **To assets** in its menu makes a file of it an asset of the project.
+
+```toml
+[requires]
+plugin_api = 2
+
+[[records]]
+kind = "slide"                 # lowercase slug, unique in the plugin
+label = "Check slide"          # the card's header when the record has no name
+group = "Check"                # the Canvas group it goes in, beside its shot
+tint = "red"                   # red, orange, pink, blue, purple, yellow, gray, green
+fields = { still = "file:image", note = "text" }
+# view = "slide"               # one of its [[views]] (one without ext) draws the body
+
+[[commands]]
+name = "slide"
+description = "a check slide: the still of `from` (at `at` seconds of a video) and the note"
+takes = { from = "file:video|image", at = "number?", note = "text" }
+makes = ["slide"]
+```
+
+`fields` take the same types as `takes`; a text field holds at most 1 MB. The command's answer carries them (§ How a command runs). A record is about one of the run's file inputs (`about`, its input's name) at a second of it (`at`), and sits by that input's shot; one about nothing, or an asset, sits by `--shot N` or else by the timeline. `about` must name an input given as something of the project (`asset:…`, `take:…`), not a file from the disk.
+
+Without a `view` the director draws the card from its fields. With one, the view's frame gets the record instead of a file:
+
+```js
+window.addEventListener("message", (e) => {
+  if (e.source !== parent || e.data?.type !== "reminiscor-view-record") return;
+  const {record, error} = e.data;   // record: {plugin, kind, version, ref, fields}
+  // a file field is {name, media, data}: data is a data: URL, since the frame has no network
+});
+```
+
+If the plugin is removed, not trusted, or the project was imported without it, the director draws the card itself, marked.
+
+### `[[themes]]` (optional): looks for the pages
+
+```toml
+[[themes]]
+name = "noir"                  # lowercase letters, digits and -
+file = "themes/noir.css"
+```
+
+A theme is a CSS file laid over the pages' own look: it sets only what it changes, CSS variables (`reminiscor-director theme show default` lists them) and rules on the pages' elements. It may load nothing: no `@import`, no `url()` but `data:`, at most 2 MB; a file that breaks that is refused when listed or used. The creator lists and sets a plugin's theme as `<plugin>/<name>`; adding a plugin never changes the look. While the plugin waits for a new yes, or after it is removed, the pages show the default.
+
 ## How a command runs
 
 One process per run:
@@ -178,7 +253,7 @@ One process per run:
     "out_dir": "/…/outputs/plugins/sampler/20261202-211500-123456"}
    ```
 
-   Inputs are already checked against `takes`: files are absolute paths that exist, numbers are numbers, a `[]` input is always a list, an optional one left out is missing from `inputs`. `config` has every setting but secrets, defaults filled in.
+   `api` is the version the plugin named. Inputs are already checked against `takes`: files are absolute paths that exist, numbers are numbers, a `[]` input is always a list, an optional one left out is missing from `inputs`. `config` has every setting but secrets, defaults filled in.
 3. **cwd** is `out_dir`, a fresh folder for this run. Write every file you return there.
 4. **stdout:** one JSON answer, on the **last line**:
 
@@ -187,9 +262,13 @@ One process per run:
    ```
 
    Files are paths inside `out_dir` (relative is fine). Every output in `returns` that isn't optional must be there, of its kind; anything else is ignored. `note` (up to 2000 characters) reaches Claude, so say there what the creator should know.
+
+   - **Records** (plugin API 2): `"records": [{"kind": "slide", "about": "from", "at": 2.5, "fields": {"still": "still.png", "note": "…"}}]`. `kind` is one of the command's `makes`; `about` and `at` are optional; file fields are paths in `out_dir`. Each record is checked on its own: a bad one is refused with the reason and the others are kept. A command that only makes records may leave `outputs` out.
+   - **What a paid run spent:** `"usd": 0.12` (0: nothing was charged). Without it the project's spend counts the price.
+   - **An error in words:** `{"error": "the score has no notes", "usd": 0}` fails the run with that message, whatever the exit code, and may still say what it spent.
 5. **stderr** is the plugin's log, appended to `<data>/logs/plugins/<name>.log`. Exit non-zero on failure: Claude sees the last lines of stderr, so make them say what went wrong in words.
-6. **Environment:** the director's clean environment plus `REMINISCOR_PLUGIN_API=1` and the plugin's own secrets as `PLUGIN_<NAME>`. The creator's Comfy key is never passed.
-7. **Time:** a run is stopped after an hour.
+6. **Environment:** the director's clean environment plus `REMINISCOR_PLUGIN_API` (the version it is spoken to in), `REMINISCOR_FFMPEG` (the path of the director's ffmpeg: bring none of your own) and the plugin's own secrets as `PLUGIN_<NAME>`. The creator's Comfy key is never passed.
+7. **Time:** a run is stopped after an hour. Runs go through the running app, so a long one finishes, and its files land in the project, even when Claude's command is cut off.
 
 Python, the whole contract:
 
@@ -206,7 +285,7 @@ def main() -> int:
     try:
         (out / "render.wav").write_bytes(make_it(req["inputs"], req["config"]))
     except ValueError as e:
-        print(f"sampler: {e}", file=sys.stderr)
+        print(json.dumps({"error": f"sampler: {e}"}))
         return 1
     print(json.dumps({"outputs": {"audio": "render.wav"}}))
     return 0
@@ -219,16 +298,17 @@ Print nothing else to stdout, or print it before the answer: only the last line 
 Claude reads it (`plugin guide <name>`) before using the plugin. Write it for Claude, short:
 
 - **When to use it**, and when not (what in the director does the neighbouring job instead).
-- **How:** the exact `reminiscor-director plugin run <name> <command> --<input> <value> … --project <p>` lines. A `[]` input is given once per value (`--samples a.wav --samples b.wav`).
+- **How:** the exact `reminiscor-director plugin run <name> <command> --<input> <value> … --project <p>` lines. A `[]` input is given once per value (`--samples a.wav --samples b.wav`). Inputs from the project as refs (`--samples asset:kick`), so the Canvas shows what was made from what.
 - Any input format Claude has to write for the creator (the sampler's JSON score), with an example.
 - **Settings:** what each means and when to ask the creator about it.
+- **Records:** when to make one and what to write in it.
 - **Pitfalls:** what goes wrong and how it shows.
 
-[plugins/sampler/INSTRUCTIONS.md](plugins/sampler/INSTRUCTIONS.md) is a good model.
+[plugins/sampler/INSTRUCTIONS.md](plugins/sampler/INSTRUCTIONS.md) is a good model. To see one that makes records, `reminiscor-director plugin guide check`.
 
 ## Trying it locally
 
-You need reminiscor-director set up and its app running (`reminiscor-director setup`, `reminiscor-director start`).
+You need reminiscor-director set up and its app running (`reminiscor-director setup`, `reminiscor-director start`). While testing, point it at a scratch data folder (`--data-dir` or `REMINISCOR_DIRECTOR_HOME`).
 
 ```bash
 git clone https://github.com/reminiscor-vr/reminiscor-director-contrib.git
@@ -267,10 +347,11 @@ From your folder to everyone's director:
 Before the PR:
 
 - [ ] `plugin add ./plugins/<name>` passes on a clean data folder, and each command runs through the director on every system in `requires.systems` you claim.
-- [ ] Every command's `returns` matches what the program really writes; an error exits non-zero with a sentence on stderr.
+- [ ] Every command's `returns` matches what the program really writes; an error exits non-zero with a sentence on stderr, or answers `{"error": …}`.
+- [ ] `plugin_api = 2` if it has `[[records]]` or `makes`.
 - [ ] Secrets are `type = "secret"` settings, read from `PLUGIN_<NAME>`; no keys in the repo.
-- [ ] A command that costs money has a `price`.
-- [ ] Node packs are pinned to a full commit id.
+- [ ] A command that costs money has a `price`, and its answer says `usd` when it knows what it spent.
+- [ ] Node packs are pinned to a full commit id; a paid workflow has its free twin in `test/`.
 - [ ] `INSTRUCTIONS.md` says when not to use it.
 - [ ] A licence in `[plugin.meta]`; this repo is Apache-2.0.
 
