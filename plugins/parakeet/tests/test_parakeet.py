@@ -219,3 +219,6 @@ def test_the_manifest_names_what_the_program_answers():
     assert set(cmds["transcribe"]["returns"]) == {"transcript", "seconds", "segments"}
     assert set(cmds["find"]["returns"]) == set(search.answer(built(), "fox", None)["outputs"])
     assert "price" not in cmds["transcribe"] and "price" not in cmds["find"]
+    view, = m["views"]
+    assert (Path(__file__).resolve().parents[1] / view["file"]).is_file()
+    assert set(view["keys"]) <= set(built())  # the view applies to the transcripts it draws

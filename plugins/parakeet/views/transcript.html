@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+     parakeet's transcript at a glance, a reminiscor-director plugin view: where
+     in the source there is speech, and what to look at, without the words.
+     Runs sandboxed in a Canvas card: no network. It asks the page for the
+     file ({type: "reminiscor-view-ready"}) and draws the transcript JSON it
+     gets back ({type: "reminiscor-view-file", name, text}). -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #fbfaf7; --fg: #24211c; --muted: #8a8478; --line: #e4dfd4; --track: #f1ede5;
+          --speech: #2f7f8a; --other: #d4822a; --unsure: #9a93c8; --dropped: #c9c2b4;
+          color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1b19; --fg: #ece8df; --muted: #8f897d; --line: #33312d; --track: #262522;
+            --speech: #4fb0bb; --other: #e39a4a; --unsure: #8f88c4; --dropped: #4a4740; }
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font: 11px/1.35 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  body { padding: 6px 8px; box-sizing: border-box; overflow: auto; }
+  .big { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .facts div { white-space: nowrap; }
+  .flags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; min-height: 14px; }
+  .flag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .flag i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  #strip { position: relative; margin-top: 8px; }
+  canvas { display: block; width: 100%; cursor: default; }
+  #tip { position: absolute; top: 0; padding: 2px 6px; border-radius: 4px; background: var(--fg); color: var(--bg);
+         white-space: nowrap; pointer-events: none; display: none; transform: translate(-50%, -110%);
+         font-variant-numeric: tabular-nums; }
+  .times { margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .times b { font-weight: 600; }
+  .msg { padding: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">waiting for the transcript…</div></div>
+<script>
+"use strict";
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const LANG = { bg: "Bulgarian", cs: "Czech", da: "Danish", de: "German", el: "Greek", en: "English", es: "Spanish",
+  et: "Estonian", fi: "Finnish", fr: "French", hr: "Croatian", hu: "Hungarian", it: "Italian", lt: "Lithuanian",
+  lv: "Latvian", mt: "Maltese", nl: "Dutch", pl: "Polish", pt: "Portuguese", ro: "Romanian", ru: "Russian",
+  sk: "Slovak", sl: "Slovenian", sv: "Swedish", uk: "Ukrainian" };
+let t = null, blocks = [];
+
+function clock(s) {
+  s = Math.max(0, Number(s) || 0);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  const ss = sec.toFixed(1).padStart(4, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+const short = (s) => clock(s).replace(/\.\d$/, "");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+function kindOf(s) { return s.other_language ? "other" : s.unsure ? "unsure" : "speech"; }
+
+function render(text) {
+  const app = document.getElementById("app");
+  try { t = JSON.parse(text); } catch (e) { app.innerHTML = ""; app.append(el("div", "msg", "not JSON: " + e.message)); return; }
+  const segs = Array.isArray(t.segments) ? t.segments : [];
+  const dropped = Array.isArray(t.dropped) ? t.dropped : [];
+  const total = Number(t.seconds) || Math.max(0, ...segs.map((s) => Number(s.end) || 0));
+  const spoken = segs.reduce((a, s) => a + Math.max(0, s.end - s.start), 0);
+  const words = segs.reduce((a, s) => a + (Array.isArray(s.words) ? s.words.length : String(s.text || "").split(/\s+/).filter(Boolean).length), 0);
+  const other = segs.filter((s) => s.other_language), unsure = segs.filter((s) => s.unsure && !s.other_language);
+  const longestGap = segs.reduce((acc, s, i) => {
+    const from = i ? segs[i - 1].end : 0, gap = s.start - from;
+    return gap > acc.len ? { len: gap, at: from } : acc;
+  }, { len: segs.length ? 0 : total, at: 0 });
+
+  app.innerHTML = "";
+  const facts = el("div", "facts");
+  const cell = (big, small) => { const d = el("div"); d.append(el("span", "big", big), " ", el("span", "muted", small)); return d; };
+  facts.append(
+    cell(short(spoken), `speech of ${short(total)}` + (total ? ` (${Math.round(100 * spoken / total)}%)` : "")),
+    cell(String(segs.length), segs.length === 1 ? "segment" : "segments"),
+    cell(String(words), words === 1 ? "word" : "words"),
+    cell(t.language ? t.language : "—", t.language ? (LANG[t.language] || "") : "language not checked"));
+  app.append(facts);
+
+  const flags = el("div", "flags");
+  const flag = (color, label) => { const f = el("span", "flag"); const i = el("i"); i.style.background = css(color); f.append(i, label); flags.append(f); };
+  flag("--speech", "speech");
+  if (other.length) flag("--other", `${other.length} in another language`);
+  if (unsure.length) flag("--unsure", `${unsure.length} unsure`);
+  if (dropped.length) flag("--dropped", `${dropped.length} sound without words`);
+  app.append(flags);
+
+  const strip = el("div"); strip.id = "strip";
+  const cv = el("canvas"); const tip = el("div"); tip.id = "tip";
+  strip.append(cv, tip); app.append(strip);
+
+  const times = el("div", "times muted");
+  const list = (label, arr) => {
+    if (!arr.length) return;
+    const line = el("div"); line.append(el("b", "", label + ": "),
+      arr.slice(0, 12).map((s) => short(s.start)).join(", ") + (arr.length > 12 ? ` and ${arr.length - 12} more` : ""));
+    times.append(line);
+  };
+  list("another language at", other);
+  list("unsure at", unsure);
+  if (segs.length && longestGap.len >= 5) {
+    const line = el("div"); line.append(el("b", "", "longest pause: "), `${short(longestGap.len)} from ${short(longestGap.at)}`);
+    times.append(line);
+  }
+  if (!segs.length) times.append(el("div", "", "no speech heard"));
+  app.append(times);
+
+  blocks = [
+    ...dropped.map((s) => ({ s, kind: "dropped" })),
+    ...segs.map((s) => ({ s, kind: kindOf(s) })),
+  ];
+  const redraw = () => draw(cv, tip, total);
+  redraw();
+  window.onresize = redraw;
+  matchMedia("(prefers-color-scheme: dark)").onchange = () => render(text);  // the legend's colours too
+}
+
+function tickStep(total, width) {
+  const steps = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+  return steps.find((s) => (total / s) * 48 <= width) || 3600;
+}
+
+function draw(cv, tip, total) {
+  const W = cv.parentElement.clientWidth || 300, H = 46, TRACK_Y = 4, TRACK_H = 22;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const x = (s) => total ? (s / total) * W : 0;
+  g.fillStyle = css("--track"); g.fillRect(0, TRACK_Y, W, TRACK_H);
+  const color = { speech: css("--speech"), other: css("--other"), unsure: css("--unsure"), dropped: css("--dropped") };
+  for (const b of blocks) {
+    const a = x(b.s.start), w = Math.max(1, x(b.s.end) - a);
+    g.fillStyle = color[b.kind];
+    const inset = b.kind === "dropped" ? 6 : 0;
+    g.fillRect(a, TRACK_Y + inset, w, TRACK_H - 2 * inset);
+  }
+  const step = tickStep(total, W);
+  g.fillStyle = css("--muted"); g.strokeStyle = css("--line");
+  g.font = "10px ui-sans-serif, system-ui, sans-serif"; g.textBaseline = "top";
+  for (let s = 0; s <= total + 1e-6; s += step) {
+    const px = Math.round(x(s)) + 0.5;
+    g.beginPath(); g.moveTo(px, TRACK_Y + TRACK_H); g.lineTo(px, TRACK_Y + TRACK_H + 4); g.stroke();
+    const label = short(s);
+    const tw = g.measureText(label).width;
+    g.fillText(label, Math.min(Math.max(0, px - tw / 2), W - tw), TRACK_Y + TRACK_H + 6);
+  }
+  cv.onmousemove = (e) => {
+    const r = cv.getBoundingClientRect(), at = ((e.clientX - r.left) / r.width) * total;
+    const b = blocks.slice().reverse().find((b) => at >= b.s.start - total / W && at <= b.s.end + total / W);
+    if (!b) { tip.style.display = "none"; return; }
+    const n = Array.isArray(b.s.words) ? b.s.words.length : 0;
+    const bits = [`${clock(b.s.start)}–${clock(b.s.end)}`];
+    if (b.kind === "dropped") bits.push("sound, no words");
+    else {
+      bits.push(`${n} ${n === 1 ? "word" : "words"}`);
+      if (b.s.other_language) bits.push("another language");
+      if (b.s.unsure) bits.push("unsure");
+      if (b.s.confidence !== undefined) bits.push(`confidence ${Number(b.s.confidence).toFixed(2)}`);
+    }
+    tip.textContent = bits.join(" · ");
+    tip.style.display = "block";
+    const half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(Math.max(e.clientX - r.left, half), Math.max(half, r.width - half)) + "px";
+  };
+  cv.onmouseleave = () => { tip.style.display = "none"; };
+}
+
+window.addEventListener("message", (e) => {
+  if (e.source !== parent || !e.data || e.data.type !== "reminiscor-view-file") return;
+  if (e.data.error) { document.getElementById("app").innerHTML = ""; document.getElementById("app").append(el("div", "msg", e.data.error)); return; }
+  render(e.data.text);
+});
+parent.postMessage({ type: "reminiscor-view-ready" }, "*");
+</script>
+</body>
+</html>
