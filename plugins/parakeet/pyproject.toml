@@ -1,0 +1,30 @@
+[project]
+name = "reminiscor-parakeet"
+version = "0.1.0"
+description = "reminiscor-director plugin: speech to text with times by NVIDIA Parakeet TDT 0.6B v3, on the CPU"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+# onnx-asr (MIT) runs the model's ONNX export on onnxruntime's CPU build:
+# no CUDA, no NeMo, the same on Mac, Linux and Windows.
+dependencies = [
+    "onnx-asr[cpu]>=0.12,<0.13",
+    "huggingface-hub>=0.30.2",
+]
+
+[project.scripts]
+parakeet = "parakeet.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parakeet"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["tools: runs the real model (downloads its weights once, about 0.7 GB)"]
+addopts = "-m 'not tools'"
