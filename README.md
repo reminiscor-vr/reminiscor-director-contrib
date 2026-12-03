@@ -8,6 +8,7 @@ Each folder under `plugins/` is one plugin.
 |---|---|
 | [sampler](plugins/sampler) | Music from your own samples and a score (MIDI or a JSON pattern), no AI |
 | [mixer](plugins/mixer) | Several audio files mixed into one WAV, each with its own level, start, cut, fades and pan, no AI |
+| [parakeet](plugins/parakeet) | Speech to text with each segment's and word's times, and a phrase found as a stretch to cut; NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0, [notice](plugins/parakeet/NOTICE.md)) on the CPU, 25 European languages |
 
 ## Install one
 

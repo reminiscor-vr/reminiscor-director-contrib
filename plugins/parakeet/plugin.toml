@@ -1,0 +1,33 @@
+# A reminiscor-director plugin: speech in a video or sound file written out
+# with its times, by NVIDIA's Parakeet TDT 0.6B v3 on this computer, and a
+# phrase found in it as a stretch to cut. Free; nothing leaves the computer
+# but the first run's download of the model's weights.
+
+[plugin]
+name = "parakeet"
+description = "Speech to text with times (NVIDIA Parakeet, 25 European languages, on this computer), and a phrase found as a stretch to cut"
+run = "uv"
+entry = "parakeet"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 4
+gpu = "none"
+disk_gb = 1.5                          # the environment, and the weights the first run fetches
+
+[[commands]]
+name = "transcribe"
+description = "Speech in a video or sound file as a transcript JSON: segments and words with start and end seconds"
+takes = { media = "file:video|audio", language = "text?" }
+returns = { transcript = "file:json", seconds = "number", segments = "number" }
+
+[[commands]]
+name = "find"
+description = "Where a phrase is said in a transcript: each place as IN-OUT seconds, ready for project cut --stretches"
+takes = { transcript = "file:json", phrase = "text", pad = "number?" }
+returns = { stretches = "text[]", matches = "text[]", found = "number" }
