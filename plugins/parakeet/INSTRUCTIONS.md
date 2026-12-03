@@ -19,12 +19,13 @@ Not for:
 Transcribe once per source; the transcript is a document asset of the project, and every later search reads it:
 
 ```bash
-reminiscor-director plugin run parakeet transcribe --media asset:interview --language ru --project <p>
+reminiscor-director plugin run parakeet transcribe --media asset:interview --language ru --asset-name interview-speech --project <p>
 ```
 
 - `--media`: any video or sound of the project (`asset:…`, `take:3/2`, `render:r7`, a name), or a path. Only its first sound track is heard.
 - `--language`: the language spoken, a two-letter code (`ru`, `uk`, `en`, `de`, `fr`, `es`, `it`, `pl`, …). Always give it when you know it: ask the creator if you don't. The model hears the language by itself and can't be told one; with `--language` every segment in another script (Latin where Russian was expected) is marked `other_language` and the note lists them. Without it nothing is checked.
-- The transcript asset is named `parakeet_<source>` (`parakeet_interview`); `--asset-name` names it otherwise. Transcribing the same source again makes its next version; don't, unless the source changed.
+- `--asset-name <source>-speech`, always: the source's own name and `-speech` (`interview-speech`). Without it the asset is named after the file the director hands the plugin, often a content hash (`parakeet_5ee338df…`), and the creator can't tell on the Canvas which source it belongs to. Transcribing the same source again under the same name makes its next version; don't, unless the source changed.
+- On the Canvas the transcript's card shows the speech at a glance, not its words: how much of the source is speech, segments, words, the language, a strip of where speech, other-language and unsure stretches are, and the longest pause. The words are in the file and in `find`.
 - The first run fetches the weights (about 0.7 GB) before it starts: tell the creator it takes a few minutes once. After that an hour of sound takes a few minutes.
 
 The note says how many segments and words, how long the speech, and lists what to look at (below).
@@ -47,7 +48,7 @@ Times are seconds of the source. A segment is a stretch of speech between pauses
 ### Finding a phrase
 
 ```bash
-reminiscor-director plugin run parakeet find --transcript asset:parakeet_interview --phrase "ну вот и всё" --project <p>
+reminiscor-director plugin run parakeet find --transcript asset:interview-speech --phrase "ну вот и всё" --project <p>
 ```
 
 - Case, punctuation and ё/е don't matter; a near match counts (a misheard word, a phrase remembered a little differently), marked `near 0.87` against `exact`.
