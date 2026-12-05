@@ -1,0 +1,67 @@
+# A reminiscor-director plugin: a video or its sound from a link (YouTube and
+# the other sites yt-dlp knows) straight into a project. yt-dlp, its JavaScript
+# runtime (Deno, for YouTube) come with the plugin; ffmpeg is the director's.
+
+[plugin]
+name = "ytdlp"
+description = "A video or its sound from a link (YouTube and other sites) via yt-dlp"
+run = "uv"
+entry = "ytdlp"
+
+[plugin.meta]
+license = "Apache-2.0"   # yt-dlp itself is Unlicense, Deno is MIT
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 1
+gpu = "none"
+disk_gb = 0.5
+
+[[commands]]
+name = "video"
+description = "Download a video (or only a stretch of it, from_s to to_s) as an H.264/AAC MP4"
+takes = { url = "text", from_s = "number?", to_s = "number?", max_height = "number?" }
+returns = { video = "file:video" }
+
+[[commands]]
+name = "audio"
+description = "Download only the sound of a link (or a stretch of it) as WAV or M4A"
+takes = { url = "text", from_s = "number?", to_s = "number?" }
+returns = { audio = "file:audio" }
+
+[[commands]]
+name = "info"
+description = "Title, channel, length, sizes and licence of a link, without downloading it"
+takes = { url = "text" }
+returns = { info = "file:json" }
+
+[[config]]
+name = "max_height"
+label = "Max video height"
+type = "choice"
+choices = ["720", "1080", "1440", "2160"]
+default = "1080"
+description = "the tallest picture a video is downloaded at; H.264 is preferred, and a download in another codec is re-encoded to it"
+
+[[config]]
+name = "audio_format"
+label = "Sound format"
+type = "choice"
+choices = ["wav", "m4a"]
+default = "wav"
+
+[[config]]
+name = "cookies_from_browser"
+label = "Sign in as in this browser"
+type = "choice"
+choices = ["none", "safari", "chrome", "firefox", "edge", "brave", "chromium", "opera", "vivaldi"]
+default = "none"
+description = "for videos that need a sign-in (age-restricted, members-only, 'not a bot'): the browser's cookies are read on each run"
+
+[[config]]
+name = "cookies"
+label = "cookies.txt (optional)"
+type = "file"
+description = "a Netscape cookies.txt instead of a browser, for the same videos"
