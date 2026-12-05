@@ -1,0 +1,80 @@
+# timeline
+
+A multitrack edit of the project's clips, as in DaVinci Resolve: picture tracks V1, V2… (a higher one drawn over a lower one) and sound tracks A1, A2…, with clips cut, trimmed, moved, overlaid, sped up or slowed down, copied, and markers. `edit` opens an editor page in the creator's browser and returns the edit as JSON; `render` cuts and assembles that JSON into one MP4 with ffmpeg. No AI, free, nothing leaves the computer.
+
+## When to use it
+
+The creator wants to cut something together by hand from clips they have: takes, source videos, pictures, music. "Let me split it myself", "I want a timeline like in DaVinci", "put the logo in the corner for 3 seconds", "this part at double speed", "copy that piece to the end".
+
+Not for:
+
+- **The film itself.** The order of shots, their captions, fades, title cards, music tracks with volume lines and the watermark are the director's own timeline (`guide render`). Render this plugin's edit into an asset and put that asset in a shot or on the film's timeline like any source.
+- **Cutting one shot's output.** `shot output <p> N --items "4[1.5-3.0]"` does it (`guide shots` § 5).
+- **An edit made in DaVinci itself.** `video-ops otio` reads the `.otio` Resolve exports (`guide render` § 4).
+
+## How
+
+### 1. Open the editor
+
+```bash
+reminiscor-director plugin run timeline edit --clips take:3/2 --names take-3-2 --clips asset:city --names city --clips asset:music --names music --project <p> --asset-name cut
+```
+
+- `--clips` once per file the creator wants on hand (videos, pictures, sounds), as project refs, so the Canvas shows what the edit is made of. `--names`, once per clip **in the same order**, the name it gets in the editor and in the JSON; without it a clip is named after its file, which for a project file is usually meaningless. Use the creator's words: `take-3-2`, `city`, `music`.
+- A new edit lays the pictures one after another on V1 and the sounds on A1, at the first picture's size and rate.
+- To go on with an earlier edit: `--edit asset:cut` (and the same `--clips`/`--names`, plus any new ones). The edit remembers its files' paths, but give them again anyway: the refs draw the Canvas lines and a moved file is found.
+- `--asset-name` names the edit's asset; a run under the same name again is its next version.
+
+The command **waits until the creator presses Done** in the page (up to 55 minutes): run it in the background and tell the creator a browser tab opened with the editor. If they say no tab opened, the address is the last `timeline editor: http://127.0.0.1:…` line of the plugin's log (`<data>/logs/plugins/timeline.log`); give it to them. Every change is autosaved, so a page closed without Done (3 minutes with no word from it) still returns its last state, and the note says so. Cancel returns an error and saves nothing.
+
+What the creator does there (the page lists the keys too): drag media onto a track; **B** blade, click a clip to cut it, **⌘B** cut at the playhead; drag a clip's edge to trim, its body to move (also to another track of the same kind), **⌥**-drag for a copy; a clip dropped over another cuts it away (overwrite); **⌘C/⌘V** paste at the playhead, **⌘D** duplicate after it, **⌫** delete, **⇧⌫** ripple delete; **M** marker; speed, level, fades, opacity, fit and the box (picture-in-picture presets) in the panel on the right; **Space** plays.
+
+### 2. Render it
+
+```bash
+reminiscor-director plugin run timeline render --edit asset:cut --clips take:3/2 --names take-3-2 --clips asset:city --names city --clips asset:music --names music --project <p> --asset-name cut-film
+```
+
+- The same `--clips`/`--names` as for `edit`. A source the edit uses with no file stops the run, naming it.
+- `--from-s 4 --to-s 12` renders only that stretch of the edit (a quick check of a part).
+- The film is an H.264/AAC MP4 at the edit's size and rate: a `source` asset (`--take <shot>` makes it that shot's next take instead).
+- Rendering takes about as long as the film on a laptop at `high`; `draft` (settings) is quicker for checks.
+
+The answer's note gives the length, size, clips, sources and markers (with their times and labels): say them back in plain words, and use the markers when the creator asks to cut "at the markers".
+
+### Editing the JSON yourself
+
+When the creator asks in words ("make the second clip twice as fast", "cut the city at 4 seconds", "put the logo top right from 2 to 5 s"), change the edit JSON yourself, no editor needed; then render. The last `edit` run's file is `<data>/outputs/plugins/timeline/<time>/edit.json`. Copy it to your work folder, change it, add it as a new document (`reminiscor-director project add <p> --media <work>/edit.json --name cut-2 --role document`) and render `--edit asset:cut-2`. Tell the creator what you changed in plain words.
+
+```json
+{"timeline_version": 1, "size": [1080, 1920], "fps": 30,
+ "sources": {"city": {"path": "/abs/city.mp4", "kind": "video", "duration": 8.0},
+             "logo": {"path": "/abs/logo.png", "kind": "image"}},
+ "tracks": [
+   {"id": "V1", "kind": "video", "clips": [
+     {"src": "city", "at": 0, "in": 0, "out": 4},
+     {"src": "city", "at": 4, "in": 4, "out": 8, "speed": 2}]},
+   {"id": "V2", "kind": "video", "clips": [
+     {"src": "logo", "at": 2, "in": 0, "out": 3, "rect": [0.62, 0.04, 0.34, 0.34], "opacity": 0.9}]},
+   {"id": "A1", "kind": "audio", "clips": [{"src": "music", "at": 0, "in": 12, "out": 18, "gain_db": -6, "fade_out": 1}]}],
+ "markers": [{"at": 4, "label": "drop"}]}
+```
+
+- A clip plays its source from `in` to `out` (seconds of the source) at `speed` (0.1–10, sound keeps its pitch), from `at` on the timeline; it lasts `(out - in) / speed`. A picture's `in`/`out` only give its length.
+- Video tracks are listed **bottom to top**: a later one is drawn over an earlier one. Clips on one track must not overlap; to cut a clip, make two clips (the second's `in` is the first's `out`, its `at` the first's end).
+- `rect`: `[x, y, width, height]` as parts of the frame (`null`: the whole frame); `fit`: `contain` (letterbox, default), `cover` (fill and crop), `stretch`.
+- `gain_db` (-60 to +24), `mute`, `fade_in`, `fade_out` (seconds: picture to what lies under it, and sound). A video clip's own sound plays unless muted; a video on an audio track plays only its sound.
+- A track's `mute` silences it, `hidden` hides its picture.
+- A wrong value stops the run with the clip and the field named (`V1 clip 2.speed: 50; 0.1 to 10`).
+
+## Settings (`plugin config timeline`)
+
+- `open_browser`: on (default), `edit` opens its page in the default browser itself.
+- `quality`: `high` (default, CRF 18), `medium`, `draft` (quick, for checks).
+
+## Pitfalls
+
+- `edit` blocks until Done: don't run it in the foreground of a short command, and don't start a second one while one is open.
+- `--names` go with `--clips` by order: a missing name shifts nothing, but two names for one clip do. Give every clip a name.
+- The preview in the page plays each clip's own file in the browser; a codec the browser can't play (ProRes, HEVC on some systems) shows black there but renders fine.
+- The page can preview a level only up to 0 dB; louder (`gain_db` > 0) is heard in the render.

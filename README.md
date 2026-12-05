@@ -10,6 +10,7 @@ Each folder under `plugins/` is one plugin.
 | [mixer](plugins/mixer) | Several audio files mixed into one WAV, each with its own level, start, cut, fades and pan, no AI |
 | [parakeet](plugins/parakeet) | Speech to text with each segment's and word's times, and a phrase found as a stretch to cut; NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0, [notice](plugins/parakeet/NOTICE.md)) on the CPU, 25 European languages |
 | [ytdlp](plugins/ytdlp) | A video or only its sound from a link (YouTube and other sites) as a project asset, a stretch of it if asked; [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Deno for YouTube, both installed with the plugin |
+| [timeline](plugins/timeline) | A multitrack edit of clips as in DaVinci Resolve (cut, trim, move, overlay, speed, copy and paste, markers) in an editor page it opens in the browser, saved as JSON and rendered to MP4 by ffmpeg, no AI |
 
 ## Install one
 
