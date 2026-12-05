@@ -195,13 +195,20 @@ def test_a_bad_transcript_is_refused(monkeypatch, capsys, tmp_path):
     assert code == 1 and "bad.json is not a transcript JSON" in answer["error"]
 
 
-def test_the_weights_go_to_the_data_folder(tmp_path, monkeypatch):
+def test_the_weights_go_to_the_plugin_s_data_folder(tmp_path, monkeypatch):
     monkeypatch.delenv(model.CACHE_ENV, raising=False)
-    out = tmp_path / "data" / "outputs" / "plugins" / "parakeet" / "20261203-120000-000000"
-    out.mkdir(parents=True)
-    assert model.cache_dir(out) == (tmp_path / "data" / "plugins-cache" / "parakeet").resolve()
+    monkeypatch.setenv(model.DATA_ENV, str(tmp_path / "data" / "plugins" / ".data" / "parakeet"))
+    assert model.cache_dir() == tmp_path / "data" / "plugins" / ".data" / "parakeet" / "weights"
     monkeypatch.setenv(model.CACHE_ENV, str(tmp_path / "c"))
-    assert model.cache_dir(out) == tmp_path / "c"
+    assert model.cache_dir() == tmp_path / "c"
+
+
+def test_by_hand_the_weights_go_to_the_hugging_face_cache(tmp_path, monkeypatch):
+    for name in (model.CACHE_ENV, model.DATA_ENV, "HF_HUB_CACHE"):
+        monkeypatch.delenv(name, raising=False)
+    assert model.cache_dir() == Path.home() / ".cache" / "huggingface" / "hub"
+    monkeypatch.setenv("HF_HUB_CACHE", str(tmp_path / "hf"))
+    assert model.cache_dir() == tmp_path / "hf"
 
 
 def test_the_director_s_ffmpeg_comes_first(tmp_path, monkeypatch):

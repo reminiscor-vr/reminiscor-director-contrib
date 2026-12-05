@@ -74,6 +74,6 @@ or into a plan of cuts as `["interview", 734.12, 741.9]` (`guide shots`, footage
 - **Overlapping voices** come out as one text; words of a second speaker may be missing.
 - **Names and rare words** are often misspelt: search by the words around them, or a near match.
 - **No sound** in the file: the run fails with "has no sound".
-- The weights stay in the director's data folder (`plugins-cache/parakeet`) after `plugin remove`; the creator may delete that folder to get the space back.
+- The weights (about 0.7 GB) live in the plugin's own data folder, so they survive updates and count in the size on the plugin's card; `plugin remove` deletes them.
 
 The model is NVIDIA's Parakeet TDT 0.6B v3, under CC-BY-4.0 (`NOTICE.md` beside this file).
