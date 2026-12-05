@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- The timeline plugin's edit as tracks of clips, a reminiscor-director plugin
+     view. Runs sandboxed in a Canvas card: no network, read only. It asks the
+     page for the file ({type: "reminiscor-view-ready"}) and draws the edit JSON
+     it gets back ({type: "reminiscor-view-file", name, text}). -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #fbfaf7; --fg: #24211c; --muted: #8a8478; --grid: #ece8df; --lane: #f4f1ea; --head: #efebe2;
+          --video: #3a6ea5; --image: #7b5aa6; --audio: #3f8a5a; --marker: #2b8fc0; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1b19; --fg: #ece8df; --muted: #8f897d; --grid: #2f2d29; --lane: #232220; --head: #262522; --marker: #5fb7e0; }
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font: 11px/1.3 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  header { display: flex; gap: 8px; align-items: center; padding: 4px 6px; height: 20px; white-space: nowrap; overflow: hidden; }
+  header .sp { flex: 1; }
+  header .muted { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+  header button { font: inherit; padding: 0 6px; border: 1px solid var(--grid); background: transparent; color: var(--fg);
+                  border-radius: 4px; cursor: pointer; }
+  #tl { position: absolute; top: 28px; left: 0; right: 0; bottom: 0; overflow: auto; }
+  canvas { display: block; }
+  .msg { padding: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><b>Timeline</b><span id="facts" class="muted"></span><span class="sp"></span>
+  <button id="out" title="zoom out">−</button><button id="in" title="zoom in">+</button></header>
+<div id="tl"><div class="msg">waiting for the edit…</div></div>
+<script>
+"use strict";
+const HEAD = 30, RULER = 16, ROW = 22;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let edit = null, pps = 0;
+
+const num = (v, d) => (typeof v === "number" && isFinite(v) ? v : d);
+const len = (c) => (num(c.out, 0) - num(c.in, 0)) / num(c.speed, 1);
+function tc(t, fps) {
+  const f = Math.round(t * fps), r = Math.round(fps) || 1;
+  const s = Math.floor(f / r), p = (x) => String(x).padStart(2, "0");
+  return `${p(Math.floor(s / 60))}:${p(s % 60)}:${p(f % r)}`;
+}
+
+function parse(e) {
+  const tracks = (e.tracks || []).map((t, i) => ({
+    id: String(t.id || i + 1), kind: t.kind === "audio" ? "audio" : "video",
+    mute: !!t.mute, hidden: !!t.hidden,
+    clips: (t.clips || []).map((c) => ({ ...c, at: num(c.at, 0), L: len(c), speed: num(c.speed, 1) })),
+  }));
+  // as an editor shows them: the top video track first, then the sounds
+  const ordered = [...tracks.filter((t) => t.kind === "video").reverse(), ...tracks.filter((t) => t.kind === "audio")];
+  const total = Math.max(0, ...tracks.flatMap((t) => t.clips.map((c) => c.at + c.L)));
+  return { tracks: ordered, total, fps: num(e.fps, 30), size: e.size || [0, 0], sources: e.sources || {},
+           markers: (e.markers || []).map((m) => ({ at: num(m.at, 0), label: String(m.label || "") })) };
+}
+
+function draw() {
+  if (!edit) return;
+  const box = document.getElementById("tl");
+  if (!pps) pps = Math.max(4, (box.clientWidth - HEAD - 12) / Math.max(1, edit.total));
+  const W = HEAD + Math.ceil(edit.total * pps) + 12, H = RULER + edit.tracks.length * ROW + 2;
+  box.innerHTML = "";
+  const cv = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.min(32000, W * dpr); cv.height = H * dpr;
+  cv.style.width = cv.width / dpr + "px"; cv.style.height = H + "px";
+  box.appendChild(cv);
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const x = (t) => HEAD + t * pps;
+  g.font = "10px ui-sans-serif, system-ui";
+  // ruler
+  const step = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300].find((s) => s * pps >= 48) || 600;
+  for (let t = 0; t <= edit.total + 1e-6; t += step) {
+    g.fillStyle = css("--grid"); g.fillRect(Math.round(x(t)), RULER - 4, 1, H);
+    g.fillStyle = css("--muted"); g.fillText(tc(t, edit.fps), x(t) + 2, 10);
+  }
+  edit.tracks.forEach((t, i) => {
+    const y = RULER + i * ROW;
+    g.fillStyle = css("--lane"); g.fillRect(HEAD, y + 1, W, ROW - 2);
+    g.fillStyle = css("--head"); g.fillRect(0, y + 1, HEAD - 2, ROW - 2);
+    g.fillStyle = (t.mute && t.kind === "audio") || t.hidden ? css("--muted") : css("--fg");
+    g.fillText(t.id, 4, y + ROW / 2 + 4);
+    for (const c of t.clips) {
+      const src = edit.sources[c.src] || {};
+      const color = t.kind === "audio" ? css("--audio") : src.kind === "image" ? css("--image") : css("--video");
+      const cx = x(c.at), cw = Math.max(2, c.L * pps - 1);
+      g.globalAlpha = (t.mute && t.kind === "audio") || t.hidden || c.mute && t.kind === "audio" ? 0.4 : num(c.opacity, 1) < 1 ? 0.75 : 1;
+      g.fillStyle = color; g.fillRect(cx, y + 2, cw, ROW - 4);
+      g.globalAlpha = 1;
+      // fades as dark corners
+      g.fillStyle = "rgba(0,0,0,.35)";
+      const fi = num(c.fade_in, 0) * pps, fo = num(c.fade_out, 0) * pps;
+      if (fi > 1) { g.beginPath(); g.moveTo(cx, y + 2); g.lineTo(cx + fi, y + 2); g.lineTo(cx, y + ROW - 2); g.fill(); }
+      if (fo > 1) { g.beginPath(); g.moveTo(cx + cw, y + 2); g.lineTo(cx + cw - fo, y + 2); g.lineTo(cx + cw, y + ROW - 2); g.fill(); }
+      const bits = [c.src];
+      if (Math.abs(c.speed - 1) > 1e-6) bits.push(`${+c.speed.toFixed(3)}×`);
+      if (c.rect) bits.push("▣");
+      if (num(c.gain_db, 0)) bits.push(`${c.gain_db > 0 ? "+" : ""}${c.gain_db} dB`);
+      g.save(); g.beginPath(); g.rect(cx + 3, y, Math.max(0, cw - 6), ROW); g.clip();
+      g.fillStyle = "#fff"; g.fillText(bits.join(" · "), cx + 4, y + ROW / 2 + 4); g.restore();
+    }
+  });
+  for (const m of edit.markers) {
+    g.fillStyle = css("--marker");
+    g.fillRect(Math.round(x(m.at)), RULER - 2, 1, H);
+    g.beginPath(); g.moveTo(x(m.at) - 4, RULER - 6); g.lineTo(x(m.at) + 4, RULER - 6); g.lineTo(x(m.at), RULER); g.fill();
+    if (m.label) g.fillText(m.label, x(m.at) + 5, RULER - 4);
+  }
+}
+
+function show(text, name) {
+  try {
+    const e = JSON.parse(text);
+    edit = parse(e);
+    const clips = edit.tracks.reduce((n, t) => n + t.clips.length, 0);
+    document.getElementById("facts").textContent =
+      `${tc(edit.total, edit.fps)} · ${edit.size[0]}×${edit.size[1]} · ${edit.fps} fps · ${clips} clip(s)` +
+      (edit.markers.length ? ` · ${edit.markers.length} marker(s)` : "");
+    pps = 0; draw();
+  } catch (err) {
+    document.getElementById("tl").innerHTML = `<div class="msg">${name || "the file"} is not an edit: ${String(err).replace(/</g, "&lt;")}</div>`;
+  }
+}
+document.getElementById("in").onclick = () => { pps *= 1.5; draw(); };
+document.getElementById("out").onclick = () => { pps /= 1.5; draw(); };
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+window.addEventListener("message", (e) => {
+  if (e.source !== parent || e.data?.type !== "reminiscor-view-file") return;
+  if (e.data.error) { document.getElementById("tl").innerHTML = `<div class="msg"></div>`; document.querySelector(".msg").textContent = e.data.error; return; }
+  show(e.data.text, e.data.name);
+});
+parent.postMessage({ type: "reminiscor-view-ready" }, "*");
+</script>
+</body>
+</html>

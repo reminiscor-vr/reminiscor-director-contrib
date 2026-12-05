@@ -1,0 +1,55 @@
+# A reminiscor-director plugin: a multitrack edit of the project's clips, as in
+# DaVinci Resolve. `edit` opens an editor page in the browser (split, trim,
+# move, overlay, speed, copy and paste, markers) and saves the edit as JSON;
+# `render` cuts and assembles it with the director's ffmpeg. No AI, free.
+
+[plugin]
+name = "timeline"
+description = "A multitrack edit of clips (split, trim, move, overlay, speed, markers) in an editor page, rendered by ffmpeg"
+run = "uv"
+entry = "timeline"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 2
+gpu = "none"
+disk_gb = 0.1
+
+[[commands]]
+name = "edit"
+description = "Open the editor in the browser on these clips (and an earlier edit), wait for Done, return the edit JSON"
+takes = { clips = "file:video|audio|image[]?", names = "text[]?", edit = "file:json?" }
+returns = { edit = "file:json" }
+
+[[commands]]
+name = "render"
+description = "Cut and assemble an edit JSON into one MP4 (H.264/AAC) with ffmpeg"
+takes = { edit = "file:json", clips = "file:video|audio|image[]?", names = "text[]?", from_s = "number?", to_s = "number?" }
+returns = { video = "file:video" }
+
+[[config]]
+name = "open_browser"
+label = "Open the editor by itself"
+type = "bool"
+default = true
+description = "edit opens its page in the default browser; off, the page's address is only in the plugin's log"
+
+[[config]]
+name = "quality"
+label = "Render quality"
+type = "choice"
+choices = ["high", "medium", "draft"]
+default = "high"
+description = "high: H.264 CRF 18; medium: CRF 23; draft: CRF 28, fast"
+
+[[views]]
+name = "edit"
+title = "Timeline"
+file = "views/edit.html"
+ext = ["json"]
+keys = ["timeline_version", "tracks"]

@@ -1,0 +1,23 @@
+[project]
+name = "reminiscor-timeline"
+version = "0.1.0"
+description = "reminiscor-director plugin: a multitrack edit of clips in an editor page, rendered by ffmpeg"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.scripts]
+timeline = "timeline.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/timeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
