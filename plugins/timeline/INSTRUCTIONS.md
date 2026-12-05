@@ -22,7 +22,7 @@ reminiscor-director plugin run timeline edit --clips take:3/2 --names take-3-2 -
 
 - `--clips` once per file the creator wants on hand (videos, pictures, sounds), as project refs, so the Canvas shows what the edit is made of. `--names`, once per clip **in the same order**, the name it gets in the editor and in the JSON; without it a clip is named after its file, which for a project file is usually meaningless. Use the creator's words: `take-3-2`, `city`, `music`.
 - A new edit lays the pictures one after another on V1 and the sounds on A1, at the first picture's size and rate.
-- To go on with an earlier edit: `--edit asset:cut` (and the same `--clips`/`--names`, plus any new ones). The edit keeps its files in its run's folder and finds them there, but give them again anyway: the refs draw the Canvas lines.
+- To go on with an earlier edit: `--edit <its edit.json>` (the path, see "The edit's file" below; and the same `--clips`/`--names`, plus any new ones). The edit keeps its files in its run's folder and finds them there, but give them again anyway: the refs draw the Canvas lines.
 - `--asset-name` names the edit's asset; a run under the same name again is its next version.
 
 The command **waits until the creator presses Done** in the page (up to 55 minutes): run it in the background and tell the creator a browser tab opened with the editor. If they say no tab opened, the address is the last `timeline editor: http://127.0.0.1:…` line of the plugin's log (`<data>/logs/plugins/timeline.log`); give it to them. Every change is autosaved, so a page closed without Done (3 minutes with no word from it) still returns its last state, and the note says so. Cancel returns an error and saves nothing. `close` (below) ends it from the chat.
@@ -45,10 +45,14 @@ The page saves what it has (changes not yet autosaved too) and shows that Claude
 
 What the creator does there (the page lists the keys too): drag media onto a track; **B** blade, click a clip to cut it, **⌘B** cut at the playhead; drag a clip's edge to trim, its body to move (also to another track of the same kind), **⌥**-drag for a copy; a clip dropped over another cuts it away (overwrite); **⌘C/⌘V** paste at the playhead, **⌘D** duplicate after it, **⌫** delete, **⇧⌫** ripple delete; **M** marker; speed, level, fades, opacity, fit and the box (picture-in-picture presets) in the panel on the right; **Space** plays.
 
+### The edit's file
+
+**Pass an edit by its path, not as `asset:cut`.** The director refuses a document asset as a plugin input for now ("… is a document (json), never a generation input", [seedance_director#367](https://github.com/reminiscor-vr/seedance_director/issues/367)). Each `edit` run writes its `edit.json` in its own folder, `<data>/outputs/plugins/timeline/<time>/edit.json` (the run's answer names it; else it's the newest such folder with an `edit.json`): keep that path and pass it as `--edit <path>`. The edit is still saved in the project as an asset, but the Canvas draws no line from it to the film until that's fixed.
+
 ### 2. Render it
 
 ```bash
-reminiscor-director plugin run timeline render --edit asset:cut --clips take:3/2 --names take-3-2 --clips asset:city --names city --clips asset:music --names music --project <p> --asset-name cut-film
+reminiscor-director plugin run timeline render --edit <edit.json path> --clips take:3/2 --names take-3-2 --clips asset:city --names city --clips asset:music --names music --project <p> --asset-name cut-film
 ```
 
 - The same `--clips`/`--names` as for `edit` and `add`, for the Canvas lines; without them render uses the files the edit kept. A source with no file stops the run, naming it.
@@ -60,7 +64,7 @@ The answer's note gives the length, size, clips, sources and markers (with their
 
 ### Editing the JSON yourself
 
-When the creator asks in words ("make the second clip twice as fast", "cut the city at 4 seconds", "put the logo top right from 2 to 5 s"), change the edit JSON yourself, no editor needed; then render. The last `edit` run's file is `<data>/outputs/plugins/timeline/<time>/edit.json`. Copy it to your work folder, change it, add it as a new document (`reminiscor-director project add <p> --media <work>/edit.json --name cut-2 --role document`) and render `--edit asset:cut-2`. Tell the creator what you changed in plain words.
+When the creator asks in words ("make the second clip twice as fast", "cut the city at 4 seconds", "put the logo top right from 2 to 5 s"), change the edit JSON yourself, no editor needed; then render. Copy the edit's file (above) to your work folder, change it, render `--edit <work>/edit.json`, and add it to the project as a document so the creator has it (`reminiscor-director project add <p> --media <work>/edit.json --name cut-2 --role document`). Tell the creator what you changed in plain words.
 
 ```json
 {"timeline_version": 1, "size": [1080, 1920], "fps": 30,
@@ -93,4 +97,5 @@ When the creator asks in words ("make the second clip twice as fast", "cut the c
 - `edit` blocks until Done: don't run it in the foreground of a short command, and don't start a second one while one is open: `add` brings more files into it.
 - `--names` go with `--clips` by order: a missing name shifts nothing, but two names for one clip do. Give every clip a name.
 - The preview in the page plays each clip's own file in the browser; a codec the browser can't play (ProRes, HEVC on some systems) shows black there but renders fine.
+- Stopping a render (the command cut off, a signal) stops its ffmpeg and removes the half-written film; so does the plugin being killed outright, within a second or so.
 - The page can preview a level only up to 0 dB; louder (`gain_db` > 0) is heard in the render.

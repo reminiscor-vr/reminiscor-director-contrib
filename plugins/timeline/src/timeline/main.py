@@ -4,10 +4,12 @@ the last line of stdout (reminiscor-director plugin API 1)."""
 from __future__ import annotations
 
 import json
+import signal
 import sys
 from pathlib import Path
 
 from . import edit as E
+from . import media
 from .media import MediaError, keep
 from .render import render
 
@@ -174,7 +176,20 @@ def handle(req: dict) -> dict:
     raise E.EditError(f"no command {cmd!r}: edit, add, close or render")
 
 
+def _stopped(signum, _frame) -> None:
+    """Stopped (cancelled, the command cut off): ffmpeg stops with us and
+    a half-written film goes."""
+    print(f"timeline: stopped ({signal.Signals(signum).name}): stopping ffmpeg", file=sys.stderr, flush=True)
+    media.stop_all()
+    for p in list(media.partials):
+        p.unlink(missing_ok=True)
+    raise SystemExit(128 + signum)
+
+
 def main() -> int:
+    for name in ("SIGTERM", "SIGINT", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), _stopped)
     try:
         req = json.loads(sys.stdin.read())
         answer = handle(req)
