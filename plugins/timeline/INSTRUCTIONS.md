@@ -25,7 +25,7 @@ reminiscor-director plugin run timeline edit --clips take:3/2 --names take-3-2 -
 - To go on with an earlier edit: `--edit asset:cut` (and the same `--clips`/`--names`, plus any new ones). The edit keeps its files in its run's folder and finds them there, but give them again anyway: the refs draw the Canvas lines.
 - `--asset-name` names the edit's asset; a run under the same name again is its next version.
 
-The command **waits until the creator presses Done** in the page (up to 55 minutes): run it in the background and tell the creator a browser tab opened with the editor. If they say no tab opened, the address is the last `timeline editor: http://127.0.0.1:…` line of the plugin's log (`<data>/logs/plugins/timeline.log`); give it to them. Every change is autosaved, so a page closed without Done (3 minutes with no word from it) still returns its last state, and the note says so. Cancel returns an error and saves nothing.
+The command **waits until the creator presses Done** in the page (up to 55 minutes): run it in the background and tell the creator a browser tab opened with the editor. If they say no tab opened, the address is the last `timeline editor: http://127.0.0.1:…` line of the plugin's log (`<data>/logs/plugins/timeline.log`); give it to them. Every change is autosaved, so a page closed without Done (3 minutes with no word from it) still returns its last state, and the note says so. Cancel returns an error and saves nothing. `close` (below) ends it from the chat.
 
 **More files while it's open.** When the creator wants another clip, sound or picture in the open editor (one of the project's, or one they just sent: add it to the project first), don't close it: send it there.
 
@@ -34,6 +34,14 @@ reminiscor-director plugin run timeline add --clips asset:ano_midnight_blue_audi
 ```
 
 It shows up in the page's media within a couple of seconds, highlighted; tell the creator to drag it onto a track. The note lists the names it got (a taken name gets `_2`). It goes to the editor opened last; with none open it says so, and then it's `edit` with those clips. `add` makes no asset: what it adds is saved in the edit when the creator presses Done.
+
+**Closing it from the chat.** When the creator says in the chat that they're done ("all set, render it", "close the timeline"), close it for them instead of asking them to press Done:
+
+```bash
+reminiscor-director plugin run timeline close
+```
+
+The page saves what it has (changes not yet autosaved too) and shows that Claude closed it; the `edit` run then returns the edit as Done would, its note starting with "closed at Claude's request". Wait for that run's answer before `render`. Close only on the creator's word: it ends their session in the page. With no editor open it says so.
 
 What the creator does there (the page lists the keys too): drag media onto a track; **B** blade, click a clip to cut it, **⌘B** cut at the playhead; drag a clip's edge to trim, its body to move (also to another track of the same kind), **⌥**-drag for a copy; a clip dropped over another cuts it away (overwrite); **⌘C/⌘V** paste at the playhead, **⌘D** duplicate after it, **⌫** delete, **⇧⌫** ripple delete; **M** marker; speed, level, fades, opacity, fit and the box (picture-in-picture presets) in the panel on the right; **Space** plays.
 

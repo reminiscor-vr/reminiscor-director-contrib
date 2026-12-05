@@ -68,7 +68,9 @@ def do_edit(req: dict) -> dict:
     if how == "cancelled":
         return {"error": "the creator cancelled in the editor: nothing saved"}
     note = summary(final)
-    if how == "closed":
+    if how == "asked":
+        note = "closed at Claude's request, with the page's last changes: " + note
+    elif how == "closed":
         note = "the editor's page was closed without Done; kept its last autosave: " + note
     elif how == "timeout":
         note = "the editor ran out of time (55 min); kept its last autosave, run edit again to go on: " + note
@@ -129,6 +131,36 @@ def do_add(req: dict) -> dict:
     return {"outputs": {"added": got["added"]}, "note": note}
 
 
+def do_close(req: dict) -> dict:
+    """Close the open editor as Done would: the page saves what it has, and
+    the `edit` run returns the edit."""
+    import time
+    import urllib.request
+    from .server import open_editors
+
+    editors = open_editors()
+    if not editors:
+        raise E.EditError("no timeline editor is open")
+    target = editors[0]
+    r = urllib.request.Request(target["url"] + "close", data=b"{}", method="POST")
+    try:
+        with urllib.request.urlopen(r, timeout=10) as resp:
+            json.loads(resp.read())
+    except OSError as e:
+        raise E.EditError(f"the open editor didn't answer: {e}") from e
+    for _ in range(40):  # until the edit run has its answer: its registry entry goes
+        if not any(i["url"] == target["url"] for i in open_editors()):
+            break
+        time.sleep(0.5)
+    else:
+        return {"outputs": {"closed": target["url"]},
+                "note": "asked the editor to close; it hasn't finished yet: the edit run will return the edit"}
+    note = "closed the editor; the edit run returns the edit (its last changes saved)"
+    if len(editors) > 1:
+        note += f"; {len(editors) - 1} more editor(s) still open"
+    return {"outputs": {"closed": target["url"]}, "note": note}
+
+
 def handle(req: dict) -> dict:
     cmd = req.get("command")
     if cmd == "edit":
@@ -137,7 +169,9 @@ def handle(req: dict) -> dict:
         return do_render(req)
     if cmd == "add":
         return do_add(req)
-    raise E.EditError(f"no command {cmd!r}: edit, add or render")
+    if cmd == "close":
+        return do_close(req)
+    raise E.EditError(f"no command {cmd!r}: edit, add, close or render")
 
 
 def main() -> int:

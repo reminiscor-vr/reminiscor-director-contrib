@@ -5,7 +5,8 @@ Under /<token>/: the page, /state (the edit and its sources), /media/<name>
 (a source file, with byte ranges for seeking), /still/<name>?t= (a frame),
 /peaks/<name> (the sound's level), /rev (bumped when sources are added),
 POST /save, /done, /cancel, /ping, /add (more sources, from the `add`
-command while the page is open).
+command while the page is open), /close (from the `close` command: the
+page saves what it has and the run ends).
 
 While it runs, a file in the registry folder says where it is, so `add`
 finds it: {url, pid, out_dir, started}."""
@@ -32,6 +33,7 @@ from . import media
 DEADLINE_S = 55 * 60
 UNOPENED_S = 15 * 60
 SILENT_S = 180
+CLOSE_WAIT_S = 6  # how long a close waits for the page's last save
 
 
 class Session:
@@ -46,6 +48,7 @@ class Session:
         self.stills: dict[tuple[str, float], bytes] = {}
         self.peaks: dict[str, list[float]] = {}
         self.rev = 0
+        self.closing = False
 
     def path_of(self, name: str) -> Path | None:
         s = self.edit["sources"].get(name)
@@ -142,7 +145,7 @@ def make_handler(s: Session):
                 if path == "/":
                     self._send(200, _page(), "text/html; charset=utf-8")
                 elif path == "/rev":
-                    self._json({"rev": s.rev})
+                    self._json({"rev": s.rev, "closing": s.closing})
                 elif path == "/state":
                     s.last_ping = time.time()
                     self._json({"rev": s.rev, "edit": E.for_disk(s.edit),
@@ -234,6 +237,15 @@ def make_handler(s: Session):
                     except (E.EditError, media.MediaError, ValueError) as e:
                         return self._json({"ok": False, "error": str(e)}, 400)
                     return self._json({"ok": True, "added": names, "rev": s.rev})
+                if path == "/close":  # from the close command: the page saves, else the last autosave stands
+                    page_there = s.last_ping and time.time() - s.last_ping < 30
+                    s.closing = True
+                    self._json({"ok": True, "page": bool(page_there)})
+                    if page_there:
+                        threading.Timer(CLOSE_WAIT_S, s.finish, ("asked",)).start()
+                    else:
+                        s.finish("asked")
+                    return
                 s.last_ping = time.time()
                 if path == "/ping":
                     return self._json({"ok": True})
@@ -247,7 +259,7 @@ def make_handler(s: Session):
                         return self._json({"ok": False, "error": str(e)}, 400)
                     self._json({"ok": True, "length": E.length(saved)})
                     if path == "/done":
-                        s.finish("done")
+                        s.finish("asked" if s.closing else "done")
                     return
                 self._send(404, b"not found", "text/plain")
             except (BrokenPipeError, ConnectionResetError):
@@ -318,7 +330,7 @@ def open_editor(edit: dict, out: Path, *, open_browser: bool = True, port: int =
                 s.finish("unopened")
             elif s.last_ping and now - s.last_ping > SILENT_S:
                 s.finish("closed")
-        time.sleep(0.3)  # let the last answer reach the page
+        time.sleep(2.0 if s.closing else 0.3)  # let the last answers reach the page
     finally:
         entry.unlink(missing_ok=True)
         httpd.shutdown()

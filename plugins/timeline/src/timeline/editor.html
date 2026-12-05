@@ -981,6 +981,13 @@ setInterval(async () => {
   if (finished || !ed) return;
   try {
     const r = await (await fetch("rev")).json();
+    if (r.closing) {                     // Claude closed it: save what's here, as Done does
+      finished = true; pauseAll(); clearTimeout(saveTimer);
+      const d = await post("done", forDisk()).catch(() => ({ ok: false }));
+      over(d.ok ? `Claude closed the editor. Your edit is saved: ${secs(d.length)}.<br><span class="muted">You can close this tab.</span>`
+                : `Claude closed the editor. The last autosave is kept.<br><span class="muted">You can close this tab.</span>`);
+      return;
+    }
     if (r.rev === rev) return;
     const st = await (await fetch("state")).json();
     const before = new Set(Object.keys(S));

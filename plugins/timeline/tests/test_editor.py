@@ -111,3 +111,59 @@ def _with_url(real, urls):
     def wrapped(edit, out, **kw):
         return real(edit, out, **kw, on_url=urls.append)
     return wrapped
+
+
+def _open_edit(tmp_path, monkeypatch, clip: Path) -> tuple[threading.Thread, dict, str, Path]:
+    monkeypatch.setenv("REMINISCOR_PLUGIN_DATA", str(tmp_path / "data"))
+    urls: list[str] = []
+    monkeypatch.setattr(server, "open_editor", _with_url(server.open_editor, urls))
+    out = tmp_path / "out"
+    out.mkdir()
+    result: dict = {}
+    req = {"api": 1, "command": "edit", "inputs": {"clips": [str(clip)]}, "config": {"open_browser": False},
+           "out_dir": str(out)}
+    th = threading.Thread(target=lambda: result.update(M.handle(req)))
+    th.start()
+    for _ in range(100):
+        if urls:
+            break
+        threading.Event().wait(0.05)
+    return th, result, urls[0], out
+
+
+@pytest.fixture
+def tone(tmp_path) -> Path:
+    p = tmp_path / "tone.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=d=3", str(p)], check=True)
+    return p
+
+
+def test_close_has_the_page_save_then_edit_returns(tmp_path, monkeypatch, tone):
+    th, result, base, out = _open_edit(tmp_path, monkeypatch, tone)
+    st = json.loads(call(base + "state")[1])            # the page is there
+    closed: dict = {}
+    ct = threading.Thread(target=lambda: closed.update(M.handle(
+        {"api": 1, "command": "close", "inputs": {}, "config": {}, "out_dir": str(tmp_path)})))
+    ct.start()
+    for _ in range(100):                                 # the page sees the request on its next poll
+        if json.loads(call(base + "rev")[1])["closing"]:
+            break
+        threading.Event().wait(0.05)
+    e = st["edit"]
+    e["markers"] = [{"at": 0.5, "label": "unsaved till now"}]
+    assert call(base + "done", e)[0] == 200
+    th.join(10)
+    ct.join(30)
+    assert result["note"].startswith("closed at Claude's request")
+    assert json.loads((out / "edit.json").read_text())["markers"][0]["label"] == "unsaved till now"
+    assert closed["note"].startswith("closed the editor")
+
+
+def test_close_with_no_page_keeps_the_autosave(tmp_path, monkeypatch, tone):
+    th, result, base, out = _open_edit(tmp_path, monkeypatch, tone)
+    got = M.handle({"api": 1, "command": "close", "inputs": {}, "config": {}, "out_dir": str(tmp_path)})
+    th.join(10)
+    assert not th.is_alive() and got["note"].startswith("closed the editor")
+    assert result["outputs"] == {"edit": "edit.json"}
+    with pytest.raises(E.EditError, match="no timeline editor is open"):
+        M.handle({"api": 1, "command": "close", "inputs": {}, "config": {}, "out_dir": str(tmp_path)})
