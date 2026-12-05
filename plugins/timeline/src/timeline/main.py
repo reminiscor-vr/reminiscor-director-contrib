@@ -8,15 +8,20 @@ import sys
 from pathlib import Path
 
 from . import edit as E
-from .media import MediaError
+from .media import MediaError, keep
 from .render import render
 
 OUT_EDIT = "edit.json"
 OUT_VIDEO = "edit.mp4"
 
 
-def _given(inputs: dict) -> dict[str, Path]:
-    return E.name_sources([Path(p) for p in inputs.get("clips") or []], inputs.get("names"))
+MEDIA = "media"
+
+
+def _given(inputs: dict, kept: Path | None = None) -> dict[str, Path]:
+    """The clips by name; with `kept`, each linked into that folder first."""
+    named = E.name_sources([Path(p) for p in inputs.get("clips") or []], inputs.get("names"))
+    return {n: keep(p, kept) for n, p in named.items()} if kept else named
 
 
 def _read(path: str) -> dict:
@@ -26,10 +31,10 @@ def _read(path: str) -> dict:
         raise E.EditError(f"{Path(path).name} is not JSON: {e}") from e
 
 
-def load(inputs: dict) -> dict:
+def load(inputs: dict, kept: Path | None = None) -> dict:
     """The edit to work on: the given one with its sources found, else a new
     one laid out from the clips."""
-    given = _given(inputs)
+    given = _given(inputs, kept)
     if inputs.get("edit"):
         raw = _read(inputs["edit"])
         if not isinstance(raw, dict):
@@ -56,14 +61,16 @@ def summary(e: dict) -> str:
 def do_edit(req: dict) -> dict:
     from .server import open_editor
 
-    e = load(req["inputs"])
+    e = load(req["inputs"], kept=Path(req["out_dir"]) / MEDIA)
     out = Path(req["out_dir"]) / OUT_EDIT
     out.write_text(json.dumps(E.for_disk(e), indent=1))
     how, final = open_editor(e, out, open_browser=bool(req["config"].get("open_browser", True)))
     if how == "cancelled":
         return {"error": "the creator cancelled in the editor: nothing saved"}
     note = summary(final)
-    if how == "closed":
+    if how == "asked":
+        note = "closed at Claude's request, with the page's last changes: " + note
+    elif how == "closed":
         note = "the editor's page was closed without Done; kept its last autosave: " + note
     elif how == "timeout":
         note = "the editor ran out of time (55 min); kept its last autosave, run edit again to go on: " + note
@@ -88,13 +95,83 @@ def do_render(req: dict) -> dict:
     return {"outputs": {"video": OUT_VIDEO}, "note": note[:2000]}
 
 
+def do_add(req: dict) -> dict:
+    """More clips for the editor `edit` has open, without closing it."""
+    import urllib.request
+    from .server import open_editors
+
+    inputs = req["inputs"]
+    named = E.name_sources([Path(p) for p in inputs.get("clips") or []], inputs.get("names"))
+    if not named:
+        raise E.EditError("give --clips (and --names) to add")
+    editors = open_editors()
+    if not editors:
+        raise E.EditError("no timeline editor is open: run `edit` with these clips "
+                          "(and --edit with the edit to go on with) instead")
+    target = editors[0]
+    folder = Path(target["out_dir"]) / MEDIA
+    files = [{"name": n, "path": str(keep(p, folder))} for n, p in named.items()]
+    req_ = urllib.request.Request(target["url"] + "add", data=json.dumps({"files": files}).encode(),
+                                  headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req_, timeout=120) as r:
+            got = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        got = json.loads(e.read() or b"{}")
+    except OSError as e:
+        raise E.EditError(f"the open editor didn't answer: {e}") from e
+    if not got.get("ok"):
+        raise E.EditError(f"the open editor refused the clips: {got.get('error', 'no reason given')}")
+    note = f"added to the open editor's media: {', '.join(got['added'])}"
+    renamed = [f"{n} as {a}" for n, a in zip(named, got["added"]) if n != a]
+    if renamed:
+        note += f" (names taken: {', '.join(renamed)})"
+    if len(editors) > 1:
+        note += f"; {len(editors)} editors are open, they went to the latest"
+    return {"outputs": {"added": got["added"]}, "note": note}
+
+
+def do_close(req: dict) -> dict:
+    """Close the open editor as Done would: the page saves what it has, and
+    the `edit` run returns the edit."""
+    import time
+    import urllib.request
+    from .server import open_editors
+
+    editors = open_editors()
+    if not editors:
+        raise E.EditError("no timeline editor is open")
+    target = editors[0]
+    r = urllib.request.Request(target["url"] + "close", data=b"{}", method="POST")
+    try:
+        with urllib.request.urlopen(r, timeout=10) as resp:
+            json.loads(resp.read())
+    except OSError as e:
+        raise E.EditError(f"the open editor didn't answer: {e}") from e
+    for _ in range(40):  # until the edit run has its answer: its registry entry goes
+        if not any(i["url"] == target["url"] for i in open_editors()):
+            break
+        time.sleep(0.5)
+    else:
+        return {"outputs": {"closed": target["url"]},
+                "note": "asked the editor to close; it hasn't finished yet: the edit run will return the edit"}
+    note = "closed the editor; the edit run returns the edit (its last changes saved)"
+    if len(editors) > 1:
+        note += f"; {len(editors) - 1} more editor(s) still open"
+    return {"outputs": {"closed": target["url"]}, "note": note}
+
+
 def handle(req: dict) -> dict:
     cmd = req.get("command")
     if cmd == "edit":
         return do_edit(req)
     if cmd == "render":
         return do_render(req)
-    raise E.EditError(f"no command {cmd!r}: edit or render")
+    if cmd == "add":
+        return do_add(req)
+    if cmd == "close":
+        return do_close(req)
+    raise E.EditError(f"no command {cmd!r}: edit, add, close or render")
 
 
 def main() -> int:

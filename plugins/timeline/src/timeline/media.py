@@ -132,3 +132,26 @@ def peaks(path: Path, per_second: int = 50) -> list[float]:
 def has_encoder(name: str) -> bool:
     done = subprocess.run([ffmpeg(), "-hide_banner", "-encoders"], capture_output=True, text=True)
     return any(line.split()[1:2] == [name] for line in done.stdout.splitlines() if line.strip())
+
+
+def keep(path: Path, folder: Path) -> Path:
+    """The file in `folder`, linked when the disk allows (no copy) else
+    copied: the director removes a run's staged inputs when the run ends,
+    and the edit must still find its files after that."""
+    folder.mkdir(parents=True, exist_ok=True)
+    path = Path(path)
+    try:
+        if path.resolve().parent == folder.resolve():
+            return path
+    except OSError:
+        pass
+    dest, n = folder / path.name, 2
+    while dest.exists():
+        if dest.stat().st_size == path.stat().st_size and os.path.samefile(dest, path):
+            return dest
+        dest, n = folder / f"{path.stem}_{n}{path.suffix}", n + 1
+    try:
+        os.link(path, dest)
+    except OSError:
+        shutil.copyfile(path, dest)
+    return dest

@@ -27,6 +27,18 @@ takes = { clips = "file:video|audio|image[]?", names = "text[]?", edit = "file:j
 returns = { edit = "file:json" }
 
 [[commands]]
+name = "add"
+description = "Add clips to the editor `edit` has open, without closing it: they appear in its media"
+takes = { clips = "file:video|audio|image[]", names = "text[]?" }
+returns = { added = "text[]?" }
+
+[[commands]]
+name = "close"
+description = "Close the editor `edit` has open, as Done does: its last changes are saved and edit returns the edit"
+takes = {}
+returns = { closed = "text?" }
+
+[[commands]]
 name = "render"
 description = "Cut and assemble an edit JSON into one MP4 (H.264/AAC) with ffmpeg"
 takes = { edit = "file:json", clips = "file:video|audio|image[]?", names = "text[]?", from_s = "number?", to_s = "number?" }
