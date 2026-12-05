@@ -33,6 +33,7 @@ def test_edit_serves_the_page_and_returns_what_done_saved(tmp_path, monkeypatch)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=25:d=3", "-f", "lavfi",
                     "-i", "sine=d=3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(clip)],
                    check=True)
+    monkeypatch.setenv("REMINISCOR_PLUGIN_DATA", str(tmp_path / "data"))
     urls: list[str] = []
     monkeypatch.setattr(server, "open_editor", _with_url(server.open_editor, urls))
     out = tmp_path / "out"
@@ -59,7 +60,21 @@ def test_edit_serves_the_page_and_returns_what_done_saved(tmp_path, monkeypatch)
     code, jpg, _ = call(base + "still/take-3-2?t=1")
     assert code == 200 and jpg[:2] == b"\xff\xd8"
     assert json.loads(call(base + "peaks/take-3-2")[1])["peaks"]
+    # the add command reaches the open editor; its file outlives the add run's own
+    staged = tmp_path / "staged"
+    staged.mkdir()
+    tone = staged / "tone.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=d=2", str(tone)], check=True)
+    rev = json.loads(call(base + "rev")[1])["rev"]
+    got = M.handle({"api": 1, "command": "add", "inputs": {"clips": [str(tone), str(clip)], "names": ["music", "take 3/2"]},
+                    "config": {}, "out_dir": str(tmp_path / "addrun")})
+    assert got["outputs"]["added"] == ["music", "take-3-2"]     # the same file under its name: no second copy
+    shutil.rmtree(staged)                                         # as the director removes a run's inputs
+    assert json.loads(call(base + "rev")[1])["rev"] == rev + 1
+    st = json.loads(call(base + "state")[1])
+    assert st["sources"]["music"]["kind"] == "audio"
     e = st["edit"]
+    e["tracks"][2]["clips"] = [{"src": "music", "at": 0, "in": 0, "out": 2}]
     bad = json.loads(json.dumps(e))
     bad["tracks"][0]["clips"][0]["speed"] = 99
     code, body, _ = call(base + "save", bad)
@@ -73,9 +88,23 @@ def test_edit_serves_the_page_and_returns_what_done_saved(tmp_path, monkeypatch)
     assert result["outputs"] == {"edit": "edit.json"}
     saved = json.loads((out / "edit.json").read_text())
     assert [c["out"] for c in saved["tracks"][0]["clips"]] == [1.0, 3.0]
-    assert saved["sources"]["take-3-2"]["path"] == str(clip)
-    assert E.length(E.check(saved)) == pytest.approx(1.5)
+    assert saved["sources"]["take-3-2"]["path"] == str(out / "media" / "shot.mp4")
+    assert Path(saved["sources"]["music"]["path"]).is_file()
+    assert saved["tracks"][2]["clips"][0]["src"] == "music"
+    assert not list((tmp_path / "data" / "sessions").glob("*.json"))   # gone from the registry
+    assert E.length(E.check(saved)) == pytest.approx(2.0)          # the music runs past the pictures' 1.5 s
     assert "markers: 1.00 s cut" in result["note"]
+
+
+def test_add_with_no_editor_open_says_so(tmp_path, monkeypatch):
+    monkeypatch.setenv("REMINISCOR_PLUGIN_DATA", str(tmp_path))
+    (tmp_path / "sessions").mkdir()
+    (tmp_path / "sessions" / "old.json").write_text(json.dumps({"url": "http://127.0.0.1:9/x/", "started": 0}))
+    clip = tmp_path / "a.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=d=1", str(clip)], check=True)
+    with pytest.raises(E.EditError, match="no timeline editor is open"):
+        M.handle({"api": 1, "command": "add", "inputs": {"clips": [str(clip)]}, "config": {}, "out_dir": str(tmp_path)})
+    assert not (tmp_path / "sessions" / "old.json").exists()
 
 
 def _with_url(real, urls):

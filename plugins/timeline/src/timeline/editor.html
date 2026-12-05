@@ -44,6 +44,8 @@ h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing
 .src { display: flex; gap: 8px; align-items: center; padding: 6px 10px; cursor: grab; border-bottom: 1px solid #23252a; }
 .src:hover { background: var(--panel2); }
 .src.missing { opacity: .45; cursor: not-allowed; }
+.src.fresh { animation: fresh 2.5s ease-out; }
+@keyframes fresh { from { background: #4a3c1f; } to { background: transparent; } }
 .src .th { width: 64px; height: 40px; border-radius: 3px; background: #000 center/cover no-repeat; flex: none;
   display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 18px; }
 .src .nm { font-weight: 600; word-break: break-all; }
@@ -770,6 +772,7 @@ function pool() {
   const box = $("srcs"); box.innerHTML = "";
   for (const [name, s] of Object.entries(S)) {
     const d = el("div", "src" + (s.missing ? " missing" : ""));
+    d.dataset.name = name;
     d.draggable = !s.missing;
     const th = el("div", "th");
     if (!s.missing && s.kind !== "audio") th.style.backgroundImage = `url("still/${encodeURIComponent(name)}?t=${s.kind === "video" ? Math.round((s.duration || 0) / 3 * 2) / 2 : 0}")`;
@@ -972,12 +975,30 @@ $("split").addEventListener("pointerdown", (e) => {
 addEventListener("resize", () => { if (ed) { sizeCanvas(); render(); needDraw = true; } });
 addEventListener("beforeunload", (e) => { if (dirty && !finished) { save(); e.preventDefault(); e.returnValue = ""; } });
 setInterval(() => { if (!finished) post("ping").catch(() => {}); }, 10000);
+// clips sent by the `add` command while the page is open land in the media
+let rev = 0;
+setInterval(async () => {
+  if (finished || !ed) return;
+  try {
+    const r = await (await fetch("rev")).json();
+    if (r.rev === rev) return;
+    const st = await (await fetch("state")).json();
+    const before = new Set(Object.keys(S));
+    rev = st.rev; S = st.sources; pool();
+    const fresh = Object.keys(S).filter((n) => !before.has(n));
+    if (fresh.length) {
+      status("added to the media: " + fresh.join(", "));
+      for (const n of fresh) { const d = [...document.querySelectorAll(".src")].find((x) => x.dataset.name === n); if (d) d.classList.add("fresh"); }
+    }
+    render();
+  } catch (_) {}
+}, 1500);
 
 // ---------- start ----------
 (async function start() {
   try {
     const r = await fetch("state"); const st = await r.json();
-    S = st.sources; ed = st.edit;
+    S = st.sources; ed = st.edit; rev = st.rev || 0;
     for (const t of ed.tracks) for (const c of t.clips) c._id = nextId++;
     ed.markers = ed.markers || [];
     setTool("select"); $("tSnap").classList.add("on");
