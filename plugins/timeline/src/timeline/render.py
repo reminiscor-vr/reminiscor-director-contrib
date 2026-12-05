@@ -8,7 +8,6 @@ speed (pitch kept), level and fades, summed."""
 
 from __future__ import annotations
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -64,7 +63,7 @@ def command(edit: dict, out: Path, *, quality: str = "high", start: float = 0.0,
     W, H = edit["size"]
     fps = edit["fps"]
     sources = edit["sources"]
-    args = [media.ffmpeg(), "-hide_banner", "-v", "error", "-y"]
+    args = [media.ffmpeg(), "-hide_banner", "-v", "error", "-nostdin", "-y"]
     graph: list[str] = [f"color=c=black:s={W}x{H}:r={_n(fps)}:d={_n(dur)},format=yuv420p[b0]"]
     audio: list[str] = []
     n_in = 0
@@ -173,7 +172,7 @@ def command(edit: dict, out: Path, *, quality: str = "high", start: float = 0.0,
         venc = ["-c:v", "mpeg4", "-q:v", {"18": "2", "23": "4", "28": "7"}[crf]]
     args += ["-filter_complex", ";".join(graph), "-map", "[vout]", "-map", "[aout]", *venc, "-pix_fmt", "yuv420p",
              "-r", _n(fps), "-c:a", "aac", "-b:a", "192k", "-ar", str(RATE), "-t", _n(dur),
-             "-movflags", "+faststart", str(out)]
+             "-movflags", "+faststart", "-f", "mp4", str(out)]
     return args, dur
 
 
@@ -185,11 +184,20 @@ def pick_encoder() -> str:
 
 
 def render(edit: dict, out: Path, *, quality: str = "high", start: float = 0.0, end: float | None = None) -> float:
-    args, dur = command(edit, out, quality=quality, start=start, end=end, encoder=pick_encoder())
+    """The film at `out`: written to a .part file beside it, renamed when
+    ffmpeg is done; a failed or stopped render leaves no file."""
+    part = out.with_name(out.stem + ".part" + out.suffix)
+    args, dur = command(edit, part, quality=quality, start=start, end=end, encoder=pick_encoder())
     print("ffmpeg " + " ".join(args[1:]), file=sys.stderr)
-    done = subprocess.run(args, capture_output=True, text=True)
-    if done.returncode != 0 or not out.is_file():
-        print(done.stderr, file=sys.stderr)
-        tail = [line for line in done.stderr.strip().splitlines() if line.strip()][-2:]
-        raise media.MediaError("ffmpeg failed rendering the edit: " + " / ".join(tail))
+    media.partials.add(part)
+    try:
+        done = media.run(args, text=True, writes=part)
+        if done.returncode != 0 or not part.is_file():
+            print(done.stderr, file=sys.stderr)
+            tail = [line for line in done.stderr.strip().splitlines() if line.strip()][-2:]
+            raise media.MediaError("ffmpeg failed rendering the edit: " + " / ".join(tail))
+        part.replace(out)
+    finally:
+        part.unlink(missing_ok=True)
+        media.partials.discard(part)
     return dur

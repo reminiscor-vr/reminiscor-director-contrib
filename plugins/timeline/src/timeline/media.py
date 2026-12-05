@@ -6,11 +6,75 @@ import json
 import math
 import os
 import shutil
+import signal
 import subprocess
+import sys
+import threading
+import time
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
+
+
+_running: set[subprocess.Popen] = set()
+partials: set[Path] = set()  # files being written, removed if the plugin is stopped
+_lock = threading.Lock()
+STOP_GRACE_S = 3.0
+
+
+def run(args: list[str], *, text: bool = False, writes: Path | None = None) -> subprocess.CompletedProcess:
+    """subprocess.run for ffmpeg and ffprobe, in a process group of its own
+    behind a guard (guard.py), so stopping the plugin stops them too, even a
+    plugin killed outright; `writes`, the file it writes, goes when it is
+    stopped. stop_all() stops what is running."""
+    if os.name == "posix":
+        rm = ["--rm", str(writes)] if writes else []
+        argv = [sys.executable, "-m", "timeline.guard", str(os.getpid()), *rm, "--", *args]
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=text,
+                             start_new_session=True)
+    else:
+        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=text,
+                             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+    with _lock:
+        _running.add(p)
+    try:
+        out, err = p.communicate()
+    finally:
+        with _lock:
+            _running.discard(p)
+    return subprocess.CompletedProcess(args, p.returncode, out, err)
+
+
+def stop_all() -> None:
+    """Stop every ffmpeg and ffprobe this process started: TERM to each
+    group, KILL to what is left after a few seconds."""
+    with _lock:
+        procs = list(_running)
+
+    def send(p: subprocess.Popen, sig) -> None:
+        try:
+            if os.name == "posix":
+                os.killpg(p.pid, sig)
+            elif sig == signal.SIGTERM:
+                p.terminate()
+            else:
+                p.kill()
+        except (ProcessLookupError, PermissionError, OSError):
+            pass
+
+    for p in procs:
+        send(p, signal.SIGTERM)
+    end = time.time() + STOP_GRACE_S + 1  # the guard gives its child STOP_GRACE_S itself
+    for p in procs:
+        try:
+            p.wait(max(0.0, end - time.time()))
+        except subprocess.TimeoutExpired:
+            send(p, getattr(signal, "SIGKILL", signal.SIGTERM))
+            try:
+                p.wait(2)
+            except subprocess.TimeoutExpired:
+                pass
 
 
 class MediaError(Exception):
@@ -61,8 +125,7 @@ def _rate(s: str | None) -> float:
 
 
 def probe(path: Path) -> Info:
-    done = subprocess.run([ffprobe(), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
-                          capture_output=True, text=True)
+    done = run([ffprobe(), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)], text=True)
     if done.returncode != 0:
         raise MediaError(f"{path.name} is no file ffmpeg can read: {done.stderr.strip()[-300:]}")
     data = json.loads(done.stdout or "{}")
@@ -96,12 +159,12 @@ def probe(path: Path) -> Info:
 
 def still(path: Path, at: float, height: int = 72) -> bytes:
     """One JPEG frame of a video (or the picture itself) at `at` seconds."""
-    args = [ffmpeg(), "-v", "error"]
+    args = [ffmpeg(), "-v", "error", "-nostdin"]
     if at > 0:
         args += ["-ss", f"{at:.3f}"]
     args += ["-i", str(path), "-frames:v", "1", "-vf", f"scale=-2:{height}", "-f", "image2", "-c:v", "mjpeg",
              "-q:v", "5", "pipe:1"]
-    done = subprocess.run(args, capture_output=True)
+    done = run(args)
     if done.returncode != 0 or not done.stdout:
         raise MediaError(f"no still of {path.name} at {at:.2f} s")
     return done.stdout
@@ -110,8 +173,8 @@ def still(path: Path, at: float, height: int = 72) -> bytes:
 def peaks(path: Path, per_second: int = 50) -> list[float]:
     """The sound's peak level per 1/per_second s, 0..1, mono."""
     rate = per_second * 40
-    done = subprocess.run([ffmpeg(), "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", str(rate),
-                           "-f", "s16le", "pipe:1"], capture_output=True)
+    done = run([ffmpeg(), "-v", "error", "-nostdin", "-i", str(path), "-vn", "-ac", "1", "-ar", str(rate),
+                "-f", "s16le", "pipe:1"])
     raw = done.stdout
     n = len(raw) // 2
     if not n:
@@ -130,7 +193,7 @@ def peaks(path: Path, per_second: int = 50) -> list[float]:
 
 
 def has_encoder(name: str) -> bool:
-    done = subprocess.run([ffmpeg(), "-hide_banner", "-encoders"], capture_output=True, text=True)
+    done = run([ffmpeg(), "-hide_banner", "-encoders"], text=True)
     return any(line.split()[1:2] == [name] for line in done.stdout.splitlines() if line.strip())
 
 
