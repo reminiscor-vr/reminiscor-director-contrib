@@ -269,7 +269,9 @@ One process per run:
    - **What a paid run spent:** `"usd": 0.12` (0: nothing was charged). Without it the project's spend counts the price.
    - **An error in words:** `{"error": "the score has no notes", "usd": 0}` fails the run with that message, whatever the exit code, and may still say what it spent.
 5. **stderr** is the plugin's log, appended to `<data>/logs/plugins/<name>.log`. Exit non-zero on failure: Claude sees the last lines of stderr, so make them say what went wrong in words.
-6. **Environment:** the director's clean environment plus `REMINISCOR_PLUGIN_API` (the version it is spoken to in), `REMINISCOR_FFMPEG` (the path of the director's ffmpeg: bring none of your own) and the plugin's own secrets as `PLUGIN_<NAME>`. The creator's Comfy key is never passed.
+6. **Environment:** the director's clean environment plus `REMINISCOR_PLUGIN_API` (the version it is spoken to in), `REMINISCOR_FFMPEG` (the path of the director's ffmpeg: bring none of your own), `REMINISCOR_PLUGIN_DATA` and the plugin's own secrets as `PLUGIN_<NAME>`. The creator's Comfy key is never passed.
+   - **ffmpeg by name:** the director's ffmpeg folder comes first on `PATH`, so `ffmpeg` and `ffprobe` called by name (by yt-dlp, say) are the director's.
+   - **The plugin's own data:** `REMINISCOR_PLUGIN_DATA` is a folder of the plugin's own (`<data>/plugins/.data/<name>/`), there before the run starts. Keep there what must outlive a run and an update: model weights, caches. An update or a re-add under the same name keeps it; `plugin remove` (or Delete on the plugins page) deletes it. The plugin's card shows how much space it takes.
 7. **Time:** a run is stopped after an hour. Runs go through the running app, so a long one finishes, and its files land in the project, even when Claude's command is cut off.
 
 Python, the whole contract:
