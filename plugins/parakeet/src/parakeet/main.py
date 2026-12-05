@@ -31,7 +31,7 @@ def transcribe(inputs: dict, out_dir: Path) -> dict:
     with tempfile.TemporaryDirectory(prefix="parakeet-") as tmp:
         wav = Path(tmp) / "sound.wav"
         seconds = model.to_wav(media, wav)
-        pieces = model.hear(wav, model.cache_dir(out_dir))
+        pieces = model.hear(wav, model.cache_dir())
     t = transcript.build(pieces, seconds, language=language, source=media.name, model=model.MODEL)
     (out_dir / OUT).write_text(transcript.dump(t), encoding="utf-8")
     return {"outputs": {"transcript": OUT, "seconds": t["seconds"], "segments": len(t["segments"])},

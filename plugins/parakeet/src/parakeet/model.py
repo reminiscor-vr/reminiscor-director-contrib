@@ -9,8 +9,9 @@ language it started in and misses speech in another after it, and long
 files are beyond what it takes at once. Silence and noise never reach it.
 
 The weights are fetched on the first run, at pinned revisions, into the
-director's data folder (`<data>/plugins-cache/parakeet`), not the plugin's
-own folder, which an update replaces."""
+plugin's own data folder the director passes as REMINISCOR_PLUGIN_DATA
+(`<data>/plugins/.data/parakeet`): it outlives updates, its size shows on the
+plugin's card, and `plugin remove` deletes it."""
 
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ VAD_REVISION = "b3e3ee3cce4c11ceb63b1a0b229d916069c1ddf6"
 VAD_FILES = ["config.json", "silero_vad.onnx"]
 MODEL = "nvidia/parakeet-tdt-0.6b-v3 (CC-BY-4.0), ONNX int8 export istupakov/parakeet-tdt-0.6b-v3-onnx, Silero VAD"
 CACHE_ENV = "PARAKEET_CACHE"  # overrides where the weights go (tests)
+DATA_ENV = "REMINISCOR_PLUGIN_DATA"  # the plugin's own data folder, given by the director
 
 
 class Refused(Exception):
@@ -63,15 +65,14 @@ def to_wav(media: Path, wav: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
-def cache_dir(out_dir: Path) -> Path:
-    """Where the weights live: PARAKEET_CACHE, else the data folder the run's
-    folder is in (`<data>/outputs/plugins/parakeet/<time>`), else the
-    Hugging Face cache, for a run by hand."""
+def cache_dir() -> Path:
+    """Where the weights live: PARAKEET_CACHE, else `weights` in the plugin's
+    data folder (REMINISCOR_PLUGIN_DATA), else the Hugging Face cache, for a
+    run by hand."""
     if os.environ.get(CACHE_ENV):
         return Path(os.environ[CACHE_ENV])
-    p = out_dir.resolve()
-    if len(p.parents) >= 4 and p.parents[1].name == "plugins" and p.parents[2].name == "outputs":
-        return p.parents[3] / "plugins-cache" / "parakeet"
+    if os.environ.get(DATA_ENV):
+        return Path(os.environ[DATA_ENV]) / "weights"
     return Path(os.environ.get("HF_HUB_CACHE") or Path.home() / ".cache" / "huggingface" / "hub")
 
 

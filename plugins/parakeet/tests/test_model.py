@@ -4,7 +4,8 @@ English line, silence. The speech is synthesised on the spot (`say` on a Mac,
 `espeak-ng` elsewhere), so its times are known from the pieces' lengths.
 
 `tools` tests: `uv run pytest -m tools`. The first run downloads the weights
-(about 0.7 GB) into PARAKEET_CACHE, else the Hugging Face cache."""
+(about 0.7 GB) into PARAKEET_CACHE, else REMINISCOR_PLUGIN_DATA/weights,
+else the Hugging Face cache."""
 
 from __future__ import annotations
 
