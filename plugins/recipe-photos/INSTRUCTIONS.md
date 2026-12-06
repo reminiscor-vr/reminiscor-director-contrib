@@ -16,6 +16,6 @@ Not for a picture that is part of a film (that is a frame or a plate of the film
 
 ## Notes
 
-- The brief is the script: one line per photo, what is in it and where. The look and the creator's photos of the person or product are settled in the same talk: the look goes into the fixed facts (`guide script` § 3), the photos become subjects (`guide script` § 5).
+- The brief is the script, one scene per photo: `## Scene 1: Roof` and a line on what is in it and where. The director refuses a script without `## Scene N: …` headings. The look and the creator's photos of the person or product are settled in the same talk: the look goes into the fixed facts (`guide script` § 3), the photos become subjects (`guide script` § 5).
 - Each image's prompt carries the look from the fixed facts.
 - Realistic means texture, a real lens and real light: write the camera and the light into the look, not "photorealistic".

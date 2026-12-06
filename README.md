@@ -12,7 +12,7 @@ Each folder under `plugins/` is one plugin.
 | [ytdlp](plugins/ytdlp) | A video or only its sound from a link (YouTube and other sites) as a project asset, a stretch of it if asked; [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Deno for YouTube, both installed with the plugin |
 | [timeline](plugins/timeline) | A multitrack edit of clips as in DaVinci Resolve (cut, trim, move, overlay, speed, copy and paste, markers) in an editor page it opens in the browser, saved as JSON and rendered to MP4 by ffmpeg, no AI |
 
-Recipes (plugin API 3, proposed: the director doesn't read them yet, [reminiscor-vr/seedance_director#370](https://github.com/reminiscor-vr/seedance_director/issues/370)):
+Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/reminiscor-vr/seedance_director/issues/370)):
 
 | Recipe | What it makes |
 |---|---|
@@ -373,9 +373,9 @@ Before the PR:
 
 # Making a recipe
 
-> Proposed (plugin API 3): this is the shape the director is asked to read; until it does, `plugin add` refuses a recipe.
+> Needs a director with recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/reminiscor-vr/seedance_director/issues/370)); an older one refuses a recipe at `plugin add`.
 
-A recipe is a plugin that runs nothing: a kind of project and the order of its steps. "Let's make photos", "a reel, auto": Claude starts a project with the recipe, and the Canvas shows that recipe's next step, so a photo project is never told to make a storyboard. Two recipes come with the director: `film` (its `guide/LOOP.md`), for a story when no kind is named, and `free`, no steps and no hints, for work that fits no recipe. A recipe can use anything on the creator's computer: other plugins, files, links, Claude's own work; a template for the site is a different thing (only what ComfyUI and Video Tools do, run on the server).
+A recipe is a plugin that runs nothing: a kind of project and the order of its steps. "Let's make photos", "a reel, auto": Claude starts a project with the recipe, and the Canvas shows that recipe's next step, so a photo project is never told to make a storyboard. Two recipes come with the program as plugins, `film` (the film; a story with no kind of work named gets it) and `free` (no steps and no hints: Claude does what is asked; work that fits no recipe gets it). Don't name a recipe `film` or `free`. The creator picks a recipe in the chat: Claude starts the project with `project new --recipe <name> [--mode auto]`. A recipe can use anything on the creator's computer: other plugins, files, links, Claude's own work; a template for the site is a different thing (only what ComfyUI and Video Tools do, run on the server).
 
 ```
 plugins/recipe-<name>/
@@ -406,7 +406,11 @@ ratio = "9:16"
 resolution = "720p"
 ```
 
-No `[[commands]]` and no `[comfy]`: a recipe is the one plugin that does nothing itself.
+No `[[commands]]` and no `[comfy]`: a recipe is the one plugin that does nothing itself. `INSTRUCTIONS.md` is still required.
+
+- `file`: the steps, `RECIPE.md` if left out.
+- `modes`: some of `auto`, `default`, `manual`; `default_mode` one of them.
+- `[recipe.project]` takes only these, as `project new` does: `ratio` (`16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`), `resolution` (`480p`, `720p`, `1080p`), `ai_caption`, `watermark_color`, `fps`. A value `project new` refuses makes `project new --recipe` fail.
 
 ## RECIPE.md
 
@@ -415,7 +419,7 @@ A title and one table, the same four columns as the film's `LOOP.md`:
 ```markdown
 | step | when | hint | Claude |
 |---|---|---|---|
-| idea | no_script | Next: what is the reel about — tell Claude | Ask for the idea; write a 15–30 s script. |
+| idea | no_script | Next: what is the reel about — tell Claude | Ask for the idea; write a 15–30 s script in scenes (`## Scene 1: Hook`). |
 | takes | shot.no_takes | Next: takes — ask Claude | Straight from text, no storyboard. |
 ```
 
@@ -426,17 +430,19 @@ A title and one table, the same four columns as the film's `LOOP.md`:
 
 Hints never block anything: the creator works in any order, and a skipped step is no error.
 
+**The script needs scenes.** Whatever a recipe makes, its brief is the project's script, and the director refuses a script without `## Scene N: <title>` headings ("the script has no scenes"). A step that writes it says how its scenes split: one per photo, one per part of a track, one per part of a cut.
+
 ### Checks
 
 | check | holds when the project has… |
 |---|---|
 | `no_script`, `no_facts`, `no_subjects`, `no_shots`, `timeline_empty`, `no_render` | the film's checks, as in `LOOP.md` |
 | `shot.no_storyboard`, `shot.no_takes`, `shot.no_output` | per shot, as in `LOOP.md` |
-| `no_asset:<role>` | no file the creator supplied in that role: `reference` (a picture), `source` (a video), `audio` |
-| `no_gen:<kind>` | nothing generated of that kind: `frame`, `grid`, `sheet`, `plate`, `take`, `track`, `image` |
+| `no_asset:<role>` | no file the creator supplied in that role: `reference` (a picture), `source` (a video), `audio`, `style`, `document`, … |
+| `no_gen:<kind>` | nothing generated of that kind: `grid`, `frame`, `take`, `sheet`, `plate`, `track`, `text`, `image` (a generated picture of no shot or subject) |
 | `no_made:<plugin>` | no asset made by a run of that plugin (`no_made:sampler`) |
 
-Discarded cards don't count. A check the program doesn't know makes its row never hold, so a newer recipe doesn't break an older program.
+A discarded card counts for none. A check the program doesn't know makes its row never hold, so a newer recipe doesn't break an older program.
 
 ## INSTRUCTIONS.md
 

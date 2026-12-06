@@ -21,4 +21,4 @@ default_mode = "default"
 uses = []                        # plugins it works with; missing: Claude offers to add them
 
 [recipe.project]                 # what `project new --recipe recipe-photos` starts with
-ratio = "4:5"
+ratio = "3:4"
