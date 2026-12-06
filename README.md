@@ -375,7 +375,7 @@ Before the PR:
 
 > Proposed (plugin API 3): this is the shape the director is asked to read; until it does, `plugin add` refuses a recipe.
 
-A recipe is a plugin that runs nothing: a kind of project and the order of its steps. "Let's make photos", "a reel, auto": Claude starts a project with the recipe, and the Canvas shows that recipe's next step, so a photo project is never told to make a storyboard. The film is the director's own built-in recipe (its `guide/LOOP.md`). A recipe can use anything on the creator's computer: other plugins, files, links, Claude's own work; a template for the site is a different thing (only what ComfyUI and Video Tools do, run on the server).
+A recipe is a plugin that runs nothing: a kind of project and the order of its steps. "Let's make photos", "a reel, auto": Claude starts a project with the recipe, and the Canvas shows that recipe's next step, so a photo project is never told to make a storyboard. Two recipes come with the director: `film` (its `guide/LOOP.md`), for a story when no kind is named, and `free`, no steps and no hints, for work that fits no recipe. A recipe can use anything on the creator's computer: other plugins, files, links, Claude's own work; a template for the site is a different thing (only what ComfyUI and Video Tools do, run on the server).
 
 ```
 plugins/recipe-<name>/
