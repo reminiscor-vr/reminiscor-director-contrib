@@ -1,0 +1,24 @@
+# A recipe (plugin API 3, proposed): a project made by a fixed order of steps,
+# each with its hint on the Canvas. No program of its own: the director reads
+# RECIPE.md, Claude reads INSTRUCTIONS.md.
+
+[plugin]
+name = "recipe-photos"
+description = "Recipe: a series of realistic photos from a brief, no script or storyboard"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 3
+
+[recipe]
+title = "Photo series"
+file = "RECIPE.md"
+modes = ["auto", "default", "manual"]
+default_mode = "default"
+uses = []                        # plugins it works with; missing: Claude offers to add them
+
+[recipe.project]                 # what `project new --recipe recipe-photos` starts with
+ratio = "4:5"

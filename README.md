@@ -12,6 +12,15 @@ Each folder under `plugins/` is one plugin.
 | [ytdlp](plugins/ytdlp) | A video or only its sound from a link (YouTube and other sites) as a project asset, a stretch of it if asked; [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Deno for YouTube, both installed with the plugin |
 | [timeline](plugins/timeline) | A multitrack edit of clips as in DaVinci Resolve (cut, trim, move, overlay, speed, copy and paste, markers) in an editor page it opens in the browser, saved as JSON and rendered to MP4 by ffmpeg, no AI |
 
+Recipes (plugin API 3, proposed: the director doesn't read them yet, [reminiscor-vr/seedance_director#ISSUE](https://github.com/reminiscor-vr/seedance_director/issues/ISSUE)):
+
+| Recipe | What it makes |
+|---|---|
+| [recipe-photos](plugins/recipe-photos) | A series of realistic photos from a brief, no script or storyboard |
+| [recipe-reels](plugins/recipe-reels) | A vertical reel, 15–30 s, straight to takes with no storyboard |
+| [recipe-music](plugins/recipe-music) | A track from the creator's own samples (`sampler`, `mixer`) |
+| [recipe-edit](plugins/recipe-edit) | A video cut from footage the creator has (`timeline`, `parakeet`, `ytdlp`) |
+
 ## Install one
 
 ```bash
@@ -359,6 +368,92 @@ Before the PR:
 - [ ] Node packs are pinned to a full commit id; a paid workflow has its free twin in `test/`.
 - [ ] `INSTRUCTIONS.md` says when not to use it.
 - [ ] A licence in `[plugin.meta]`; this repo is Apache-2.0.
+
+---
+
+# Making a recipe
+
+> Proposed (plugin API 3): this is the shape the director is asked to read; until it does, `plugin add` refuses a recipe.
+
+A recipe is a plugin that runs nothing: a kind of project and the order of its steps. "Let's make photos", "a reel, auto": Claude starts a project with the recipe, and the Canvas shows that recipe's next step, so a photo project is never told to make a storyboard. The film is the director's own built-in recipe (its `guide/LOOP.md`). A recipe can use anything on the creator's computer: other plugins, files, links, Claude's own work; a template for the site is a different thing (only what ComfyUI and Video Tools do, run on the server).
+
+```
+plugins/recipe-<name>/
+  plugin.toml        [recipe]: its title, modes, the plugins it works with, the new project's settings
+  RECIPE.md          the steps: the program reads the table
+  INSTRUCTIONS.md    for Claude: when to use it, what each mode means
+```
+
+## plugin.toml
+
+```toml
+[plugin]
+name = "recipe-reels"
+description = "Recipe: a vertical Reels/Shorts video, 15–30 s"
+
+[requires]
+plugin_api = 3
+
+[recipe]
+title = "Reels 9:16"
+file = "RECIPE.md"
+modes = ["auto", "default", "manual"]   # what the creator may ask for; Claude reads what each means in INSTRUCTIONS.md
+default_mode = "default"
+uses = ["ytdlp"]                         # plugins it works with; never required: Claude offers to add a missing one
+
+[recipe.project]                         # the new project's settings, as `project new` takes them
+ratio = "9:16"
+resolution = "720p"
+```
+
+No `[[commands]]` and no `[comfy]`: a recipe is the one plugin that does nothing itself.
+
+## RECIPE.md
+
+A title and one table, the same four columns as the film's `LOOP.md`:
+
+```markdown
+| step | when | hint | Claude |
+|---|---|---|---|
+| idea | no_script | Next: what is the reel about — tell Claude | Ask for the idea; write a 15–30 s script. |
+| takes | shot.no_takes | Next: takes — ask Claude | Straight from text, no storyboard. |
+```
+
+- **step**: a short name, shown by `project status` (`next: takes`).
+- **when**: the step is not done yet. Checks joined by `and`; the first row whose `when` holds is the next step. Rows with a `shot.` check hold per shot.
+- **hint**: what the Canvas shows the creator. Short, starts with `Next:`, says what they do or ask.
+- **Claude**: what Claude does at that step, pointing at the guide (`guide shots` § 4) or a plugin (`plugin guide sampler`) instead of retelling it, so the recipe stays right when they change.
+
+Hints never block anything: the creator works in any order, and a skipped step is no error.
+
+### Checks
+
+| check | holds when the project has… |
+|---|---|
+| `no_script`, `no_facts`, `no_subjects`, `no_shots`, `timeline_empty`, `no_render` | the film's checks, as in `LOOP.md` |
+| `shot.no_storyboard`, `shot.no_takes`, `shot.no_output` | per shot, as in `LOOP.md` |
+| `no_asset:<role>` | no file the creator supplied in that role: `reference` (a picture), `source` (a video), `audio` |
+| `no_gen:<kind>` | nothing generated of that kind: `frame`, `grid`, `sheet`, `plate`, `take`, `track`, `still` |
+| `no_made:<plugin>` | no asset made by a run of that plugin (`no_made:sampler`) |
+| `no_pick` | no card the creator starred as kept |
+
+Discarded cards don't count. A check the program doesn't know makes its row never hold, so a newer recipe doesn't break an older program.
+
+## INSTRUCTIONS.md
+
+As for any plugin (§ INSTRUCTIONS.md), and:
+
+- **When to use it**, and which recipe or the film to use instead.
+- **Needs**: the plugins in `uses`, and what to do without each.
+- **Modes**: what Claude asks and what it decides by itself in each. Every mode stops at Run cards: a paid run always waits for the creator's yes.
+
+[plugins/recipe-reels](plugins/recipe-reels) is a good model.
+
+## A recipe from a project
+
+A finished project can become a recipe: at least its steps in order and their settings (workflows, ratio, lengths); the Look, prompts and the rest when the creator wants the same style again. Never the creator's media. (Proposed, in the director's issue.)
+
+---
 
 ## License
 

@@ -1,0 +1,21 @@
+# A recipe (plugin API 3, proposed): a project made by a fixed order of steps,
+# each with its hint on the Canvas. No program of its own: the director reads
+# RECIPE.md, Claude reads INSTRUCTIONS.md.
+
+[plugin]
+name = "recipe-edit"
+description = "Recipe: a video cut from footage the creator has: sources, what is said, the cut, the render"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 3
+
+[recipe]
+title = "Edit from footage"
+file = "RECIPE.md"
+modes = ["auto", "default", "manual"]
+default_mode = "default"
+uses = ["timeline", "parakeet", "ytdlp"]

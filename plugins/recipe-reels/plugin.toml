@@ -1,0 +1,25 @@
+# A recipe (plugin API 3, proposed): a project made by a fixed order of steps,
+# each with its hint on the Canvas. No program of its own: the director reads
+# RECIPE.md, Claude reads INSTRUCTIONS.md.
+
+[plugin]
+name = "recipe-reels"
+description = "Recipe: a vertical Reels/Shorts video, 15–30 s, straight to takes with no storyboard"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 3
+
+[recipe]
+title = "Reels 9:16"
+file = "RECIPE.md"
+modes = ["auto", "default", "manual"]
+default_mode = "default"
+uses = ["ytdlp"]                 # optional: music or a reference from a link
+
+[recipe.project]
+ratio = "9:16"
+resolution = "720p"
