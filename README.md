@@ -12,7 +12,7 @@ Each folder under `plugins/` is one plugin.
 | [ytdlp](plugins/ytdlp) | A video or only its sound from a link (YouTube and other sites) as a project asset, a stretch of it if asked; [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Deno for YouTube, both installed with the plugin |
 | [timeline](plugins/timeline) | A multitrack edit of clips as in DaVinci Resolve (cut, trim, move, overlay, speed, copy and paste, markers) in an editor page it opens in the browser, saved as JSON and rendered to MP4 by ffmpeg, no AI |
 
-Recipes (plugin API 3, proposed: the director doesn't read them yet, [reminiscor-vr/seedance_director#ISSUE](https://github.com/reminiscor-vr/seedance_director/issues/ISSUE)):
+Recipes (plugin API 3, proposed: the director doesn't read them yet, [reminiscor-vr/seedance_director#370](https://github.com/reminiscor-vr/seedance_director/issues/370)):
 
 | Recipe | What it makes |
 |---|---|
