@@ -433,9 +433,8 @@ Hints never block anything: the creator works in any order, and a skipped step i
 | `no_script`, `no_facts`, `no_subjects`, `no_shots`, `timeline_empty`, `no_render` | the film's checks, as in `LOOP.md` |
 | `shot.no_storyboard`, `shot.no_takes`, `shot.no_output` | per shot, as in `LOOP.md` |
 | `no_asset:<role>` | no file the creator supplied in that role: `reference` (a picture), `source` (a video), `audio` |
-| `no_gen:<kind>` | nothing generated of that kind: `frame`, `grid`, `sheet`, `plate`, `take`, `track`, `still` |
+| `no_gen:<kind>` | nothing generated of that kind: `frame`, `grid`, `sheet`, `plate`, `take`, `track`, `image` |
 | `no_made:<plugin>` | no asset made by a run of that plugin (`no_made:sampler`) |
-| `no_pick` | no card the creator starred as kept |
 
 Discarded cards don't count. A check the program doesn't know makes its row never hold, so a newer recipe doesn't break an older program.
 
@@ -451,7 +450,7 @@ As for any plugin (§ INSTRUCTIONS.md), and:
 
 ## A recipe from a project
 
-A finished project can become a recipe: at least its steps in order and their settings (workflows, ratio, lengths); the Look, prompts and the rest when the creator wants the same style again. Never the creator's media. (Proposed, in the director's issue.)
+A finished project can become a recipe: at least its steps in order and their settings (workflows, ratio, lengths); the Look, prompts and the rest when the creator wants the same style again. Never the creator's media. (Later: a second version, with a ★ "keep this one" on any card.)
 
 ---
 
