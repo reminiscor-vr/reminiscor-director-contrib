@@ -1,0 +1,17 @@
+# A theme and nothing else: no program, no commands. The director lists it
+# as `theme-eva-01/eva-01` once the plugin is trusted; adding it changes no look.
+
+[plugin]
+name = "theme-eva-01"
+description = "Theme «Ева 01»: a control-room look for the Canvas and the pages in Unit-01's purple and green"
+
+[plugin.meta]
+license = "Apache-2.0 (the CSS), OFL-1.1 (the fonts in it, FONTS.md)"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+
+[[themes]]
+name = "eva-01"
+file = "themes/eva-01.css"
