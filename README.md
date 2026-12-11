@@ -21,6 +21,12 @@ Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/
 | [recipe-music](plugins/recipe-music) | A track from the creator's own samples (`sampler`, `mixer`) |
 | [recipe-edit](plugins/recipe-edit) | A video cut from footage the creator has (`timeline`, `parakeet`, `ytdlp`) |
 
+Themes:
+
+| Theme | How it looks |
+|---|---|
+| [theme-eva-01](plugins/theme-eva-01) | «Ева 01»: a control room in Unit-01's purple and lime green, on black with a glow, square corners, condensed capitals; set with `theme set theme-eva-01/eva-01` |
+
 ## Install one
 
 ```bash
