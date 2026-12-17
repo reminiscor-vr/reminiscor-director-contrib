@@ -21,6 +21,14 @@ Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/
 | [recipe-music](plugins/recipe-music) | A track from the creator's own samples (`sampler`, `mixer`) |
 | [recipe-edit](plugins/recipe-edit) | A video cut from footage the creator has (`timeline`, `parakeet`, `ytdlp`) |
 
+Story skills (for the director's `story-skills` plugin, [reminiscor-vr/seedance_director#423](https://github.com/reminiscor-vr/seedance_director/issues/423)): skills for Claude, not plugins, each a `SKILL.md` that writes into a Story as [skills/story-output.md](skills/story-output.md) says. Our own, written anew from the method of skills that carry no licence:
+
+| Skill | What it does |
+|---|---|
+| [source-intake](skills/source-intake) | A creator's text (novel, chat, synopsis) taken into a Story: whose story it is, graded A–D0 for the screen, what to keep, merge or cut |
+| [season-beats](skills/season-beats) | Save the Cat over a whole season and inside each episode, the emotional debt each episode ends on, where the paywall goes |
+| [episode-continuity](skills/episode-continuity) | The joins between episodes checked lowest layer first: causality, goal, body and knowledge, feelings, place and time, the hand-off |
+
 Themes:
 
 | Theme | How it looks |
