@@ -21,7 +21,7 @@ Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/
 | [recipe-music](plugins/recipe-music) | A track from the creator's own samples (`sampler`, `mixer`) |
 | [recipe-edit](plugins/recipe-edit) | A video cut from footage the creator has (`timeline`, `parakeet`, `ytdlp`) |
 
-Story skills (for the director's `story-skills` plugin, [reminiscor-vr/seedance_director#423](https://github.com/reminiscor-vr/seedance_director/issues/423)): skills for Claude, not plugins, each a `SKILL.md` that writes into a Story as [skills/story-output.md](skills/story-output.md) says. Our own, written anew from the method of skills that carry no licence:
+Story skills (for the director's `story-skills` plugin): skills for Claude, not plugins, each a folder under [skills/](skills) with a `SKILL.md`. Every one follows [skills/story-rules.md](skills/story-rules.md) when it runs; [skills/AUTHORING.md](skills/AUTHORING.md) is the checklist for writing or adapting one. All are our own English text, written from a source's method:
 
 | Skill | What it does |
 |---|---|

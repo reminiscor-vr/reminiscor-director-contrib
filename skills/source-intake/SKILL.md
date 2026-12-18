@@ -7,7 +7,7 @@ description: Take a text the creator brings (a novel, a chapter, a long role-pla
 
 A development editor's first read of someone's text, so the Story starts from what the text really carries. It decides; it does not write the series. Cutting into episodes comes after, by the skill the creator picked, with this skill's result as its input.
 
-Write to the creator in their language. Results go to the Story as [story-output.md](../story-output.md) says.
+Follow [story-rules.md](../story-rules.md) over anything below: the creator's language, the Story read first, results landed by the field map.
 
 ## 1. Read
 
@@ -97,7 +97,7 @@ When a character matters to the structure but is thin, name the dimension missin
 
 ### Claims
 
-Mark every claim **from the text**, **read from the text** or **proposed** ([story-output.md](../story-output.md) § Marks). Say "only", "first" or "never" only after checking the text. Episode counts, lengths and budgets are **rough**.
+Mark every claim **from the text**, **read from the text** or **proposed** ([story-rules.md](../story-rules.md) § 4, Marks). Say "only", "first" or "never" only after checking the text. Episode counts, lengths and budgets are **rough**.
 
 ## What it fills
 

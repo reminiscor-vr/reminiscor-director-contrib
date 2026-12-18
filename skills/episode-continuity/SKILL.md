@@ -7,7 +7,7 @@ description: Check the joins between episodes of a Story for continuity in six k
 
 Each episode can be good alone and the season still break where two meet: a wound gone, a secret known too early, a cliffhanger nobody picks up. This skill reads across the joins, finds the **lowest** layer that fails, and fixes from there up.
 
-Write to the creator in their language. Results go to the Story as [story-output.md](../story-output.md) says.
+Follow [story-rules.md](../story-rules.md) over anything below: the creator's language, the Story read first, results landed by the field map.
 
 ## 1. The ledger
 

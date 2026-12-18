@@ -9,7 +9,7 @@ Save the Cat at two scales: the season is one story with fifteen beats, and each
 
 The theory itself (the fifteen beats, the ten genres, the logline's four marks) is the `sw-story-structure` skill of `screenwriting-skills`; when it is installed, read it there for more than the table below. This skill adds only how it spreads over a micro-drama season.
 
-Write to the creator in their language. Results go to the Story as [story-output.md](../story-output.md) says.
+Follow [story-rules.md](../story-rules.md) over anything below: the creator's language, the Story read first, results landed by the field map.
 
 ## 1. What it starts from
 
