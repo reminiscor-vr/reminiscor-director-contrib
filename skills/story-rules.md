@@ -1,0 +1,76 @@
+# Story rules
+
+Every story skill in this folder reads this file before it runs, and follows it over anything the skill says. A skill's own text says only how it thinks; these rules say how its work reaches the creator and the Story.
+
+The **Story** is the reminiscor-director project that holds a season: its script, facts, characters, places and props, Episodes, threads and findings. The words used here (Story, Episode, Plan, Variant, Thread, Finding, Story change, Story revision, Field map, Skill workspace, Stack) mean what the director's glossary says; `reminiscor-director guide story` gives the commands and their exact options.
+
+## 1. Language and market
+
+- Write to the creator, and write everything that lands in the Story, in the Story's language (`story show` gives it), or the creator's language when the Story has none yet.
+- Write for the Story's market and platform. A skill carries a method, not a culture: no idioms, genre habits, names or settings of the source's country unless the creator's story is set there, and no regulator's rules of any one country.
+- Translate a skill's own terms into the creator's words; never show them its labels as jargon.
+
+## 2. Read the Story first
+
+- **Before every step**, read the current Story: `story show <p>` for the settings, the stack, characters and threads; `script show <p> --episode N` for the episodes the step touches; `episode show`, `story findings <p>` and the other small `show` commands for what the step needs. Note the revision you read.
+- Never work from memory of an earlier step, or from the skill workspace, for anything the Story holds. The creator may have changed it since.
+- **Coming back to a skill**: `story workspace <p> --skill <name>` says when the skill last landed ("last landed at revision N; the Story is at M"). Read `story revisions <p> --since N` and take that in before going on, so old notes don't undo the creator's edits.
+
+## 3. Names and ids
+
+- Name characters, places, props and Variants by the Story's subject ids (`sasha`, `kitchen-night`, `sasha-uniform`). A skill has no ids of its own (`C01`, `CHAR-…`) and no pairing table.
+- A name in prose ("Сашка") is matched to a subject through its name and `aliases`. When a name matches none, propose a new subject (or a new alias) in the Story change; never invent an id quietly.
+- A look, a time of day or a state of a prop that the camera must show is a Variant (`variant_of` the base), not a new subject.
+
+## 4. Where results go
+
+- A step's result is a **Story change**: the Story's own shape (settings, characters, acts, episodes, threads, findings, extras), written by the skill's field map (`FIELD-MAP.md` beside its `SKILL.md`).
+- Land it with `story apply <p> --file change.json --base <revision you read>`, or a small command (`script set --episode N --base …`, `episode set`, `thread add`, `finding add`). Landing needs no yes: every revision can be undone. When the creator says "show me first", use `--dry-run` and land on their word.
+- If the write is refused because the Story moved, read it again and redo the step on what is there now. Never force it.
+- `apply` keeps what the creator set by hand and says what it skipped: tell the creator in one line.
+- Remove nothing silently. A removal is named in the change and said in the chat.
+- **The script's fixed lines.** Under an episode's `## Episode N: title` comes its `>` synopsis (2–3 sentences: the goal, who opposes it, the turn), then `Hook: …` and `Cliff: …`. Acts are `# Act N: title` headings. Everything else the skill has about an episode goes into the synopsis prose or into `extras`.
+- **Plans.** A skill writes scenes, not plans. Claude cuts each scene into plans (`### 06.03 · 0:05 · kitchen-night · day 3`, `With:`, `On screen: "…"`, `Speaker (delivery): "line"`) by the director's guide, with lengths from the Story's `pacing`.
+- **Threads** name their setup, echoes and payoff by plan (`06.03`) or, before plans exist, by episode (`ep 6`). A thread's status is worked out by the director; never write one.
+- **Handoff**: what holds at an Episode's end (who knows what, who holds what, looks, relations, open debts) is the Episode's `handoff`, a short text.
+- **Characters** carry `role` (lead / support / minor), `aliases` and `voice` (a short description of how they sound). Their arc and anything else go in `notes`.
+- **Extras.** What the Story has no field for goes to `extras` under the skill's name, on the record it belongs to. Nothing in the program reads it; keep it short.
+- **No paywall.** The Story holds none for now. A skill writes nothing about paywalls, not even in extras.
+- **Marks.** A claim the creator will act on carries one mark in its text: **from the text** (stated in the source or script), **read from the text** (a strong reading of it) or **proposed** (the skill's suggestion). Counts, lengths and budgets are **rough**.
+
+## 5. Findings
+
+- An AI finding has its `check` (`<skill>.<kind>`, e.g. `continuity.knowledge`), its `severity`, its `evidence` (a short quote from the text) and its target: a plan, an episode, a range of episodes or the whole Story. It says what fails and proposes a fix.
+- **Severity**:
+  - **error**: the story breaks here for a viewer: a contradiction, a hole in cause and effect, a character knowing what they can't, a payoff with nothing set up;
+  - **warning**: it holds but works badly: a soft hook, a scene with no change, a set-up left too long;
+  - **note**: a choice to look at again; nothing is wrong.
+- A skill with levels of its own maps them onto these three in its field map.
+- A new review of a target replaces that check's earlier findings there.
+- A finding the creator marked **intended** stays as it is: don't raise it again while its text is unchanged. Mark one intended only on the creator's word.
+- A review's verdict for the whole run ("not ready: fix causality first") is said in the chat and kept in the workspace, never as a finding.
+
+## 6. The skill workspace
+
+- `story workspace <p> --skill <name>` gives the skill's folder for this Story. It holds only working notes: drafts, rejected ideas, a review's verdict, what the creator said no to.
+- **Never a copy of the Story's data**: no character list, script, thread ledger, episode map or state file. The next step reads those from the Story.
+- No acceptance flags or hashes. A result is accepted when it landed as a revision and was not undone.
+
+## 7. The creator decides
+
+- The Story's mode (auto, default, manual) wins over the skill's own questions and stops: in auto, take the skill's stop as a recommendation and go on; in manual, stop wherever the creator would want to choose.
+- One step per answer when the skill says to stop and ask. Never chain steps the creator didn't ask for.
+- The stack changes only on the creator's word. "Let's try X" is one run of X; the stack stays.
+- **Never skip part of a step silently.** If a part can't be done (no source text for it, a step too large, a rule here forbids it), say so in one line and go on with the rest.
+
+## 8. What a skill never does
+
+- **No paid generation of its own.** Anything that costs money (images, video, sound, a paid model) runs through the director: its price, its Run card and the creator's yes. A skill calls no API, service or model of its own.
+- **Video and images follow the director's own guides.** A skill's shot lists, prompts and storyboards are not used.
+- **Install, download or sign up for nothing.** No packages, no scripts, no web pages fetched, no accounts.
+- **No getting past a platform's checks.** No advice, word swaps or tricks for passing a platform's face, likeness or content checks or its moderation. If the story needs what a platform forbids, say so plainly and let the creator decide.
+- **No content that is a red line anywhere**: sexual content involving minors, real people put in sexual or defaming scenes, instructions for real harm. Stop and say why.
+
+## When the director has no story commands yet
+
+If `reminiscor-director guide story` doesn't answer, the director is older than the Story. Say so in one line, ask the creator to update it, and stop before writing anything; the skill can still answer questions about the creator's text in the chat.
