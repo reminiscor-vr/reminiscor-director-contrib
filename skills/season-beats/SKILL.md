@@ -1,25 +1,27 @@
 ---
 name: season-beats
-description: Lay Save the Cat's beats over a whole season of a vertical micro-drama and inside each episode at once: which episode carries the catalyst, the midpoint, all-is-lost; each episode's inner beats and the emotional debt it ends on; where the paywall goes. Use when outlining a season, placing hooks and the paywall, or checking an outline's shape.
+description: Lay Save the Cat's beats over a whole season of a vertical micro-drama and inside each episode at once - which episode carries the catalyst, the midpoint, all-is-lost; each episode's inner beats, its opening hook from seven kinds, the cliff it ends on from five forms, and the emotional debt it leaves. Use when outlining a season, placing the beats, hooks and cliffs, or checking an outline's shape.
 ---
 
 # season-beats
 
-Save the Cat at two scales: the season is one story with fifteen beats, and each episode is a small story with its own. On top of both, every episode ends owing the viewer something, and the paywall sits where the owing peaks.
+Method after [catyiqian/qianqianwriting](https://github.com/catyiqian/qianqianwriting)@`436088b3bb2ebeae5cf26663fa92525512460f5b` (no licence), on Blake Snyder's *Save the Cat*: method only, written anew, no text taken. Hooks and cliffs after [lixiaoxiao9888-create/short-drama-factory](https://github.com/lixiaoxiao9888-create/short-drama-factory)@`f679435ded588ae4739a05125fb7d36f86ed8bc9` (MIT); its notice is in [NOTICE.md](NOTICE.md).
 
-The theory itself (the fifteen beats, the ten genres, the logline's four marks) is the `sw-story-structure` skill of `screenwriting-skills`; when it is installed, read it there for more than the table below. This skill adds only how it spreads over a micro-drama season.
+Save the Cat at two scales: the season is one story with fifteen beats, and each episode is a small story with its own. On top of both, every episode opens on a hook and ends on a cliff that leaves the viewer owed something.
 
-Follow [story-rules.md](../story-rules.md) over anything below: the creator's language, the Story read first, results landed by the field map.
+The theory itself (the fifteen beats, the ten genres, the logline's four marks) is Blake Snyder's, and the table below is all of it this skill needs. It adds how the beats spread over a micro-drama season, and the hooks and cliffs that hold the episodes together.
+
+Follow [story-rules.md](../story-rules.md) over anything below. Where each result lands is in [FIELD-MAP.md](FIELD-MAP.md).
 
 ## 1. What it starts from
 
-The Story's logline and characters, and the season's size: episodes and their length. The size may still be open (it is decided while the story is made): then propose one from the story and its length, marked **proposed**, and say what it trades (more episodes: more hooks to pay; fewer: less room for the middle).
+Read `story show <p>` and `script show <p>` first: the logline and characters, the episodes and threads already mapped, the format target, and the beat sheet in Story settings (`beats`), set by the Story's template. Coming back, read what changed since the last landing (story-rules § 2). The season's size is episodes and their length. The size may still be open (it is decided while the story is made): then propose one from the story and its length, marked **proposed**, and say what it trades (more episodes: more hooks to pay; fewer: less room for the middle).
 
 Done when the logline, the leads and a size (given or proposed) are on the table.
 
 ## 2. The season
 
-Place the fifteen beats on the season by share of its length, then round each to an episode:
+When the Story has a beat sheet (`beats`), use its beats and positions: it is the creator's template, and this skill writes to it. Without one, place the fifteen beats on the season by share of its length, then round each to an episode:
 
 | Beat | Share of the season |
 |---|---|
@@ -39,7 +41,7 @@ Place the fifteen beats on the season by share of its length, then round each to
 | Finale | 80–99% |
 | Final image (answers the opening image) | last moments |
 
-Give the catalyst, the midpoint, all-is-lost and the break into three each an episode of its own. Group the episodes into acts by the breaks.
+Give the catalyst, the midpoint, all-is-lost and the break into three each an episode of its own. Group the episodes into acts by the breaks. A conflict closes within thirty episodes at most; a longer season is a run of conflicts, each with its own close, inside the acts.
 
 **Stop**: show the season map (beat → episodes, the acts) and wait for the creator's yes or changes before going on.
 
@@ -50,9 +52,45 @@ Inside each episode, a short grid by its length, as shares of it:
 - up to 60 s: **hook, set-up, catalyst, struggle, climax, ending hook**;
 - 1–3 min: **hook, set-up with the save-the-cat moment, catalyst, choice, midpoint, the villain's pressure, dark night, climax, ending hook**.
 
-The hook opens on action or conflict in the first seconds. The seconds of the hook and of the cliffhanger stay the writer's: give shares, and let the script set the plans.
+The seconds of the hook and of the cliffhanger stay the writer's: give shares, and let the script set the plans. A longer episode (past about two and a half minutes) also needs a **mid hook** near its half: new information, a new threat or half a reversal that raises the price. It must not outshine the cliff.
 
-## 4. The debt
+Every 15–30 seconds something visible changes: the stakes, the evidence, who stands where.
+
+## 4. The hook
+
+Each episode opens straight on a peak of conflict or on something wrong, in its first three seconds. Seven kinds:
+
+1. **Life or death**: the hero is thrown into an emergency in the first frame.
+2. **Humiliation**: the opposition attacks something concrete of the hero's (their work, their place, their name) in front of others, so we know at once whom to root for.
+3. **The card shown**: someone dismissed is revealed the next moment by real standing or proof; or the hero's own card is snatched away.
+4. **The object that betrays**: one concrete, filmable thing breaks the calm (a paper that falls out, a card found empty).
+5. **The rule broken**: an event against normal logic (a message from tomorrow).
+6. **The soft contrast**: a child, an animal, an old person softens a hard scene. A child is never used as a weapon in a grown-ups' fight.
+7. **The everyday emergency**: a sharp sound, a sum of money, people watching, in a job or a home the viewer knows.
+
+**Never open on**: waking up, opening curtains, a long drive, a narrator's backstory, idle talk, a voice-over or monologue in the first seconds.
+
+**The first episode** runs in five steps: a visual punch; the opposition's scheme said plainly, with a number or a deadline; the hero pressed into a corner; the hero's first counter-move by the middle of the episode; the opposition pays a visible price, and the cliff. **Episodes 1–3**: 1 locks the harm done and the hero's stance; 2 replays the evidence or raises the test with new information; 3 grows a private quarrel into a public one, about money or a relationship. Don't end these three on a bare question.
+
+Write the hook in a line for each episode: its kind and what we see.
+
+## 5. The cliff
+
+Each episode ends on a cut at its peak. Five forms:
+
+1. **About to be exposed**: cut the instant before a hidden identity is seen.
+2. **Danger frozen**: cut just before the harm lands.
+3. **The line that turns it**: at the height of the mockery, the hero says one short, everyday line; then silence.
+4. **Two terrible choices**: two costs equally bad, against the clock.
+5. **The held landing**: for gentle and grown-up stories, a small gesture or look held, then black; the pull is what happens between them.
+
+Fit the form to the episode's conflict: a duel of words ends on the turning line; a hero preparing while someone scoffs ends a second before the proof; an identity gap on exposure; a relationship on the held landing; a mystery of rules on the truth half shown. A long episode prefers exposure or the two choices; with the turning line, add a silent reaction.
+
+**The way each episode is won** rotates: power of identity, hard evidence, an ally switching sides, a higher authority (the law, the rules, frozen assets), a mask torn off, plain force, something taken away (disowned, disinherited), public shame, the opposition's trap turning on itself. The same way doesn't come back within three episodes.
+
+Write the cliff in a line for each episode: its form and the last thing we see.
+
+## 6. The debt
 
 Each episode ends owing the viewer one of three debts:
 
@@ -60,13 +98,9 @@ Each episode ends owing the viewer one of three debts:
 - **relationship**: I need to know what these two are to each other;
 - **truth**: I need to know who is lying, what really happened.
 
-Rotate the kinds across the season; the climax episode owes all three at once. For each episode, write its debt and what the next episode's opening must pick up.
+Rotate the kinds across the season; the climax episode owes all three at once. For each episode, write its debt and what the next episode's opening must pick up: the next episode answers its cliff within its first lines.
 
-## 5. The paywall
-
-Put it right after the season's catalyst or right after its midpoint, where the debt is highest. Write the episode and why that one; when both fit, say what each choice trades.
-
-## 6. The seven rules
+## 7. The seven rules
 
 Check the season against them; each broken one is a finding:
 
@@ -78,18 +112,16 @@ Check the season against them; each broken one is a finding:
 6. **The hero changes**: there is an arc.
 7. **The hero chooses**: the key choice is the hero's, not luck's.
 
-## 7. Characters
+## 8. Characters
 
 Give each lead **one primary drive** (survival, love, revenge, protection, freedom) and the hero's **save-the-cat moment** (what, in which episode).
 
-## With a hook skill in the same stack
-
-When the creator also picked a skill for hooks and cliffhangers, this one writes the acts and the paywall, and the hook skill refines each episode's `ending_hook`.
+**Stop.** Show the season with each episode's beat, hook, cliff and debt, and land on the creator's yes (or at once in auto mode).
 
 ## What it fills
 
-`acts` (acts and season beats with their episodes), `episodes` (season beat, inner grid as shares, `ending_hook` with its kind of debt and what the next must pick up), `paywall` (episode and reason), `characters` (primary drive, save-the-cat moment), `threads` (set-ups and payoffs, the final image answering the first), `findings` (broken rules).
+The script's `# Act` headings; per episode, its `Hook:` and `Cliff:` lines and the beat it carries in its `>` synopsis; Story settings `beats` (the beat sheet's beats placed at their episodes and shares); characters (`notes`: primary drive, save-the-cat moment); Threads (set-ups and payoffs, the final image answering the opening one, by episode); `extras[season-beats]` on each Episode (season beat, inner grid, hook kind, cliff form, the way it is won, the debt and what the next must pick up, the mid hook); findings `beats.*` (broken rules, a way of winning repeated too soon). Nothing about a paywall.
 
 ---
 
-Method after [catyiqian/qianqianwriting](https://github.com/catyiqian/qianqianwriting), on Blake Snyder's *Save the Cat*; written anew, no text taken.
+Written for reminiscor-director-contrib under Apache-2.0; method after catyiqian/qianqianwriting, written anew, no text taken, and short-drama-factory's hooks and cliffs, written anew in our own words.

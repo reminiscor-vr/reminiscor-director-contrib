@@ -1,0 +1,38 @@
+# episode-continuity: field map
+
+Where each piece of episode-continuity's result goes in a Story. Rules for every skill: [story-rules.md](../story-rules.md).
+
+## Reads
+
+| When | Command | For |
+|---|---|---|
+| step 1 | `story show <p>` | characters (`aliases`, `role`), places, props, Variants, threads, `pacing`, format target |
+| step 1 | `script show <p> --episode N` for the episode before the range and each in it | the text reviewed, with its plans |
+| step 1 | `episode show <p> N` | each Episode's `handoff` and the script version it was made on |
+| step 1 | `story findings <p>` | code findings, earlier AI findings, findings marked intended |
+| coming back | `story workspace <p> --skill episode-continuity`, then `story revisions <p> --since N` | what changed since |
+
+The one-episode review's source keeps a ledger of set-ups, people, props and rules, and a rolling state file, read before each episode and updated after. Here they are the Story's Threads, subjects, `facts` and each Episode's `handoff`.
+
+## Writes
+
+| Result | Story target | Note |
+|---|---|---|
+| a failing join kind | finding: `check` `continuity.causality` / `.goal` / `.knowledge` / `.feelings` / `.place-time` / `.join`; target the plan (`07.04`) or the episode; `evidence` a short quote; what fails and the fix proposed | Severity by story-rules § 5 and step 5: a broken layer is **error**; a weak one **warning**. |
+| a thread problem (payoff with no set-up, set-up long past its payoff, a prop in the wrong hand) | finding `continuity.thread`, target the plan or episode | A thread end naming a plan that no longer exists is a code check's, not this skill's. |
+| a dead or gone character speaking, a speaker no character of the Story, numbers that don't add up across episodes | finding `continuity.gone` / `continuity.speaker` / `continuity.numbers` | |
+| a failing kind of one episode | finding `review.opening` / `.cliff` / `.shape` / `.pacing` / `.shown` / `.inner-voice` / `.lines` / `.doubter`, target the plan or episode | |
+| a finding's observation, why it may hurt, the experience to improve | the finding's text | |
+| the strengths a fix must keep, how far a fix may reach, what to recheck | `extras[episode-continuity]` on the Finding | |
+| levels of the source (P0 / P1 / P2) | error / warning / note | |
+| holds / at risk / fails / not checked per kind | the chat; the workspace | Only fails (and at-risk worth naming) become findings. |
+| an over-correction risk noted | nothing, or a finding of severity **note** if the creator asks | |
+| the verdict (ready / not ready, which layer first) | the chat and the workspace | Never a finding. |
+| a lead's state at an episode's end | Episode `handoff` | Kept with its script version by the director. |
+| a fix the creator picked | the script: `script set <p> --episode N --base <revision read>` | Only in step 7. |
+
+A new review of a target replaces this skill's earlier findings for that check there. A finding the creator marked intended isn't raised again while its text is unchanged. Nothing is written about a paywall.
+
+## Workspace
+
+The verdict per run, the holds / at risk / fails table, findings the creator rejected and why, fixes tried and rolled back. Nothing the Story holds.

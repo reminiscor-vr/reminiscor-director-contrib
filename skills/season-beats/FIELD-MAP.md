@@ -1,0 +1,37 @@
+# season-beats: field map
+
+Where each piece of season-beats' result goes in a Story change. Rules for every skill: [story-rules.md](../story-rules.md).
+
+## Reads
+
+| When | Command | For |
+|---|---|---|
+| step 1 | `story show <p>` | logline, characters, format target, the beat sheet `beats`, threads |
+| step 1 | `script show <p>` | acts and episodes already mapped, their synopses, hooks and cliffs |
+| coming back | `story workspace <p> --skill season-beats`, then `story revisions <p> --since N` | what changed since |
+
+The hook and cliff method's source keeps a ledger file of its own (set-ups, people, props, rounds, the ways each episode is won) and a rolling state file, read before every episode. Here they are the Story: Threads, subjects, each Episode's `handoff` and `extras[season-beats]`.
+
+## Writes
+
+| Result | Story target | Note |
+|---|---|---|
+| season size, when proposed | Story settings format target, on the creator's yes | **rough** until then. |
+| the fifteen beats (or the template's) at their episodes | Story settings `beats` | Writes to the sheet the template set; with no sheet, the fifteen beats as one. |
+| acts by the breaks | `# Act N: title` headings at their first episodes | |
+| an episode's season beat | the `>` synopsis names it in prose; `extras[season-beats]` on the Episode | |
+| the inner grid (shares of the episode) | `extras[season-beats]` on the Episode | Shares, not seconds: the plans set the seconds. |
+| hook: kind and what we see | `Hook:` line; the kind → `extras[season-beats]` | |
+| mid hook (long episodes) | `extras[season-beats]` on the Episode | |
+| cliff: form and the last thing we see | `Cliff:` line; the form → `extras[season-beats]` | |
+| the debt (character / relationship / truth) and what the next opening must pick up | `extras[season-beats]` on the Episode; what is owed also in the Episode's `handoff` ("open debts") | |
+| the way the episode is won | `extras[season-beats]` on the Episode | |
+| a lead's primary drive, the hero's save-the-cat moment | character `notes` | |
+| set-ups and payoffs, the final image answering the opening one | Threads, ends by episode (`ep 1`, `ep 12`) | |
+| a broken rule of the seven; a way of winning back within three episodes; a cliff the next episode doesn't pick up | finding `beats.<rule>` / `beats.rotation` / `beats.pickup`, target the episode or range, `evidence` a short quote | Severity: the hero not choosing, no change, an unpicked cliff **warning**; a repeat too soon **note**. |
+
+Nothing is written about a paywall, in the script, the settings or `extras`.
+
+## Workspace
+
+Season maps the creator turned down, alternatives for a hook or a cliff not taken. Nothing the Story holds.

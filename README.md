@@ -23,11 +23,18 @@ Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/
 
 Story skills (for the director's `story-skills` plugin): skills for Claude, not plugins, each a folder under [skills/](skills) with a `SKILL.md`. Every one follows [skills/story-rules.md](skills/story-rules.md) when it runs; [skills/AUTHORING.md](skills/AUTHORING.md) is the checklist for writing or adapting one. All are our own English text, written from a source's method:
 
-| Skill | What it does |
-|---|---|
-| [source-intake](skills/source-intake) | A creator's text (novel, chat, synopsis) taken into a Story: whose story it is, graded A–D0 for the screen, what to keep, merge or cut |
-| [season-beats](skills/season-beats) | Save the Cat over a whole season and inside each episode, the emotional debt each episode ends on, where the paywall goes |
-| [episode-continuity](skills/episode-continuity) | The joins between episodes checked lowest layer first: causality, goal, body and knowledge, feelings, place and time, the hand-off |
+Each skill has its `FIELD-MAP.md` (where its result lands in the Story) and, for a source under MIT, Apache or CC-BY, a `NOTICE.md` with the source's licence. One skill per step, in the order of the stacks:
+
+| Step | Skill | What it does | Method after |
+|---|---|---|---|
+| Idea and greenlight | [greenlight](skills/greenlight) | An idea taken to GO PILOT, REVISE or STOP: where it plays, engine × fresh twist, eight axes scored, the biggest risk and the cheapest test, a premise and a three-episode pilot | Hao0321/ai-short-drama (MIT) |
+| Source adaptation | [source-intake](skills/source-intake) | A creator's text (novel, chat, synopsis) taken into a Story: whose story it is, graded A–D0 for the screen, what to keep, merge or cut | zhlmi/narrative-to-screen-reader (no licence: method only) |
+| Source adaptation | [novel-breakdown](skills/novel-breakdown) | The text read chapter by chapter into story units, ranked payoffs, characters and world with evidence, each unit judged for the screen, and episode candidates | zenstory-ai/drama-skills (MIT) |
+| Bible and characters | [story-bible](skills/story-bible) | The story core and its knot, the engine that escalates, world rules, characters as two-way leverage, looks, places, props, secrets and who knows, and the episode map with goal, turn, hook, cliff and hand-off | zenstory-ai/drama-skills (MIT) |
+| Season outline and hooks | [season-beats](skills/season-beats) | Save the Cat over the season and inside each episode, seven kinds of opening hook, five forms of cliff, the debt each episode leaves | catyiqian/qianqianwriting (no licence: method only); short-drama-factory (MIT) |
+| Episode scripts | [episode-scripts](skills/episode-scripts) | Episodes written as scenes with action and lines from the map, for Claude to cut into plans | zenstory-ai/drama-skills (MIT) |
+| Review | [episode-continuity](skills/episode-continuity) | The joins between episodes checked lowest layer first, and each episode on its own (opening, cliff, pacing, lines, what is shown), with findings and the smallest fix | Tomsawyerhu/Chinese-WebNovel-Skill (no licence: method only); short-drama-factory (MIT) |
+| De-AI | [humanizer](skills/humanizer) | Machine-made prose in the Story rewritten to read like the writer, without touching what happens | blader/humanizer (MIT), adapted: its text kept |
 
 Themes:
 
