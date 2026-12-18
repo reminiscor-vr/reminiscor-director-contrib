@@ -5,13 +5,19 @@ description: Take a text the creator brings (a novel, a chapter, a long role-pla
 
 # source-intake
 
+Method after [zhlmi/narrative-to-screen-reader](https://github.com/zhlmi/narrative-to-screen-reader)@`35398e9072ee38d0b959149ef92a8d54c3159e94` (no licence): method only, written anew, no text taken.
+
 A development editor's first read of someone's text, so the Story starts from what the text really carries. It decides; it does not write the series. Cutting into episodes comes after, by the skill the creator picked, with this skill's result as its input.
 
-Follow [story-rules.md](../story-rules.md) over anything below: the creator's language, the Story read first, results landed by the field map.
+Follow [story-rules.md](../story-rules.md) over anything below. Where each result lands is in [FIELD-MAP.md](FIELD-MAP.md).
+
+## 0. The Story first
+
+Read `story show <p>`: the language and market, the logline and characters if the creator already set any, the stack (which skill cuts the text into episodes after this one). What the Story already holds is the creator's: grade the text against it, and propose changes to it, never overwrite it. Coming back to a Story this skill already worked on, read what changed since it last landed (story-rules § 2) before reading the workspace notes.
 
 ## 1. Read
 
-Read the whole text, in parts when it is long, and keep a running ledger: when each character appears, each turn in a relationship, each object as it enters and returns, each change of place, each emotional peak.
+Read the whole text, in parts when it is long, and keep a running ledger of the source in the workspace: when each character appears, each turn in a relationship, each object as it enters and returns, each change of place, each emotional peak, each with its place in the source (chapter, paragraph). The ledger is notes about the source, not the Story's data: what the Story takes from it lands in step 5.
 
 - Very long (a novel of many volumes): ask which part to take first.
 - Very short (a page, an idea): give a short verdict instead: is there enough for a story yet, and what to add. Stop there.
@@ -62,9 +68,16 @@ Then the grade:
 
 Show the **diagnosis**, in this order: frame, grade, strengths, weaknesses, the main risk of developing it the wrong way, what to keep first, closure, which next step fits, one main step and one fallback. Ask which step to do. Wait for the answer: one step per answer, never a chain.
 
-## 5. The step
+## 5. The step, and landing it
 
-Do the one step the creator chose, by the table in step 3, with the reference below.
+Do the one step the creator chose, by the table in step 3, with the reference below. Then land what it settled as one Story change, by the field map, with `--base` set to the revision read in step 0:
+
+- the logline, the leads and the people around them as characters (matched to the Story's subjects by name and `aliases`, with `role`, and want, fear, defence and what is missing in `notes`), the places and props that carry the story;
+- the frame, what carries it, the real end point and keep / merge / cut, as an "Adaptation" part of `facts`;
+- the object lines and relationship turns as threads-to-be, in `extras`, until the next step gives them episodes;
+- risks and scenes to open as findings on the whole Story.
+
+The diagnosis itself (grade, strengths, weaknesses) is said in the chat and kept in the workspace.
 
 ## Reference
 
@@ -101,8 +114,8 @@ Mark every claim **from the text**, **read from the text** or **proposed** ([sto
 
 ## What it fills
 
-`logline` (with its frame), `characters` (want, fear, defence, what is missing), `places` and `props` that carry the story, `threads` (each object's line and each turn in a relationship, setup → payoff, with where in the source), `acts` (what carries it, the real end point), `findings` (risks, scenes to open, merge or cut with their tests). Each item points back to its place in the source (chapter, paragraph).
+Story settings `logline`; characters (`role`, `aliases`, `notes`: want, fear, defence, what is missing), places and props that carry the story; `facts` (Adaptation: frame, what carries it, the real end point, keep / merge / cut with their tests); `extras[source-intake]` on Story settings (grade, threads-to-be with their places in the source); findings `intake.*` on the whole Story (risks, scenes to open). Each item points back to its place in the source (chapter, paragraph).
 
 ---
 
-Method after [zhlmi/narrative-to-screen-reader](https://github.com/zhlmi/narrative-to-screen-reader); written anew, no text taken.
+Written for reminiscor-director-contrib under Apache-2.0; method after zhlmi/narrative-to-screen-reader, written anew, no text taken.
