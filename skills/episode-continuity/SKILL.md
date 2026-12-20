@@ -15,6 +15,8 @@ Follow [story-rules.md](../story-rules.md) over anything below. Where each resul
 
 **By the unit** (story-rules § 1). A **serial** takes every step. **One story** (a short film, or each story of an anthology) has no joins and no cliff: step 1 builds the leads' state at the story's start from the bible, step 2 runs its first five kinds across the story's own scenes (the sixth, the join, is dropped), step 3 holds without the delays carried past an episode's end, step 4 reads the ending as landing the story's result, and step 8 writes no hand-off. **One moment** (a social short) takes step 4 alone, with the opening, the shape (one turn), pacing, what is shown and lines, then steps 5 to 7. The beat sheet's audits (theme, object, stakes, reversals) are the structure step's: don't repeat them here. In an anthology, each Episode is read on its own; a character who comes back keeps what never changes in them, nothing more.
 
+**Prose is not reviewed here.** A chapter told by `prose-telling` (an Episode's `extras["prose-telling"]`) is checked by that skill's own last steps (its self-check and review), which read for a page, not a screen; this review reads the script only.
+
 **How deep**: a **quick** review (the default) gives the three to five findings that matter most, and the strengths a fix must keep; a **focused** review takes one kind (lines, cliffs, continuity) and marks the rest "not checked"; a **full** review takes every kind. Whatever was not read is said, with how much was: never claim a full pass you didn't make.
 
 ## 1. The ledger
