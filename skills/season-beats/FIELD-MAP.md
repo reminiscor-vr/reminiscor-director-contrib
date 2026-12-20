@@ -28,7 +28,11 @@ The hook and cliff method's source keeps a ledger file of its own (set-ups, peop
 | the way the episode is won | `extras[season-beats]` on the Episode | |
 | a lead's primary drive, the hero's save-the-cat moment | character `notes` | |
 | set-ups and payoffs, the final image answering the opening one | Threads, ends by episode (`ep 1`, `ep 12`) | |
-| a broken rule of the seven; a way of winning back within three episodes; a cliff the next episode doesn't pick up | finding `beats.<rule>` / `beats.rotation` / `beats.pickup`, target the episode or range, `evidence` a short quote | Severity: the hero not choosing, no change, an unpicked cliff **warning**; a repeat too soon **note**. |
+| an episode pressing, releasing or both | `extras[season-beats]` on the Episode | |
+| the season's curve (V, staircase, wave, build and burst, drop, mix) | Story settings `extras[season-beats]` | On the creator's yes; **proposed** until then. |
+| a broken rule of the eight; a way of winning back within three episodes; a cliff the next episode doesn't pick up | finding `beats.<rule>` / `beats.rotation` / `beats.pickup`, target the episode or range, `evidence` a short quote | Severity: the hero not choosing, no change, an unpicked cliff **warning**; a repeat too soon **note**. |
+| a false cliff; an idle delay (a truth debt carried with nothing paid); an answer that makes old evidence a lie or comes from nowhere | finding `beats.false-cliff` / `beats.idle-delay` / `beats.answer`, target the episode | **warning**; an answer from nowhere at the season's main question **error**. |
+| pressure spinning in place; a big card played before its beat | finding `beats.pressure` / `beats.early-card`, target the range | **warning**. |
 
 Nothing is written about a paywall, in the script, the settings or `extras`.
 

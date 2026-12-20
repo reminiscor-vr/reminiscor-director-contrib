@@ -29,3 +29,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+The list of what is not a cliff (§5), the rule that a delay must pay something (§6) and the rule of pressure and release (§7, rule 8) follow the method of `oh-story-claudecode`: its hook types with their false positives and its curve shapes (`story-short-analyze/references/stage2-3-structure-emotion.md`), what a delay delivers and how an answer is judged (`story-short-analyze/references/analysis-short-suspense.md`), and its ledger of pressure and release (`story-review/references/quality-rubric.md`).
+
+The source is [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) at commit `82bd19d2685729c826b91d1d85a1399632d59f4a`, under the MIT licence below. **What we changed:** we took its method, not its text: our part is written anew in English in our own words, without its Chinese web-fiction market, genre packs, word lists, platform rules or paywall, and reads and writes the Story instead of the source's own files.
+
+**Its scripts are not carried or run.** We read those of the skills we drew on as data: `measure-short-metrics.js` counts characters, sections and prose metrics of a story file; `validate-short-output.js` checks the analysis's own output files and fields; both only read local files and print. None uses the network, `eval`, `new Function` or encoded payloads.
+
+```
+MIT License
+
+Copyright (c) 2025-2026 oh-story-claudecode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

@@ -21,7 +21,9 @@ The one-episode review's source keeps a ledger of set-ups, people, props and rul
 | a failing join kind | finding: `check` `continuity.causality` / `.goal` / `.knowledge` / `.feelings` / `.place-time` / `.join`; target the plan (`07.04`) or the episode; `evidence` a short quote; what fails and the fix proposed | Severity by story-rules § 5 and step 5: a broken layer is **error**; a weak one **warning**. |
 | a thread problem (payoff with no set-up, set-up long past its payoff, a prop in the wrong hand) | finding `continuity.thread`, target the plan or episode | A thread end naming a plan that no longer exists is a code check's, not this skill's. |
 | a dead or gone character speaking, a speaker no character of the Story, numbers that don't add up across episodes | finding `continuity.gone` / `continuity.speaker` / `continuity.numbers` | |
-| a failing kind of one episode | finding `review.opening` / `.cliff` / `.shape` / `.pacing` / `.shown` / `.inner-voice` / `.lines` / `.doubter`, target the plan or episode | |
+| an idle delay (an open question carried with nothing paid); an answer that makes old evidence a lie or stands on nothing planted | finding `continuity.idle-delay` / `continuity.answer`, target the episode | Idle delay **warning**; an answer on nothing planted **error**. |
+| a broken promise | finding `review.stupid-to-lose` / `.enemy-spared` / `.promise-unpaid` / `.win-taken`, target the plan or episode | Always **error**. |
+| a failing kind of one episode | finding `review.opening` / `.cliff` / `.shape` / `.pacing` / `.shown` / `.inner-voice` / `.lines` / `.doubter`, target the plan or episode | A false cliff is `review.cliff`, **warning**. |
 | a finding's observation, why it may hurt, the experience to improve | the finding's text | |
 | the strengths a fix must keep, how far a fix may reach, what to recheck | `extras[episode-continuity]` on the Finding | |
 | levels of the source (P0 / P1 / P2) | error / warning / note | |

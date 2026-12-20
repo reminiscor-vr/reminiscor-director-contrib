@@ -5,7 +5,7 @@ description: Lay Save the Cat's beats over a whole season of a serial (a vertica
 
 # season-beats
 
-Method after [catyiqian/qianqianwriting](https://github.com/catyiqian/qianqianwriting)@`436088b3bb2ebeae5cf26663fa92525512460f5b` (no licence), on Blake Snyder's *Save the Cat*: method only, written anew, no text taken. Hooks and cliffs after [lixiaoxiao9888-create/short-drama-factory](https://github.com/lixiaoxiao9888-create/short-drama-factory)@`f679435ded588ae4739a05125fb7d36f86ed8bc9` (MIT); its notice is in [NOTICE.md](NOTICE.md).
+Method after [catyiqian/qianqianwriting](https://github.com/catyiqian/qianqianwriting)@`436088b3bb2ebeae5cf26663fa92525512460f5b` (no licence), on Blake Snyder's *Save the Cat*: method only, written anew, no text taken. Hooks and cliffs after [lixiaoxiao9888-create/short-drama-factory](https://github.com/lixiaoxiao9888-create/short-drama-factory)@`f679435ded588ae4739a05125fb7d36f86ed8bc9` (MIT); false cliffs, idle delays, and pressure and release method after [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)@`82bd19d2685729c826b91d1d85a1399632d59f4a` (MIT). Their notices are in [NOTICE.md](NOTICE.md).
 
 Save the Cat at two scales: the season is one story with fifteen beats, and each episode is a small story with its own. On top of both, every episode opens on a hook and ends on a cliff that leaves the viewer owed something.
 
@@ -90,6 +90,17 @@ Fit the form to the episode's conflict: a duel of words ends on the turning line
 
 Write the cliff in a line for each episode: its form and the last thing we see.
 
+**What is not a cliff.** Each of these looks like an ending hook and owes the viewer nothing; each is a finding:
+
+- people gasp or stare, but no new fact comes out and nobody's standing changes;
+- a promise of more with nothing in it ("this is only the beginning", "they have no idea what's coming"), where a real cliff shows a corner of the card;
+- the same threat or insult again, with the stakes no higher than last time;
+- "she made up her mind", and the next episode shows no act that follows from it;
+- a new trouble from nowhere, not caused by the last move, which breaks the chain instead of pulling it;
+- a piece of backstory dropped in, where the cliff needed evidence half opened.
+
+Each has a real twin: an act cut before it lands, a higher stake or a harder condition put to the hero, a card shown at its corner, proof opened at the place that matters, a public turn that changes how people address or stand by someone, a relationship frozen at the moment it turns, a deadline that arrives, a blow that strikes straight back from the move just made. Turn a false cliff into its twin.
+
 ## 6. The debt
 
 Each episode ends owing the viewer one of three debts:
@@ -100,9 +111,11 @@ Each episode ends owing the viewer one of three debts:
 
 Rotate the kinds across the season; the climax episode owes all three at once. For each episode, write its debt and what the next episode's opening must pick up: the next episode answers its cliff within its first lines.
 
-## 7. The seven rules
+**A delay must pay something.** An episode that carries a truth debt forward without answering it still delivers one of: a new piece of evidence that can be checked; a new reading of an old one; a change in who holds the evidence or where someone stands; the hero's own choice, with what it costs; or the true answer to a smaller question. An episode whose only news is that the secret goes deeper is an idle episode, and a finding. When the answer finally comes, the old evidence stays true under the new reading (the reveal changes what it meant, not what happened), and the answer comes from what was planted, not from a new character or a new rule brought in for it.
 
-Check the season against them; each broken one is a finding:
+## 7. The rules
+
+Check the season against them (the first seven are Snyder's); each broken one is a finding:
 
 1. **Save the cat**: the hero earns sympathy by a small act early, in the first episode's first seconds.
 2. **Pope in the pool**: exposition comes inside a scene that holds attention by itself.
@@ -111,6 +124,7 @@ Check the season against them; each broken one is a finding:
 5. **One magic**: one supernatural or improbable premise, no second.
 6. **The hero changes**: there is an arc.
 7. **The hero chooses**: the key choice is the hero's, not luck's.
+8. **Pressure and release**: mark each episode as pressing on the hero, releasing (a counter-move, a win, a sweet moment), or both. Pressure builds the release, so it may run for several episodes, but every pressing episode still gives the hero a card held back, a small counter or a clue; a run of episodes that only hits the hero is pressure spinning in place. The other way round, the season's biggest cards (the identity revealed, the decisive proof, the full revenge) are not played before the beats that carry them: spent early, they leave the middle with nothing to build to. The run lengths follow the curve the season has, chosen by genre and agreed with the creator: **V** (pressed down, then lifted), **the staircase** (small wins growing to a big one), **the wave** (rounds of push and pull, hurt and sweetness), **build and burst** (pressure held to around the middle, then one release), **the drop** (a sudden fall: tragedy, horror), or a mix with one of them leading.
 
 ## 8. Characters
 
@@ -120,8 +134,8 @@ Give each lead **one primary drive** (survival, love, revenge, protection, freed
 
 ## What it fills
 
-The script's `# Act` headings; per episode, its `Hook:` and `Cliff:` lines and the beat it carries in its `>` synopsis; Story settings `beats` (the beat sheet's beats placed at their episodes and shares); characters (`notes`: primary drive, save-the-cat moment); Threads (set-ups and payoffs, the final image answering the opening one, by episode); `extras[season-beats]` on each Episode (season beat, inner grid, hook kind, cliff form, the way it is won, the debt and what the next must pick up, the mid hook); findings `beats.*` (broken rules, a way of winning repeated too soon). Nothing about a paywall.
+The script's `# Act` headings; per episode, its `Hook:` and `Cliff:` lines and the beat it carries in its `>` synopsis; Story settings `beats` (the beat sheet's beats placed at their episodes and shares); characters (`notes`: primary drive, save-the-cat moment); Threads (set-ups and payoffs, the final image answering the opening one, by episode); `extras[season-beats]` on each Episode (season beat, inner grid, hook kind, cliff form, the way it is won, the debt and what the next must pick up, the mid hook, press or release); Story settings `extras[season-beats]` (the season's curve); findings `beats.*` (broken rules, a way of winning repeated too soon, a false cliff, an idle delay, pressure spinning in place or a card played too early). Nothing about a paywall.
 
 ---
 
-Written for reminiscor-director-contrib under Apache-2.0; method after catyiqian/qianqianwriting, written anew, no text taken, and short-drama-factory's hooks and cliffs, written anew in our own words.
+Written for reminiscor-director-contrib under Apache-2.0; method after catyiqian/qianqianwriting, written anew, no text taken, short-drama-factory's hooks and cliffs, and oh-story-claudecode's checks of false hooks, idle delays and pressure and release, each written anew in our own words.

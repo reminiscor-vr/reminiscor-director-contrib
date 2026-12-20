@@ -5,7 +5,7 @@ description: Review a Story's episodes - across the joins, six kinds of continui
 
 # episode-continuity
 
-Method after [Tomsawyerhu/Chinese-WebNovel-Skill](https://github.com/Tomsawyerhu/Chinese-WebNovel-Skill)@`96709f477f4b59be856ebb10bec052dd0452b846` (no licence), its chapter acceptance: method only, written anew, no text taken. The one-episode review after [lixiaoxiao9888-create/short-drama-factory](https://github.com/lixiaoxiao9888-create/short-drama-factory)@`f679435ded588ae4739a05125fb7d36f86ed8bc9` (MIT); its notice is in [NOTICE.md](NOTICE.md).
+Method after [Tomsawyerhu/Chinese-WebNovel-Skill](https://github.com/Tomsawyerhu/Chinese-WebNovel-Skill)@`96709f477f4b59be856ebb10bec052dd0452b846` (no licence), its chapter acceptance: method only, written anew, no text taken. The one-episode review after [lixiaoxiao9888-create/short-drama-factory](https://github.com/lixiaoxiao9888-create/short-drama-factory)@`f679435ded588ae4739a05125fb7d36f86ed8bc9` (MIT); broken promises, idle delays and false cliffs method after [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)@`82bd19d2685729c826b91d1d85a1399632d59f4a` (MIT). Their notices are in [NOTICE.md](NOTICE.md).
 
 Each episode can be good alone and the season still break where two meet: a wound gone, a secret known too early, a cliffhanger nobody picks up. This skill reads across the joins, finds the **lowest** layer that fails, and fixes from there up; then it reads each episode on its own.
 
@@ -40,12 +40,14 @@ Against the Story's threads: a payoff with no set-up, a set-up long past its pla
 
 Also across the joins: numbers and countdowns add up from one episode to the next; someone gone stays gone (a dead or vanished character doesn't speak later); a speaker who is no character of the Story is a finding.
 
+**A delay pays something.** An episode that carries an open question (who lied, what really happened) past its end without answering it delivers at least one of: new evidence that can be checked, a new reading of old evidence, a change in who holds the evidence or where someone stands, the hero's own choice with its cost, or the true answer to a smaller question. An episode that only says the secret goes deeper is idle: a finding. When the answer comes, the evidence shown before stays true under it, and the answer stands on what was planted, not on a new character or a new rule.
+
 ## 4. Each episode on its own
 
 Then read each episode alone, as a viewer meets it. Its numbers are the Story's `pacing` (story-rules § 1); micro-drama's are in brackets. Mark each kind **holds**, **at risk**, **fails** or **not checked**.
 
 - **The opening**: the first lines show conflict or something wrong; no waking up, idle talk, recap or narrator's backstory; no voice-over or monologue in the first seconds.
-- **The cliff**, where the format has one (story-rules § 4): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. Where it has none, the end lands the story's result.
+- **The cliff**, where the format has one (story-rules § 4): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. It is not a false one: people gasping with no new fact and no one's standing changed; a promise of more with nothing in it ("this is only the beginning"); the same threat again with the stakes no higher; "he decided" with no act from it in the next episode; a new trouble from nowhere, not caused by the last move; backstory where evidence half opened was due. Where the format has no cliff, the end lands the story's result.
 - **Shape**: an episode longer than the Story's `pacing.mid_hook_after` (micro-drama: 2:30) has a mid hook; scenes are few enough for the length; two scenes in the same place in a row show time or movement between them.
 - **Pacing**: the length the lines and actions need, by `pacing`, fits the episode's target; something visible changes every `pacing.change_seconds` (micro-drama: 15–30 s); no long run of lines without an action, and no long run of actions with no line; no stretch of speech longer than `pacing.speech_seconds` (micro-drama: about fifteen seconds) without a break.
 - **What is shown**: actions a camera can take (not "his eyes flicker" with nothing following, not "she didn't even glance"); a person who takes something takes it from someone; slow motion and close-ups not leaned on.
@@ -67,7 +69,14 @@ One finding per root cause, not per symptom:
 - how far a fix may reach (the words, the scene, the episode, a core relationship, a whole run of episodes);
 - what to recheck after the fix.
 
-**Severity**, as story-rules § 5: **error** when the core promise fails (the win can't be understood, the ending stands on nothing set up, the lines unclear throughout, the promised feeling never comes, a layer of continuity breaks); **warning** when a stretch or a pattern clearly weakens the episode (a whole episode spinning in place, the hero not owning the result); **note** for a local slip (information repeated, a way of address that drifts, a line off-voice). One critical failure can be an error; how often something happens doesn't make it one. Strengths never offset an error. No grades, scores or predictions of a hit.
+**Broken promises** are errors, each its own finding, wherever they fall: the story stops paying what it sold the viewer.
+
+- **Stupid to lose**: the hero misses what they plainly know or would do, only so the loss can happen; or the opponent does, only so the hero can win.
+- **The enemy spared**: the hero lets a deadly enemy go, or saves them, with no reason the story has given.
+- **The promise not paid**: what the logline, the synopsis or a hook promised (the revenge, the reveal, the reunion) never comes, or comes as something smaller.
+- **The win taken**: a side character makes the hero's key choice or lands the hero's key win.
+
+**Severity**, as story-rules § 5: **error** when the core promise fails (the win can't be understood, the ending stands on nothing set up, the lines unclear throughout, the promised feeling never comes, a layer of continuity breaks, a broken promise above); **warning** when a stretch or a pattern clearly weakens the episode (a whole episode spinning in place, an idle delay, a false cliff, the hero not owning a lesser win); **note** for a local slip (information repeated, a way of address that drifts, a line off-voice). One critical failure can be an error; how often something happens doesn't make it one. Strengths never offset an error. No grades, scores or predictions of a hit.
 
 ## 6. Verdict
 
@@ -87,8 +96,8 @@ Write each Episode's `handoff` at its end: each lead's goal, relationships, body
 
 ## What it fills
 
-Findings (`check` `continuity.<kind>` for the six join kinds and `review.<kind>` for one episode's; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
+Findings (`check` `continuity.<kind>` for the six join kinds and the delays, and `review.<kind>` for one episode's and the broken promises; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
 
 ---
 
-Written for reminiscor-director-contrib under Apache-2.0; method after Tomsawyerhu/Chinese-WebNovel-Skill's chapter acceptance, written anew, no text taken, and short-drama-factory's script review, written anew in our own words.
+Written for reminiscor-director-contrib under Apache-2.0; method after Tomsawyerhu/Chinese-WebNovel-Skill's chapter acceptance, written anew, no text taken, short-drama-factory's script review, and oh-story-claudecode's checks of broken promises, idle delays and false hooks, each written anew in our own words.
