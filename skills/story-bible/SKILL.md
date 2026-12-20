@@ -1,6 +1,6 @@
 ---
 name: story-bible
-description: Build a Story's bible (a serial's season, a film…) from a premise, a treatment or a broken-down source - the story core and its knot, the engine that escalates it, world rules, characters as two-way leverage with their arcs and voices, looks, places and props, the secrets and set-ups with who knows what - and the episode map, each episode with its goal, opposition, turn, hook, cliff (where the format has them) and hand-off. Use after the idea or the source is settled, before episode scripts are written.
+description: Build a Story's bible (a serial's season, a film…) from a premise, a treatment or a broken-down source - the story core and its knot, the engine that escalates it, world rules, characters as two-way leverage with their arcs and voices, looks, places and props, the secrets and set-ups with who knows what - and, for a serial, the episode map, each episode with its goal, opposition, turn, hook, cliff (where the format has them) and hand-off; for one story or one moment, a lean bible with no engine and no map. Use after the idea or the source is settled, before episode scripts are written.
 ---
 
 # story-bible
@@ -17,9 +17,11 @@ Read `story show <p>` and `script show <p>`: the premise and pilot from the idea
 
 ## 1. Which way in
 
-By what the creator already has:
+**By the unit** (story-rules § 1) first. A **serial** takes the whole of this skill. **One story** (a short film) and **one moment** (a social short) take the way in "one episode only" below, whatever the creator brings: the brief and the core (§ 2), world rules only when the story has a power or a rule beyond the everyday (§ 3), the characters, looks, places and props (§ 4) and the secrets (§ 5); no engine loop, no escalation table, no episode map and no hand-off, since no episode follows. For one moment, keep it to one to three people and one or two places, and secrets only when the turn depends on one. The structure step lays out the beats after this one.
 
-- **One episode only**: a short brief with the intent, the core conflict and a list of scenes; no engine, no map.
+Then by what the creator already has:
+
+- **One episode only**: a short brief with the intent, the core conflict and a list of scenes; no engine, no map. In the core sentence (§ 2), "each episode pays" becomes "the story pays [the payoff] in [the final image]".
 - **A clear premise, treatment or broken-down source**: go straight in. Ask only where a gap would flip the hero's stance, the core conflict or the ending, all in one turn, once.
 - **Only a mood or a vague idea**: offer two or three directions that really differ: how the hero breaks through, how they are pressed, why they can't walk away, what each episode pays, the most painful cost, the ending, how hard it is to make. If two differ only in names or jobs, throw them out. **Stop** until the creator picks.
 - **A full script exists**: map it as it stands (step 6) and change nothing in it.
@@ -40,7 +42,7 @@ A feeling in a slogan becomes a concrete loss: an object found that proves what 
 
 ## 3. The engine
 
-For a season longer than a handful of episodes. The loop: a crisis comes → the hero acts by habit → the opposition strikes back → a partial win with a new cost → power, evidence, a relationship or a way out really changes → a harder dilemma. If the hero's choice and its cost can be taken out and the plot still runs, the characters are props.
+For a season longer than a handful of episodes; for one story or one moment only the world rules below. The loop: a crisis comes → the hero acts by habit → the opposition strikes back → a partial win with a new cost → power, evidence, a relationship or a way out really changes → a harder dilemma. If the hero's choice and its cost can be taken out and the plot still runs, the characters are props.
 
 Six pivots: where the crisis comes from; the opposition's real leverage (not its volume); the hero's method and its blind spot; why they can't just leave or call for help; which dimension climbs; what ends the season.
 
@@ -80,6 +82,8 @@ Text on a prop the camera will read is one of: exact words, layout only, blank, 
 
 ## 6. The episode map
 
+For a serial. For one story or one moment, write only the one `## Episode 1: title` with its `>` synopsis (the goal, who opposes it, the turn), or leave what the idea step wrote, and say in a line that its beats are the structure step's.
+
 For each episode: what the hero pushes to change (**goal**), the opposition's leverage and its push-back (**conflict**), the visible act that flips it (**turn**), the peak and what it pays, the **hook** that opens it and the **cliff** it ends on (or a soft landing), where the format has them (story-rules § 4), and the **hand-off**: the concrete facts handed to the next opening (who knows what, who holds what, who stands where, relations, a half-finished act). An episode carries only what it moves; it doesn't repeat the last one's state.
 
 **The shape of an episode**: it opens on the situation the last hand-off left → a crisis forces action → the counter-strike and its cost → a staged payoff → a new decision, danger or question → a clean stop. Feed before you hook: pay this episode's result first, then grow the next danger out of it.
@@ -106,11 +110,11 @@ Four beats that are not the same: a **reveal** (information only), a **reversal*
 - An adaptation keeps the core stances and the main line; a merge keeps the dramatic job, the gaps in knowing and the causality; a scene moved earlier says where its missing set-up is repaid.
 - Every must-keep is shown or plainly waits for a named episode.
 
-**Stop.** Show the core, the engine, the leads and the map, and land on the creator's yes (or at once in auto mode).
+**Stop.** Show the core, the engine, the leads and the map (for one story or one moment: the core, the leads, the places and props, the secrets), and land on the creator's yes (or at once in auto mode).
 
 ## What it fills
 
-`facts` ("Brief", "Core", "Engine": escalation table, world rules, theme); characters (`role`, `aliases`, `voice`, `notes`: the eight pivots, relationships as leverage, backstory layers, arc), their looks as Variants; places and props with what never changes, their changing states as Variants; Threads for secrets and set-ups (kind `question` or `object` or `expectation`, ends by episode), with who knows in the Episodes' `handoff`; the episode map in the script: `# Act` headings, `## Episode N: title`, `>` synopsis (goal, who opposes, the turn, in 2–3 sentences), `Hook:`, `Cliff:` where the format has them; each Episode's `handoff`; `extras[story-bible]` on Episodes (peak and payoff, the reversal used), on Threads (truth and cover, evidence layers) and on Story settings (the rhythm defaults, proposed); findings `bible.*` for gaps it couldn't close.
+`facts` ("Brief", "Core", "Engine": escalation table, world rules, theme); characters (`role`, `aliases`, `voice`, `notes`: the eight pivots, relationships as leverage, backstory layers, arc), their looks as Variants; places and props with what never changes, their changing states as Variants; Threads for secrets and set-ups (kind `question` or `object` or `expectation`, ends by episode), with who knows in the Episodes' `handoff`; for a serial, the episode map in the script: `# Act` headings, `## Episode N: title`, `>` synopsis (goal, who opposes, the turn, in 2–3 sentences), `Hook:`, `Cliff:` where the format has them, and each Episode's `handoff`; for one story or one moment, the one Episode's heading and synopsis only; `extras[story-bible]` on Episodes (peak and payoff, the reversal used), on Threads (truth and cover, evidence layers) and on Story settings (the rhythm defaults, proposed); findings `bible.*` for gaps it couldn't close.
 
 ---
 

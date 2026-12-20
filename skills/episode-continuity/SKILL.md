@@ -1,6 +1,6 @@
 ---
 name: episode-continuity
-description: Review a Story's episodes - across the joins, six kinds of continuity lowest layer first (causality, the hero's goal, body and knowledge, feelings and relationships, place and time, the hand-off to the next opening), and each episode on its own (opening, cliff, lines, pacing, what is shown) - with findings by severity and evidence and the smallest fix. Use after episodes are scripted down to plans, when reviewing a range of episodes, or before making them into video.
+description: Review a Story's episodes - across the joins, six kinds of continuity lowest layer first (causality, the hero's goal, body and knowledge, feelings and relationships, place and time, the hand-off to the next opening), and each episode on its own (opening, cliff, lines, pacing, what is shown); for one story or one moment, no joins and no cliff - with findings by severity and evidence and the smallest fix. Use after episodes are scripted down to plans, when reviewing a range of episodes, or before making them into video.
 ---
 
 # episode-continuity
@@ -12,6 +12,8 @@ Each episode can be good alone and the season still break where two meet: a woun
 Follow [story-rules.md](../story-rules.md) over anything below. Where each result lands is in [FIELD-MAP.md](FIELD-MAP.md).
 
 **Two roles that don't mix.** The review diagnoses; it doesn't rewrite. A fix comes after, as its own step, only for the findings the creator picks (step 7). Review first, fix second, each shown apart.
+
+**By the unit** (story-rules § 1). A **serial** takes every step. **One story** (a short film, or each story of an anthology) has no joins and no cliff: step 1 builds the leads' state at the story's start from the bible, step 2 runs its first five kinds across the story's own scenes (the sixth, the join, is dropped), step 3 holds without the delays carried past an episode's end, step 4 reads the ending as landing the story's result, and step 8 writes no hand-off. **One moment** (a social short) takes step 4 alone, with the opening, the shape (one turn), pacing, what is shown and lines, then steps 5 to 7. The beat sheet's audits (theme, object, stakes, reversals) are the structure step's: don't repeat them here. In an anthology, each Episode is read on its own; a character who comes back keeps what never changes in them, nothing more.
 
 **How deep**: a **quick** review (the default) gives the three to five findings that matter most, and the strengths a fix must keep; a **focused** review takes one kind (lines, cliffs, continuity) and marks the rest "not checked"; a **full** review takes every kind. Whatever was not read is said, with how much was: never claim a full pass you didn't make.
 
@@ -47,7 +49,7 @@ Also across the joins: numbers and countdowns add up from one episode to the nex
 Then read each episode alone, as a viewer meets it. Its numbers are the Story's `pacing` (story-rules § 1); micro-drama's are in brackets. Mark each kind **holds**, **at risk**, **fails** or **not checked**.
 
 - **The opening**: the first lines show conflict or something wrong; no waking up, idle talk, recap or narrator's backstory; no voice-over or monologue in the first seconds.
-- **The cliff**, where the format has one (story-rules § 4): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. It is not a false one: people gasping with no new fact and no one's standing changed; a promise of more with nothing in it ("this is only the beginning"); the same threat again with the stakes no higher; "he decided" with no act from it in the next episode; a new trouble from nowhere, not caused by the last move; backstory where evidence half opened was due. Where the format has no cliff, the end lands the story's result.
+- **The cliff**, where the format has one (story-rules § 4; a serial's episode, never one story's or one moment's): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. It is not a false one: people gasping with no new fact and no one's standing changed; a promise of more with nothing in it ("this is only the beginning"); the same threat again with the stakes no higher; "he decided" with no act from it in the next episode; a new trouble from nowhere, not caused by the last move; backstory where evidence half opened was due. Where the format has no cliff, the end lands the story's result.
 - **Shape**: an episode longer than the Story's `pacing.mid_hook_after` (micro-drama: 2:30) has a mid hook; scenes are few enough for the length; two scenes in the same place in a row show time or movement between them.
 - **Pacing**: the length the lines and actions need, by `pacing`, fits the episode's target; something visible changes every `pacing.change_seconds` (micro-drama: 15–30 s); no long run of lines without an action, and no long run of actions with no line; no stretch of speech longer than `pacing.speech_seconds` (micro-drama: about fifteen seconds) without a break.
 - **What is shown**: actions a camera can take (not "his eyes flicker" with nothing following, not "she didn't even glance"); a person who takes something takes it from someone; slow motion and close-ups not leaned on.
@@ -92,7 +94,7 @@ For the findings the creator picks: read the passage and what it depends on; inv
 
 ## 8. Hand-off
 
-Write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts. The next run starts from it.
+For a serial: write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts. The next run starts from it.
 
 ## What it fills
 
