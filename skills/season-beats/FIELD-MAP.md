@@ -8,6 +8,7 @@ Where each piece of season-beats' result goes in a Story change. Rules for every
 |---|---|---|
 | step 1 | `story show <p>` | logline, characters, format target, the beat sheet `beats`, threads |
 | step 1 | `script show <p>` | acts and episodes already mapped, their synopses, hooks and cliffs |
+| step 2, a long serial | `story show <p>` → `arcs`; `episode show <p> N` | the arcs `arc-plan` planned, the current arc's goal and batch, the last episode's `handoff` and `viewer` |
 | coming back | `story workspace <p> --skill season-beats`, then `story revisions <p> --since N` | what changed since |
 
 The hook and cliff method's source keeps a ledger file of its own (set-ups, people, props, rounds, the ways each episode is won) and a rolling state file, read before every episode. Here they are the Story: Threads, subjects, each Episode's `handoff` and `extras[season-beats]`.

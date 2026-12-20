@@ -2,7 +2,7 @@
 
 Every story skill in this folder reads this file before it runs, and follows it over anything the skill says. A skill's own text says only how it thinks; these rules say how its work reaches the creator and the Story.
 
-The **Story** is the reminiscor-director project that holds one story in a format, a season of a serial, a film, a spot…: its script, facts, characters, places and props, Episodes, threads and findings. A story told in one piece is a Story of one Episode. The words used here (Story, Episode, Plan, Variant, Thread, Finding, Story change, Story revision, Field map, Skill workspace, Stack) mean what the director's glossary says; `reminiscor-director guide story` gives the commands and their exact options.
+The **Story** is the reminiscor-director project that holds one story in a format, a season of a serial, a film, a spot…: its script, facts, characters, places and props, Episodes, arcs, threads and findings. A story told in one piece is a Story of one Episode. The words used here (Story, Episode, Plan, Variant, Thread, Finding, Story change, Story revision, Field map, Skill workspace, Stack) mean what the director's glossary says; `reminiscor-director guide story` gives the commands and their exact options.
 
 ## 1. Language, market and format
 
@@ -36,6 +36,8 @@ The **Story** is the reminiscor-director project that holds one story in a forma
 - **Plans.** A skill writes scenes, not plans. Claude cuts each scene into plans (`### 06.03 · 0:05 · kitchen-night · day 3`, `With:`, `On screen: "…"`, `Speaker (delivery): "line"`) by the director's guide, with lengths from the Story's `pacing`.
 - **Threads** name their setup, echoes and payoff by plan (`06.03`) or, before plans exist, by episode (`ep 6`). A thread's status is worked out by the director; never write one.
 - **Handoff**: what holds at an Episode's end (who knows what, who holds what, looks, relations, open debts) is the Episode's `handoff`, a short text.
+- **What the viewer knows** by an Episode's end that the characters may not, and the reveals still open, is the Episode's `viewer`, a short text beside `handoff` (which is the characters' side).
+- **Arcs**: a long serial's runs of episodes between the act and the episode are the Story's arcs, each a name, its run (`first`–`last`, which may name episodes not written yet) and its goal, landed as `arcs` in a Story change or with `arc add`; an arc is never a script heading. What else a skill has about an arc goes to that arc's `extras`.
 - **Characters** carry `role` (lead / support / minor), `aliases` and `voice` (a short description of how they sound). Their arc and anything else go in `notes`.
 - **Extras.** What the Story has no field for goes to `extras` under the skill's name, on the record it belongs to. Nothing in the program reads it; keep it short.
 - **No paywall.** The Story holds none for now. A skill writes nothing about paywalls, not even in extras.

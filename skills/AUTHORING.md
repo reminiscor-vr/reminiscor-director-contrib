@@ -21,13 +21,13 @@ skills/<name>/
   with the full commit id read, and the licence as the source's LICENSE file says it (`MIT`, `Apache-2.0`, `CC-BY-4.0`), or `no licence`, `GPL-3.0`, `CC-BY-ND-4.0`. A skill drawing on two sources names both.
 - **Then one line**: `Follow [story-rules.md](../story-rules.md) over anything below.`
 - **The method**, in numbered steps. Each step says what it reads from the Story, what it does, where it stops for the creator, and when it is done.
-- **What it fills**: the Story fields the skill writes (settings, script lines, characters, Episodes, threads, findings, extras), the same list as its field map.
+- **What it fills**: the Story fields the skill writes (settings, script lines, characters, Episodes, arcs, threads, findings, extras), the same list as its field map.
 - **Credit line**, at the end:
   `Written for reminiscor-director-contrib under Apache-2.0; method after <source>, <how: written anew / adapted, its text kept>.`
 
 ## FIELD-MAP.md
 
-A table, one row per piece of the result: **result → Story target → note**. Targets are a settings field, a script line (`>` synopsis, `Hook:`, `Cliff:`, `# Act`, a scene for Claude to cut into plans), a record field (character `role` / `aliases` / `voice` / `notes`, Episode `handoff`, Thread ends, Finding `check` / `severity` / `evidence` / target), `facts`, `extras[<name>]` on a record, the workspace, or nowhere. Then:
+A table, one row per piece of the result: **result → Story target → note**. Targets are a settings field, a script line (`>` synopsis, `Hook:`, `Cliff:`, `# Act`, a scene for Claude to cut into plans), a record field (character `role` / `aliases` / `voice` / `notes`, Episode `handoff` / `viewer`, an arc's run and `goal`, Thread ends, Finding `check` / `severity` / `evidence` / target), `facts`, `extras[<name>]` on a record, the workspace, or nowhere. Then:
 
 - **What it reads from the Story at each step**, by command. For a rewrite of a source that keeps state, which Story reads replace which of the source's files.
 - **Severity**: how the skill's own levels, if any, map onto error / warning / note.

@@ -19,7 +19,7 @@ Follow [story-rules.md](../story-rules.md) over anything below. Where each resul
 
 ## 1. The ledger
 
-The Story is the ledger: read `story show <p>` (threads, props, places, characters), `script show <p> --episode N` for the episode before the range and every episode in it, each Episode's `handoff`, and `story findings <p>` (earlier findings, and those the creator marked intended). Where an Episode has no `handoff` yet, build each lead's state from the script of the episode before: goal, relationships, body, what they know. Coming back, read what changed since the last landing (story-rules § 2).
+The Story is the ledger: read `story show <p>` (threads, props, places, characters), `script show <p> --episode N` for the episode before the range and every episode in it, each Episode's `handoff` and `viewer` (`episode show <p> N`), and `story findings <p>` (earlier findings, and those the creator marked intended). Where an Episode has no `handoff` yet, build each lead's state from the script of the episode before: goal, relationships, body, what they know. In a long serial, read the slice: the episodes of the range and the one before, and the range's arc (`episode show` names it and its goal; `story show` lists it with its `extras[arc-plan]`, which says which reveals the arc spends and which it holds). Coming back, read what changed since the last landing (story-rules § 2).
 
 Done when every lead in the range has a state at the start of the range.
 
@@ -43,6 +43,13 @@ Against the Story's threads: a payoff with no set-up, a set-up long past its pla
 Also across the joins: numbers and countdowns add up from one episode to the next; someone gone stays gone (a dead or vanished character doesn't speak later); a speaker who is no character of the Story is a finding.
 
 **A delay pays something.** An episode that carries an open question (who lied, what really happened) past its end without answering it delivers at least one of: new evidence that can be checked, a new reading of old evidence, a change in who holds the evidence or where someone stands, the hero's own choice with its cost, or the true answer to a smaller question. An episode that only says the secret goes deeper is idle: a finding. When the answer comes, the evidence shown before stays true under it, and the answer stands on what was planted, not on a new character or a new rule.
+
+**What the viewer knows.** Each Episode's `viewer` says what the audience knows by its end that the characters may not, and the reveals still open. Against it, for a serial:
+
+- a reveal the viewer already had (in the `viewer` of an episode before) staged as a surprise **for the viewer**: a finding. A character's surprise at it is fine: that is the gap the story plays on;
+- a reveal planted with an episode to pay by, past that episode with nothing paid: an idle delay, a finding;
+- a reveal the arc holds (its `extras[arc-plan]`) shown before its arc: a finding;
+- a `viewer` gone stale (its episode's text changed since) is read as a hint, not as fact: check it against the script.
 
 ## 4. Each episode on its own
 
@@ -94,11 +101,11 @@ For the findings the creator picks: read the passage and what it depends on; inv
 
 ## 8. Hand-off
 
-For a serial: write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts. The next run starts from it.
+For a serial: write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts. Write its `viewer` beside it: what the viewer knows by then that the characters may not, and the reveals still open, each with the episode it is due. The next run starts from both.
 
 ## What it fills
 
-Findings (`check` `continuity.<kind>` for the six join kinds and the delays, and `review.<kind>` for one episode's and the broken promises; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
+Findings (`check` `continuity.<kind>` for the six join kinds and the delays, and `review.<kind>` for one episode's and the broken promises; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff` and `viewer`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
 
 ---
 
