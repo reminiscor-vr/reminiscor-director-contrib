@@ -26,6 +26,8 @@ Settle these before any concept work, because they change what a good concept is
 
 When the creator gives none of this, assume the least that lets you go on, mark it **proposed**, and go on. Done when the four are named.
 
+**A spot** (a commercial, a brand film, a product video) starts from a brief, not an idea: what it must make one viewer do, and what it may claim. Say so in a line and offer `ad-brief`, which settles the brief and offers concepts to pick from. Run greenlight on a spot only when the creator asks, scoring a concept as one moment, after the brief and against it.
+
 **The unit changes the steps below.** What is written for a serial holds for the others except:
 
 | | one story | one moment |

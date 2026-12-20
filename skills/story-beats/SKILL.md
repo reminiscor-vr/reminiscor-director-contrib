@@ -17,7 +17,7 @@ The frameworks here are tools, not rules. Arndt opens and closes his lecture say
 
 Read `story show <p>` and `script show <p>`: the logline, the premise and characters from the steps before, the Story's beat sheet (`beats`, set by its template), its `pacing`, and the one Episode's synopsis if there is one. Coming back, read what changed since the last landing (story-rules § 2).
 
-**The unit** (story-rules § 1): this skill is for **one story** and **one moment**. For a **serial**, say in a line that `season-beats` lays out a season, and ask the creator before going on. An anthology is several Episodes, each its own story: run this skill on each, one at a time.
+**The unit** (story-rules § 1): this skill is for **one story** and **one moment**. For a **serial**, say in a line that `season-beats` lays out a season, and ask the creator before going on. An anthology is several Episodes, each its own story: run this skill on each, one at a time. A **spot** (a commercial, a brand film) is laid out by `spot-script` from its brief, which takes § 5 for a spot told as a story; run this skill on a spot only when the creator asks, and then read the brief (`extras["ad-brief"]`) first: the redefinition lands its proposition.
 
 **The length** picks the frame, from the Story's episode length:
 
