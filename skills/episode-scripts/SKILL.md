@@ -13,7 +13,7 @@ From the episode map to scenes a camera can take and actors can play. It writes 
 
 ## 0. The Story first
 
-For each episode to write, read `story show <p>` (characters with their `voice` and `aliases`, places, props and their Variants, `pacing`, the rhythm defaults the bible step proposed and whether the creator accepted them), `script show <p> --episode N` and the episode before it (its `Cliff:` and `handoff`), and the threads whose ends fall in this episode. Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
+For each episode to write, read `story show <p>` (characters with their `voice` and `aliases`, places, props and their Variants, `pacing`, the rhythm defaults the bible step proposed and whether the creator accepted them), `script show <p> --episode N` and the episode before it (its `Cliff:`; its `handoff` from `episode show <p> N`), and the threads whose ends fall in this episode. Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
 
 ## 1. Which way in
 

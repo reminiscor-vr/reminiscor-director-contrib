@@ -7,7 +7,8 @@ Where each piece of brief-check's result goes in a Story. Rules for every skill:
 | When | Command | For |
 |---|---|---|
 | step 0 | `story show <p>` | the brief (`extras["ad-brief"]`: proposition, claims, proof, call to action, mandatory, never, do's and don'ts, audience, awareness, where it plays and whether muted), the format (`extras["story-skills"]`), the language, the episode length, `pacing`, characters, props |
-| step 0 | `script show <p> --episode 1` | the spot: synopsis, `Hook:`, scenes or plans, `On screen:` lines, the Episode's `extras[spot-script]` |
+| step 0 | `script show <p> --episode 1` | the spot: synopsis, `Hook:`, scenes or plans, `On screen:` lines |
+| step 0 | `episode show <p> 1` | the Episode's `extras[spot-script]` |
 | step 0 | `story findings <p>` | earlier `brief.*` findings, those the creator marked intended, the program's own checks |
 | coming back | `story workspace <p> --skill brief-check`, then `story revisions <p> --since N` | what changed since |
 

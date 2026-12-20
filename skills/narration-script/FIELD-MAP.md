@@ -7,7 +7,8 @@ Where each piece of narration-script's result goes in a Story. Rules for every s
 | When | Command | For |
 |---|---|---|
 | step 0 | `story show <p>` | the format and unit (`extras["story-skills"]`), the language, `pacing`, `beats`, characters (`voice`, `aliases`, `notes`), places, props, Variants, `facts` (an earlier **Sources** part), threads, `extras[narration-script]` from an earlier run |
-| step 0, per episode | `script show <p> --episode N` | the synopsis, `Hook:`, `Cliff:`, scenes or plans already written; the Episode's `extras[story-beats]` (beats, final image, Story Spine) |
+| step 0, per episode | `script show <p> --episode N` | the synopsis, `Hook:`, `Cliff:`, scenes or plans already written |
+| step 0, per episode | `episode show <p> N` | the Episode's `extras[story-beats]` (beats, final image, Story Spine) |
 | step 6 | `story findings <p>` | earlier `narration.*` findings and those the creator marked intended |
 | coming back | `story workspace <p> --skill narration-script`, then `story revisions <p> --since N` | what changed since |
 
