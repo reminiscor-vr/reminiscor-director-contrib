@@ -18,7 +18,7 @@ The one-episode review's source keeps a ledger of set-ups, people, props and rul
 
 | Result | Story target | Note |
 |---|---|---|
-| a failing join kind | finding: `check` `continuity.causality` / `.goal` / `.knowledge` / `.feelings` / `.place-time` / `.join`; target the plan (`07.04`) or the episode; `evidence` a short quote; what fails and the fix proposed | Severity by story-rules § 5 and step 5: a broken layer is **error**; a weak one **warning**. |
+| a failing join kind (a serial; one story: the first five, between its scenes) | finding: `check` `continuity.causality` / `.goal` / `.knowledge` / `.feelings` / `.place-time` / `.join`; target the plan (`07.04`) or the episode; `evidence` a short quote; what fails and the fix proposed | Severity by story-rules § 5 and step 5: a broken layer is **error**; a weak one **warning**. |
 | a thread problem (payoff with no set-up, set-up long past its payoff, a prop in the wrong hand) | finding `continuity.thread`, target the plan or episode | A thread end naming a plan that no longer exists is a code check's, not this skill's. |
 | a dead or gone character speaking, a speaker no character of the Story, numbers that don't add up across episodes | finding `continuity.gone` / `continuity.speaker` / `continuity.numbers` | |
 | an idle delay (an open question carried with nothing paid); an answer that makes old evidence a lie or stands on nothing planted | finding `continuity.idle-delay` / `continuity.answer`, target the episode | Idle delay **warning**; an answer on nothing planted **error**. |
@@ -30,7 +30,7 @@ The one-episode review's source keeps a ledger of set-ups, people, props and rul
 | holds / at risk / fails / not checked per kind | the chat; the workspace | Only fails (and at-risk worth naming) become findings. |
 | an over-correction risk noted | nothing, or a finding of severity **note** if the creator asks | |
 | the verdict (ready / not ready, which layer first) | the chat and the workspace | Never a finding. |
-| a lead's state at an episode's end | Episode `handoff` | Kept with its script version by the director. |
+| a lead's state at an episode's end | Episode `handoff` | Kept with its script version by the director. A serial only: one story and one moment get none. |
 | a fix the creator picked | the script: `script set <p> --episode N --base <revision read>` | Only in step 7. |
 
 A new review of a target replaces this skill's earlier findings for that check there. A finding the creator marked intended isn't raised again while its text is unchanged. Nothing is written about a paywall.
