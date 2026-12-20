@@ -33,8 +33,8 @@ The source keeps a project folder (brief, engine, a JSONL episode map, a registe
 | evidence layers | `extras[story-bible]` on the Thread | |
 | an act | `# Act N: title` heading at its first episode | |
 | an episode: title, goal, conflict, turn | `## Episode N: title`, `>` synopsis in 2–3 sentences (goal, who opposes, the turn) | Merged by number; an episode the creator wrote is changed only on their word. |
-| the episode's hook | `Hook:` line | |
-| the cliff or soft landing | `Cliff:` line | |
+| the episode's hook | `Hook:` line | Where the format has one (story-rules § 4). |
+| the cliff or soft landing | `Cliff:` line | Where the format has one (story-rules § 4). |
 | peak and payoff, the reversal pattern used | `extras[story-bible]` on the Episode | |
 | hand-off to the next opening | Episode `handoff` | |
 | places and characters in an episode | nothing yet | They show in plans' `With:` and places once scripts exist. |

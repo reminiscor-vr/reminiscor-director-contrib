@@ -20,8 +20,8 @@ The source skill keeps a folder of its own (an index, progress, chapter extracts
 | triage recommendation, episode-count range | the chat; `extras[novel-breakdown]` on Story settings | **rough**. |
 | frame of the whole, range covered | `extras[novel-breakdown]` on Story settings | |
 | episode candidate | `script`: `## Episode N: title`, `>` synopsis (goal, who opposes, the turn) | Candidates are **proposed**; the bible step refines them. |
-| candidate's opening grab | `Hook:` line | |
-| pressure it leaves | `Cliff:` line | |
+| candidate's opening grab | `Hook:` line | Where the format has one (story-rules § 4). |
+| pressure it leaves | `Cliff:` line | Where the format has one (story-rules § 4). |
 | chapters, units, screen judgement, payoffs, brings in, promise paid, facts inherited, carrier change | `extras[novel-breakdown]` on the Episode | |
 | what holds at the end of a candidate | Episode `handoff` | Only when the chapters make it clear: who knows what, who holds what, relations, open debts. |
 | character candidate | character subject: matched by name and `aliases`, else new; `role`; first appearance and turns (side, mask, power, alliance) with chapters in `notes` | Aliases merged only on evidence in the text. |

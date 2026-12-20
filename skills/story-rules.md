@@ -2,13 +2,15 @@
 
 Every story skill in this folder reads this file before it runs, and follows it over anything the skill says. A skill's own text says only how it thinks; these rules say how its work reaches the creator and the Story.
 
-The **Story** is the reminiscor-director project that holds a season: its script, facts, characters, places and props, Episodes, threads and findings. The words used here (Story, Episode, Plan, Variant, Thread, Finding, Story change, Story revision, Field map, Skill workspace, Stack) mean what the director's glossary says; `reminiscor-director guide story` gives the commands and their exact options.
+The **Story** is the reminiscor-director project that holds one story in a format, a season of a serial, a film, a spot…: its script, facts, characters, places and props, Episodes, threads and findings. A story told in one piece is a Story of one Episode. The words used here (Story, Episode, Plan, Variant, Thread, Finding, Story change, Story revision, Field map, Skill workspace, Stack) mean what the director's glossary says; `reminiscor-director guide story` gives the commands and their exact options.
 
-## 1. Language and market
+## 1. Language, market and format
 
 - Write to the creator, and write everything that lands in the Story, in the Story's language (`story show` gives it), or the creator's language when the Story has none yet.
 - Write for the Story's market and platform. A skill carries a method, not a culture: no idioms, genre habits, names or settings of the source's country unless the creator's story is set there, and no regulator's rules of any one country.
 - Translate a skill's own terms into the creator's words; never show them its labels as jargon.
+- **The format** is what kind of story it is: a season of a serial (a vertical micro-drama, a web series), a short film, a social short, a spot… Read it from the Story settings' `extras["story-skills"].format`; when that is empty, from the Story template the settings came from (`story show` → `template`; `story templates` gives its title and what it is); when neither says, ask the creator once and keep their answer there, beside the genre and the platform (the `story-skills` entry is written whole, so repeat what it holds: `story set <p> --extras '{"story-skills": {"format": "a short film", "genre": "…", "platform": "…"}}'`). A skill made for another format says so in one line before it runs.
+- **The format's numbers** are the Story's `pacing`, never a skill's text: `hook_seconds` (the hook lands within them), `change_seconds` (something visible changes every so many seconds, at least and at most), `speech_seconds` (the longest stretch of speech without a break) and `mid_hook_after` (an episode longer than this has a mid hook). A skill names them by key, with micro-drama's value beside it. Where the Story's `pacing` has none, take micro-drama's (3 s; 15–30 s; 15 s; 2:30) when the format is micro-drama or not known yet; for another format propose its own, marked **proposed**, and set them on the creator's yes (`story set <p> --pacing '{"change_seconds": [20, 45]}'`).
 
 ## 2. Read the Story first
 
@@ -29,7 +31,7 @@ The **Story** is the reminiscor-director project that holds a season: its script
 - If the write is refused because the Story moved, read it again and redo the step on what is there now. Never force it.
 - `apply` keeps what the creator set by hand and says what it skipped: tell the creator in one line.
 - Remove nothing silently. A removal is named in the change and said in the chat.
-- **The script's fixed lines.** Under an episode's `## Episode N: title` comes its `>` synopsis (2–3 sentences: the goal, who opposes it, the turn), then `Hook: …` and `Cliff: …`. Acts are `# Act N: title` headings. Everything else the skill has about an episode goes into the synopsis prose or into `extras`.
+- **The script's fixed lines.** Under an episode's `## Episode N: title` comes its `>` synopsis (2–3 sentences: the goal, who opposes it, the turn), then `Hook: …` and `Cliff: …` where the format has them: a serial's episode opens on a hook and ends on a cliff; a social short may have a hook and no cliff; a film or a spot may have neither. Leave out a line the format doesn't have; never write one empty. Acts are `# Act N: title` headings. Everything else the skill has about an episode goes into the synopsis prose or into `extras`.
 - **Plans.** A skill writes scenes, not plans. Claude cuts each scene into plans (`### 06.03 · 0:05 · kitchen-night · day 3`, `With:`, `On screen: "…"`, `Speaker (delivery): "line"`) by the director's guide, with lengths from the Story's `pacing`.
 - **Threads** name their setup, echoes and payoff by plan (`06.03`) or, before plans exist, by episode (`ep 6`). A thread's status is worked out by the director; never write one.
 - **Handoff**: what holds at an Episode's end (who knows what, who holds what, looks, relations, open debts) is the Episode's `handoff`, a short text.

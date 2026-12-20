@@ -1,6 +1,6 @@
 ---
 name: episode-scripts
-description: Write a short-drama Story's episodes as scenes from its episode map - each scene a job only it can do, conflict as moves with resistance, inner life shown through action and objects, lines that are moves in a game of leverage, an opening that grabs on its own and an end that lands the episode's result - ready for Claude to cut into plans. Use when the season's episodes are mapped and the creator wants one, several or all of them written, or wants a draft of theirs tidied without losing its voice.
+description: Write a Story's episodes as scenes from its episode map (a serial's season, or a story told in one episode) - each scene a job only it can do, conflict as moves with resistance, inner life shown through action and objects, lines that are moves in a game of leverage, an opening that grabs on its own and an end that lands the episode's result - ready for Claude to cut into plans. Use when the Story's episodes are mapped and the creator wants one, several or all of them written, or wants a draft of theirs tidied without losing its voice.
 ---
 
 # episode-scripts
@@ -42,13 +42,13 @@ Coincidence only adds trouble, needs setting up, and never chains. A misundersta
 
 **Space and objects.** Who blocks the door, who can reach the object, who can read it and who only hears. An object is used when it first appears and returns sealed, broken, handed over, turned round, or failing; reuse one object rather than bring in a new one. Disputed evidence: the claim matches what it proves, and its changing state drives action. Main supporting people have plans of their own; extras stay simple. In a crowd, two sides clash first, then others join; guide the eye with a name, a turned head, a handed object. A scene without the hero stays tied to the hero's stakes.
 
-**Pace.** Speed up by acting while talking and by turning arguments into tasks against time. Hold after a big choice, let evidence be read, let the winner swallow the cost. A countdown only when its number is on screen and can be checked, and the actions fit the time. With the rhythm defaults accepted: the hook within its seconds, no gap between beats longer than allowed, at least one reversal against opposition (if none fits, say so; don't invent a villain), end on a peak, and from episode 2 open by replaying the last beat of the episode before. A new person gets one beat that tells who they are (a title, a task, a badge); time skipped gets one beat that bridges it (a line, a card on screen, a cut). Sound only where the story needs it: a sound from off that breaks a stalemate, a sound heard from inside someone, a sound that bridges two scenes; no mixing notes.
+**Pace.** Speed up by acting while talking and by turning arguments into tasks against time. Hold after a big choice, let evidence be read, let the winner swallow the cost. A countdown only when its number is on screen and can be checked, and the actions fit the time. With the rhythm defaults accepted: the hook within its seconds (else the Story's `pacing.hook_seconds`; micro-drama: 3 s), no gap between beats longer than allowed, at least one reversal against opposition (if none fits, say so; don't invent a villain), end on a peak, and from episode 2 open by replaying the last beat of the episode before. A new person gets one beat that tells who they are (a title, a task, a badge); time skipped gets one beat that bridges it (a line, a card on screen, a cut). Sound only where the story needs it: a sound from off that breaks a stalemate, a sound heard from inside someone, a sound that bridges two scenes; no mixing notes.
 
 ## 4. Open and close
 
 **The first beat grabs on its own**: an action, something wrong, a loaded still, a text or a sound. No one recaps. Episode 1 also lands the core premise.
 
-**The end** lands this episode's result or its open question, as the map's `Cliff:` says. Hard costs carry over. Leave right after the attitude shows. Before stopping, check the hand-off against the map's: positions, what each knows, who holds which object, relationships, wounds and looks.
+**The end** lands this episode's result or its open question, as the map's `Cliff:` says where the format has one (story-rules § 4). Hard costs carry over. Leave right after the attitude shows. Before stopping, check the hand-off against the map's: positions, what each knows, who holds which object, relationships, wounds and looks.
 
 ## 5. Lines
 
