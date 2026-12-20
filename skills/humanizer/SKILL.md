@@ -12,7 +12,7 @@ license: MIT (the original text) and Apache-2.0 (the "In a Story" section)
 
 # Humanizer
 
-Method after [blader/humanizer](https://github.com/blader/humanizer)@`a7d8ee075f06e624024beac0d4485b179a5e16ab` (MIT). Adapted: the original text is kept below as it was; the section "In a Story" is ours. Its licence notice is in [NOTICE.md](NOTICE.md).
+Method after [blader/humanizer](https://github.com/blader/humanizer)@`a7d8ee075f06e624024beac0d4485b179a5e16ab` (MIT). Adapted: the original text is kept below as it was; the section "In a Story" is ours. Its Chinese moves and the triple retelling method after [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)@`82bd19d2685729c826b91d1d85a1399632d59f4a` (MIT), written anew. Their licence notices are in [NOTICE.md](NOTICE.md).
 
 Follow [story-rules.md](../story-rules.md) over anything below, and "In a Story" over the original text where they differ.
 
@@ -31,14 +31,27 @@ This skill is the de-AI step of a Story. It edits the Story's text, never its st
 - A character's way of speaking. Dialogue is the character's voice, not the writer's: read their `voice` and keep their fragments, slang, repetitions and mistakes. Treat a line as a chat message (see "Voice"): leave it alone unless it carries a chatbot's moves no person in that scene would make.
 - A plan's length. A spoken line takes time; an edit that makes a line much longer or shorter changes the plan. Keep lines near their length, or say which plans now need a new length.
 - Hooks and cliffs keep their force: a cliffhanger is meant to stop on a peak, and a one-line closer at an episode's end is often the point (§2 doesn't apply to the last plan of an episode).
+- The genre's own moves. Fast, high-feeling formats (a vertical micro-drama, a short) run on short lines, feelings said straight out, and stock turns such as an overheard talk, a public reveal or a heart breaking at once after a clear blow. These are the form, not machine writing: leave them, and one sharp "not A, but B" at the moment something breaks.
+
+**The triple retelling.** In a script the same beat is often said three times: a line says it, the action line after it explains what the line really meant, and an inner voice or a V.O. sums it up once more. The viewer gets nothing new and the plan runs three times as long. Keep the layer with the most weight (usually the line, or what an act does to someone) and cut the others. An action line that shows a new reaction is not a retelling; one that translates the subtext is.
 
 **Other languages.** The patterns are written for English. When the Story is in another language, look for the same moves (the staged contrast, the closer that repeats, the triad, the inflated claim, the borrowed authority, the chatbot residue) in that language's own forms; don't hunt for English words in translation, and keep that language's own punctuation, dashes in dialogue included.
+
+**In Chinese.** The moves to look for, each with a form or two to know it by. The forms are signs, not a list to delete: judge each in its place, and rewrite the move, not the word.
+
+- **Weighing nobody asked for** (§5 in Chinese): 与其说…不如说…, 一方面…另一方面…, 换言之, 由此可见 in narration or a character's thoughts. Say the plain reckoning, or the act it leads to.
+- **The line as a report**: a character speaks in points and office words (第一…第二…, 评估, 落地, 风控) where a person would say one hard thing, with a number or a deadline in it.
+- **The calm simile**: 平静得好像…, 平淡得像是… with a far-fetched image hung on a reaction. Give the line, or what the person decides.
+- **The quiet voice that still**: 声音不大，却… announcing that a line will weigh. Let the line weigh.
+- **Negation parades** (§1 in Chinese): 没有X，没有Y，只有Z; 不是A，而是B where nobody said A. One with a real target, at a real break, stays.
+- **Trailer and fate endings** (§3 and §13 in Chinese): 命运的齿轮开始转动, 这一夜注定无人入眠, 新的人生才刚刚开始, a moral at the end. End on the concrete thing (an act, an object from the opening); a cliff that shows a corner of a real fact stays.
+- **Labels for desire**: 眸色一暗, 骨节分明的大手, 喉结轻滚, 空气发烫, pasted on to stand for a feeling. Show what the person does. Words of warmth in their place (宠溺 between family, a soft 轻笑) are ordinary words, not labels.
 
 **What it returns in a Story** (instead of the "What to return" table):
 
 - An edit lands episode by episode with `script set <p> --episode N --base <revision read>`, one revision per episode, so each can be undone alone. Running this step is the creator's request to write; "show me first" means `--dry-run`.
 - In the chat, per episode: how many passages changed, and the one or two most useful changes. Name any passage left alone on purpose.
-- **Review only** ("which passages sound machine-made?"): findings, not edits. Each has `check` `humanizer.<pattern number>`, `severity` **note** (a **warning** when three or more patterns pile up in one passage), `evidence` (the passage, quoted short), the plan or episode as target, and the proposed rewrite.
+- **Review only** ("which passages sound machine-made?"): findings, not edits. Each has `check` `humanizer.<pattern number>` (`humanizer.retelling` for the triple retelling; a Chinese move takes the number of the pattern it is a form of, or `humanizer.zh-report`, `.zh-calm-simile`, `.zh-quiet-voice`, `.zh-labels`), `severity` **note** (a **warning** when three or more patterns pile up in one passage), `evidence` (the passage, quoted short), the plan or episode as target, and the proposed rewrite.
 
 **Workspace.** Only notes: passages the creator wanted kept as they are, a style sample they gave. Never a copy of the script.
 
@@ -445,4 +458,4 @@ The patterns draw on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/
 
 ---
 
-Written for reminiscor-director-contrib under Apache-2.0 (the "In a Story" section); adapted from blader/humanizer, its text kept under MIT, © 2025 Siqi Chen.
+Written for reminiscor-director-contrib under Apache-2.0 (the "In a Story" section); adapted from blader/humanizer, its text kept under MIT, © 2025 Siqi Chen; the Chinese moves and the triple retelling after oh-story-claudecode's de-AI method, written anew in our own words.

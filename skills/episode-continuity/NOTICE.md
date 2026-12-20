@@ -29,3 +29,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+The broken promises counted as errors (§5), the check that a delayed truth pays something (§3) and the list of false cliffs (§4) follow the method of `oh-story-claudecode`: its review rubric's veto on commercial poisons (`story-review/references/quality-rubric.md`, and the built-in rubric in `story-review/SKILL.md`), what a delay delivers (`story-short-analyze/references/analysis-short-suspense.md`) and its hook types with their false positives (`story-short-analyze/references/stage2-3-structure-emotion.md`).
+
+The source is [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) at commit `82bd19d2685729c826b91d1d85a1399632d59f4a`, under the MIT licence below. **What we changed:** we took its method, not its text: our part is written anew in English in our own words, without its Chinese web-fiction market, genre packs, word lists, platform rules or paywall, and reads and writes the Story instead of the source's own files.
+
+**Its scripts are not carried or run.** We read those of the skills we drew on as data: `check-ai-patterns.js` and `check-degeneration.js` scan a chapter file for AI phrasing (by Chinese regular expressions) and for repeated or cut-off text, and print a report; `tracking_commit.js` and `wordcount_core.js` keep the source's own JSON story state and its Markdown views, writing them with a temp file and a rename; `measure-short-metrics.js` and `validate-short-output.js` count and check the analysis's files and print. All work on local files only; none uses the network, `eval`, `new Function` or encoded payloads.
+
+```
+MIT License
+
+Copyright (c) 2025-2026 oh-story-claudecode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
