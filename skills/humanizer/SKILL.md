@@ -24,6 +24,8 @@ This skill is the de-AI step of a Story. It edits the Story's text, never its st
 
 **What it edits.** The prose of the script: the `>` synopsis, the text after `Hook:` and `Cliff:`, action lines, and the words of spoken lines. Also characters' `notes` and the `facts`, when asked.
 
+**What it doesn't edit.** A chapter told by `prose-telling` (an Episode's `extras["prose-telling"]`) is that skill's: its line edit and review are tuned for a page, not a screen. Edit a chapter here only when the creator asks, and then land it as that skill lands a chapter.
+
 **What it protects**, on top of "What to protect" below:
 
 - The script's fixed shape, character for character: `# Act` and `## Episode N: title` headings, plan number lines (`### 06.03 · 0:05 · kitchen-night · day 3`), `With:` lines, `Cue:` lines, speaker names and their delivery marks (`Papa (voice, phone):`), subject ids. The text inside `On screen: "…"` is what a shot will show: change it only when it is plainly machine-made, and keep its length.
