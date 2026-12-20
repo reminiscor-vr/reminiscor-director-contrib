@@ -111,7 +111,7 @@ Three episodes that test the idea before a season is built on it:
 - **Episode 2 proves the pleasure**: the first small debt is repaid, and the risk grows. It tests: does the world hold, does the hero's way of winning please?
 - **Episode 3 proves the serial**: the first public reversal, and a new enemy or a deeper layer of the truth. It tests: does the viewer want the next one?
 
-Add a fourth or fifth only when the genre needs more of its world shown first. For each: the opening (what grabs in the first seconds), the pressure and the hero's choice, the main turn, the payoff, the cliffhanger, what is permanently different after it, and what it tests.
+For a serial of longer episodes (5 minutes and more: a web or YouTube series), three episodes cost too much to test with: the pilot is episode 1 alone, which proves the premise, the pleasure and the engine at once; episodes 2 and 3 get a synopsis only. Add a fourth or fifth only when the genre needs more of its world shown first. For each: the opening (what grabs in the first seconds), the pressure and the hero's choice, the main turn, the payoff, the cliffhanger, what is permanently different after it, and what it tests.
 
 Keep the first debt honest: one debt opened in episode 1 is repaid in episode 2 or 3. Don't build the season past the pilot here.
 

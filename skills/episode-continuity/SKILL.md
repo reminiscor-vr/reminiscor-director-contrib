@@ -32,7 +32,7 @@ For each episode, test the six kinds from the bottom up. Each is **holds** or **
 3. **Body and knowledge**: wounds, tiredness, what is in hand, who is alive or gone, who knows what. A character uses only what they saw, heard or were shown.
 4. **Feelings and relationships**: each lead's feeling and each relationship's temperature at the opening follow from where the episode before left them, or the change is shown.
 5. **Place and time**: from the plans alone a viewer can tell where and when they are; the Story's days agree with what the lines say.
-6. **The join**: the episode's ending hook is picked up in the opening plans of the next.
+6. **The join**: the episode's ending hook is picked up in the opening plans of the next. In an episodic series (Story settings `extras[season-beats].series`), whose episodes close, the join is the season's storylines picked up where the last episode left them, not a cliff.
 
 Fix the lowest failing layer first. A style or dialogue fix waits while a structural failure below it is open: polish never covers a hole.
 
@@ -56,7 +56,8 @@ Also across the joins: numbers and countdowns add up from one episode to the nex
 Then read each episode alone, as a viewer meets it. Its numbers are the Story's `pacing` (story-rules § 1); micro-drama's are in brackets. Mark each kind **holds**, **at risk**, **fails** or **not checked**.
 
 - **The opening**: the first lines show conflict or something wrong; no waking up, idle talk, recap or narrator's backstory; no voice-over or monologue in the first seconds.
-- **The cliff**, where the format has one (story-rules § 4; a serial's episode, never one story's or one moment's): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. It is not a false one: people gasping with no new fact and no one's standing changed; a promise of more with nothing in it ("this is only the beginning"); the same threat again with the stakes no higher; "he decided" with no act from it in the next episode; a new trouble from nowhere, not caused by the last move; backstory where evidence half opened was due. Where the format has no cliff, the end lands the story's result.
+- **The cliff**, where the format has one (story-rules § 4; a serial's episode, never one story's or one moment's; in a web series, by `extras[season-beats].series`: none in an episodic one, the tag's in a hybrid): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. It is not a false one: people gasping with no new fact and no one's standing changed; a promise of more with nothing in it ("this is only the beginning"); the same threat again with the stakes no higher; "he decided" with no act from it in the next episode; a new trouble from nowhere, not caused by the last move; backstory where evidence half opened was due. Where the format has no cliff, the end lands the story's result.
+- **Acts and storylines**, where the episode has an act grid (a web series: its acts and storylines in the Episode's `extras[season-beats]`): each act-out is an event (information or power changes hands) and isn't called off right after the break; the A storyline runs through every act; each storyline the episode names moves or pays (a runner may pay only in the tag); the last act brings no new information.
 - **Shape**: an episode longer than the Story's `pacing.mid_hook_after` (micro-drama: 2:30) has a mid hook; scenes are few enough for the length; two scenes in the same place in a row show time or movement between them.
 - **Pacing**: the length the lines and actions need, by `pacing`, fits the episode's target; something visible changes every `pacing.change_seconds` (micro-drama: 15–30 s); no long run of lines without an action, and no long run of actions with no line; no stretch of speech longer than `pacing.speech_seconds` (micro-drama: about fifteen seconds) without a break.
 - **What is shown**: actions a camera can take (not "his eyes flicker" with nothing following, not "she didn't even glance"); a person who takes something takes it from someone; slow motion and close-ups not leaned on.
@@ -101,11 +102,11 @@ For the findings the creator picks: read the passage and what it depends on; inv
 
 ## 8. Hand-off
 
-For a serial: write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts. Write its `viewer` beside it: what the viewer knows by then that the characters may not, and the reveals still open, each with the episode it is due. The next run starts from both.
+For a serial: write each Episode's `handoff` at its end: each lead's goal, relationships, body, what they know, who holds what, open debts, and in a web series the season storylines left open. Write its `viewer` beside it: what the viewer knows by then that the characters may not, and the reveals still open, each with the episode it is due. The next run starts from both.
 
 ## What it fills
 
-Findings (`check` `continuity.<kind>` for the six join kinds and the delays, and `review.<kind>` for one episode's and the broken promises; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff` and `viewer`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
+Findings (`check` `continuity.<kind>` for the six join kinds and the delays, and `review.<kind>` for one episode's, its acts and storylines, and the broken promises; `severity`; `evidence`; target plan, episode or range; what fails, the strengths to keep, the reach of a fix); each Episode's `handoff` and `viewer`; the script, only in step 7 and only on the creator's word. The verdict goes to the chat and the workspace.
 
 ---
 
