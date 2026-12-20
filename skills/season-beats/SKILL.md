@@ -43,6 +43,8 @@ When the Story has a beat sheet (`beats`), use its beats and positions: it is th
 
 Give the catalyst, the midpoint, all-is-lost and the break into three each an episode of its own. Group the episodes into acts by the breaks. A conflict closes within thirty episodes at most; a longer season is a run of conflicts, each with its own close, inside the acts.
 
+**A long serial** (more than about thirty episodes) is planned in arcs first, by `arc-plan`: the Story's arcs (`story show` lists them, each with its run and goal). Then this skill doesn't lay out the whole season at once: it places the acts at arcs' ends and works on the batch `arc-plan` laid out (at most ten episodes of the current arc), with the arc's goal as that stretch's spine and the tails the last batch left as its first episode's opening. When a long season has no arcs yet, say so in a line and propose running `arc-plan` first.
+
 **Stop**: show the season map (beat → episodes, the acts) and wait for the creator's yes or changes before going on.
 
 ## 3. Each episode
