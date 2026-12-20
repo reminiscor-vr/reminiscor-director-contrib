@@ -61,3 +61,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+The act grid, the act-outs, the A/B/C lines, who knows what and the shape of a short season (§ 9) follow the method of `sw-series-structure`: its four-act function chain with the cold open and the tag, the act-out forms and the rules for them, the cliffhanger rule that an act-out grows from a character's jeopardy, the four information tools, the A/B/C/runner definitions and weaving rules, and the six-episode season shape with its contained episode.
+
+The source is [jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills) at commit `81110874ee98d4415f86efb8310e06b0e778e2d9`, its `plugins/screenwriting/skills/sw-series-structure/SKILL.md` and `reference.md` (in Chinese), under the MIT licence below. Its own NOTICE says the licence covers the repository's original work, not the quotations from screenwriting books and scripts it carries. **What we changed:** method only, in our own words: none of its text, quotations, page and scene counts, show examples or tables is taken; its broadcast page anchors, commercial breaks, writers' room and production parts are left out; the grid is given as shares of a 5–15-minute episode, and it reads and writes the Story instead of an outline document.
+
+**Nothing of it runs.** The skill's folder has no scripts. Elsewhere in the repository (read as data, not carried): `tools/check-skills.py` checks each skill's front matter and that its relative links resolve, reading local files only, with no network, `eval` or `exec`.
+
+```
+MIT License
+
+Copyright (c) 2026 Terry Jia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

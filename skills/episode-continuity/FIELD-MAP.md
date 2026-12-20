@@ -25,6 +25,7 @@ The one-episode review's source keeps a ledger of set-ups, people, props and rul
 | a reveal the viewer already had staged as a surprise for them; a planted reveal past its episode with nothing paid; a reveal the arc holds shown before its arc | finding `continuity.viewer`, target the plan or episode, `evidence` a short quote | Staged twice or shown early **warning**; never paid by the season's end **error**. |
 | a broken promise | finding `review.stupid-to-lose` / `.enemy-spared` / `.promise-unpaid` / `.win-taken`, target the plan or episode | Always **error**. |
 | a failing kind of one episode | finding `review.opening` / `.cliff` / `.shape` / `.pacing` / `.shown` / `.inner-voice` / `.lines` / `.doubter`, target the plan or episode | A false cliff is `review.cliff`, **warning**. |
+| an act-out with no event or called off after the break; the A storyline missing from an act; a storyline named and not moved; new information in the last act (an episode with an act grid) | finding `review.acts` / `review.storylines`, target the episode | **warning**. |
 | a finding's observation, why it may hurt, the experience to improve | the finding's text | |
 | the strengths a fix must keep, how far a fix may reach, what to recheck | `extras[episode-continuity]` on the Finding | |
 | levels of the source (P0 / P1 / P2) | error / warning / note | |
