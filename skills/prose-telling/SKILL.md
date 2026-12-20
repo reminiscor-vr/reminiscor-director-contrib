@@ -16,7 +16,8 @@ Another telling of the same Story: the text a reader reads, not the film a viewe
 Read the Story before every step (story-rules § 2):
 
 - `story show <p>`: the language (prose is written in it), the market, the format and unit (`extras["story-skills"]`), the logline, the beat sheet `beats`, the final image and throughline (`extras["story-beats"]`), the script's version ("script vN", or "no script yet"), the characters with `role`, `voice`, `aliases` and `notes`, places, props and their Variants, the `facts` (an "Adaptation" part left by `source-intake`, a "Sources" part), and `extras["prose-telling"]` from an earlier run: the telling agreed.
-- `script show <p> --episode N` for each Episode a chapter is written for: its synopsis, `Hook:` and `Cliff:`, scenes and plans where they exist; the Episode's `handoff` and `viewer`, its `extras["story-beats"]` (the beats, the Story Spine), and its `extras["prose-telling"]` (the chapter written before).
+- `script show <p> --episode N` for each Episode a chapter is written for: its section of the script only (synopsis, `Hook:` and `Cliff:`, scenes and plans where they exist).
+- `episode show <p> N` for the same Episode: its `handoff` and `viewer`, its `extras["story-beats"]` (the beats, the Story Spine), and its `extras["prose-telling"]` (the chapter written before). The chapter is read here and only here: `script show` gives the script's text, never an Episode's extras.
 - `story findings <p>`: earlier `prose-telling.*` findings and those the creator marked intended.
 - The source text, when the Story is an adaptation: the text the creator gave (`source-intake` named it in `facts`, part "Adaptation"; its digest is in `story workspace <p> --skill source-intake`). Read it for what happened and how people speak, never as a style to copy unless the creator asks.
 
@@ -256,7 +257,7 @@ On the creator's word, and only then, join the chapters into one Markdown file i
 …
 ```
 
-Read every chapter from the Story right before export (each Episode's `extras["prose-telling"]` in Episode order, then any in the settings' `chapters`), never from the workspace or from memory. Name a missing chapter in a line, and leave a gap rather than write it then. The file is a copy: the Story stays the source, and a later change to a chapter is made in the Story and exported again. Write only that one file, and say its path.
+Read every chapter from the Story right before export (`episode show <p> N` for each Episode, its `extras["prose-telling"]`, in Episode order, then any in the settings' `chapters`), never from the workspace or from memory. Name a missing chapter in a line, and leave a gap rather than write it then. The file is a copy: the Story stays the source, and a later change to a chapter is made in the Story and exported again. Write only that one file, and say its path.
 
 ## What it fills
 

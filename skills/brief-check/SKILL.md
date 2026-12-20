@@ -15,7 +15,7 @@ It checks the spot against the brief, never against a platform's ad review: it n
 
 ## 0. The Story first
 
-Read `story show <p>` (the brief in `extras["ad-brief"]`, the format in `extras["story-skills"]`, the language, the episode length, `pacing`, characters, props), `script show <p> --episode 1` (the spot, with its plans if cut, its synopsis and `Hook:`, its `extras[spot-script]`), and `story findings <p>` (earlier `brief.*` findings, the ones marked intended, and the program's own checks). Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
+Read `story show <p>` (the brief in `extras["ad-brief"]`, the format in `extras["story-skills"]`, the language, the episode length, `pacing`, characters, props), `script show <p> --episode 1` (the spot, with its plans if cut, its synopsis and `Hook:`), `episode show <p> 1` (its `extras[spot-script]`), and `story findings <p>` (earlier `brief.*` findings, the ones marked intended, and the program's own checks). Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
 
 **No brief.** Without `extras["ad-brief"]`, there is nothing to check against: say so in one line and offer the brief step. A brief missing its proposition, its call to action or its mandatory list is checked for what it has; the gap is said in the chat, never filled by guessing.
 

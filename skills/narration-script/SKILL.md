@@ -13,7 +13,7 @@ In a narrated story the narrator's words carry the story and the pictures open u
 
 ## 0. The Story first
 
-Read `story show <p>` (the format and unit in `extras["story-skills"]`, the language, `pacing`, the beat sheet `beats`, characters with their `voice`, places, props, `facts`, threads) and `script show <p> --episode N` (the synopsis, `Hook:` where there is one, the Episode's `extras[story-beats]`: the beats, the final image, the Story Spine). Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
+Read `story show <p>` (the format and unit in `extras["story-skills"]`, the language, `pacing`, the beat sheet `beats`, characters with their `voice`, places, props, `facts`, threads) and `script show <p> --episode N` (the synopsis, `Hook:` where there is one), `episode show <p> N` (the Episode's `extras[story-beats]`: the beats, the final image, the Story Spine). Note the revision. Coming back, read what changed since the last landing (story-rules § 2).
 
 **The unit** (story-rules § 1): a narrated story is mostly **one story** (a tale, an explainer of a few minutes), sometimes **one moment** (a 30-second fact or fable). A channel's run of such stories is several Episodes, each its own story: write one at a time. A serial told by a narrator takes this skill per episode, with the season's hook and cliff from its map.
 
