@@ -1,0 +1,26 @@
+# A reminiscor-director plugin: a Word document (.docx) as Markdown, so the
+# Canvas shows it as text like any other document. No AI, nothing leaves the
+# computer.
+
+[plugin]
+name = "docx"
+description = "A Word document (.docx) as Markdown, shown on the Canvas like any text, no AI"
+run = "uv"
+entry = "docx2md"
+
+[plugin.meta]
+license = "Apache-2.0"   # mammoth is BSD-2-Clause, markdownify is MIT
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+ram_gb = 1
+gpu = "none"
+disk_gb = 0.1
+
+[[commands]]
+name = "to-md"
+description = "A .docx as Markdown: headings, bold and italic, lists, tables, links and footnotes; each picture a marked place"
+takes = { document = "file:docx" }
+returns = { markdown = "file:md", words = "number" }
