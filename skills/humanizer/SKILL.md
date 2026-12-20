@@ -27,6 +27,7 @@ This skill is the de-AI step of a Story. It edits the Story's text, never its st
 **What it protects**, on top of "What to protect" below:
 
 - The script's fixed shape, character for character: `# Act` and `## Episode N: title` headings, plan number lines (`### 06.03 · 0:05 · kitchen-night · day 3`), `With:` lines, `Cue:` lines, speaker names and their delivery marks (`Papa (voice, phone):`), subject ids. The text inside `On screen: "…"` is what a shot will show: change it only when it is plainly machine-made, and keep its length.
+- In a spot, the call to action, the mandatory lines and disclosures, and every claim about the product stay as the brief (`extras["ad-brief"]`) has them, in substance and in length: § 16 below trims praise, never a backed claim or the ask.
 - A narrator's lines in a narrated story are its main text: edit them as lines, but keep the cue word a delivery mark names (`reveal on "punched"`) in the line, at its place, and never turn a sourced claim into a vaguer or stronger one.
 - The story. Never add a fact, an event, a reason or a detail of the world, even one that "you know to be true" (step 2 of "How to edit" doesn't apply here): a missing detail is the writer's to add, so ask, or leave a finding.
 - A character's way of speaking. Dialogue is the character's voice, not the writer's: read their `voice` and keep their fragments, slang, repetitions and mistakes. Treat a line as a chat message (see "Voice"): leave it alone unless it carries a chatbot's moves no person in that scene would make.

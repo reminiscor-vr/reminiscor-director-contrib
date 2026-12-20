@@ -21,6 +21,7 @@ For each episode to write, read `story show <p>` (characters with their `voice` 
 - **Only a rough idea**: settle the causality with the creator in the chat first, then write.
 - **A draft of the creator's**: keep their voice; change only what they asked for. Tidying the draft (or taking the de-AI out of it) must not flatten it.
 - **A story told by a narrator** (a tale, an explainer, a documentary short, where the voice over the pictures carries it): that is `narration-script`'s; say so in a line and ask before going on.
+- **A spot** (a commercial, a brand film, a product video, written to a brief): that is `spot-script`'s; say so in a line and ask before going on.
 - **A messy draft**: keep the words as they are and fix only the shape. Show the creator what changed, the pure shape changes apart from anything that changes meaning (a speaker, the order, a fact, a cause, an attitude, the subtext). Write only after they say yes.
 
 Ask before any turn that would rewrite the core plot. Never invent exact numbers, records, procedures or mechanisms the Story doesn't hold.
