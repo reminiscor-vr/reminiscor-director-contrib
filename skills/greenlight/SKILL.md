@@ -1,6 +1,6 @@
 ---
 name: greenlight
-description: Take a creator's idea (or a few) for a vertical short-drama season to a go or no-go: where it will play, the engine and its fresh twist, eight axes scored 0–5 with GO PILOT, REVISE or STOP, the biggest risk and the cheapest test, then a premise and a three-episode pilot that proves it. Use when the creator starts from an idea rather than a text, asks which of several ideas to make, or wants to know if an idea can carry a season.
+description: Take a creator's idea (or a few) for a story to a go or no-go, built for a serial such as a vertical short-drama season: where it will play, the engine and its fresh twist, eight axes scored 0–5 with GO PILOT, REVISE or STOP, the biggest risk and the cheapest test, then a premise and a three-episode pilot that proves it. Use when the creator starts from an idea rather than a text, asks which of several ideas to make, or wants to know if an idea can carry a season.
 ---
 
 # greenlight

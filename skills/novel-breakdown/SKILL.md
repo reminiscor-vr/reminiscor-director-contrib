@@ -1,6 +1,6 @@
 ---
 name: novel-breakdown
-description: Break a novel or long story the creator holds into what a vertical season can be cut from: chapter by chapter what changes, story units that each make one full round, payoffs ranked, characters and world rules with evidence, each unit judged for the screen, and episode candidates with what the viewer brings in and takes out. Use after source-intake has settled whose story it is and what to keep, when the creator wants the text cut into episodes.
+description: Break a novel or long story the creator holds into what a Story can be cut from (a vertical season, a film…): chapter by chapter what changes, story units that each make one full round, payoffs ranked, characters and world rules with evidence, each unit judged for the screen, and episode candidates with what the viewer brings in and takes out. Use after source-intake has settled whose story it is and what to keep, when the creator wants the text cut into episodes.
 ---
 
 # novel-breakdown
@@ -99,7 +99,7 @@ When a stretch can't play cause, action and consequence in the time the format g
 
 ## What it fills
 
-The script's episodes as candidates: `## Episode N: title` with its `>` synopsis (goal, who opposes, the turn), `Hook:` and `Cliff:`; characters (`role`, `aliases` merged on evidence, `notes` with first appearance and turns), places and props that carry the story; `facts` ("World": rules, powers, factions, bound objects, with their chapters); Threads from setup and payoff pairs and the threads-to-be source-intake left, now by episode; `extras[novel-breakdown]` on each Episode (chapters, units, screen judgement, brings in, promise paid, pressure left, carrier change) and on Story settings (the range covered, the frame of the whole); findings `breakdown.*` (prose-only cuts, chapters skipped, risks, a frame the text argues against).
+The script's episodes as candidates: `## Episode N: title` with its `>` synopsis (goal, who opposes, the turn), `Hook:` and `Cliff:` where the format has them; characters (`role`, `aliases` merged on evidence, `notes` with first appearance and turns), places and props that carry the story; `facts` ("World": rules, powers, factions, bound objects, with their chapters); Threads from setup and payoff pairs and the threads-to-be source-intake left, now by episode; `extras[novel-breakdown]` on each Episode (chapters, units, screen judgement, brings in, promise paid, pressure left, carrier change) and on Story settings (the range covered, the frame of the whole); findings `breakdown.*` (prose-only cuts, chapters skipped, risks, a frame the text argues against).
 
 ---
 

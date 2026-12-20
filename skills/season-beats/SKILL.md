@@ -1,6 +1,6 @@
 ---
 name: season-beats
-description: Lay Save the Cat's beats over a whole season of a vertical micro-drama and inside each episode at once - which episode carries the catalyst, the midpoint, all-is-lost; each episode's inner beats, its opening hook from seven kinds, the cliff it ends on from five forms, and the emotional debt it leaves. Use when outlining a season, placing the beats, hooks and cliffs, or checking an outline's shape.
+description: Lay Save the Cat's beats over a whole season of a serial (a vertical micro-drama, a web series) and inside each episode at once - which episode carries the catalyst, the midpoint, all-is-lost; each episode's inner beats, its opening hook from seven kinds, the cliff it ends on from five forms, and the emotional debt it leaves. Use when outlining a serial's season, placing the beats, hooks and cliffs, or checking an outline's shape.
 ---
 
 # season-beats
@@ -15,7 +15,7 @@ Follow [story-rules.md](../story-rules.md) over anything below. Where each resul
 
 ## 1. What it starts from
 
-Read `story show <p>` and `script show <p>` first: the logline and characters, the episodes and threads already mapped, the format target, and the beat sheet in Story settings (`beats`), set by the Story's template. Coming back, read what changed since the last landing (story-rules § 2). The season's size is episodes and their length. The size may still be open (it is decided while the story is made): then propose one from the story and its length, marked **proposed**, and say what it trades (more episodes: more hooks to pay; fewer: less room for the middle).
+Read `story show <p>` and `script show <p>` first: the logline and characters, the episodes and threads already mapped, the format target, and the beat sheet in Story settings (`beats`), set by the Story's template. Coming back, read what changed since the last landing (story-rules § 2). This skill is for a serial, whose episodes open on a hook and end on a cliff: when the Story's format (story-rules § 1) is one story told in one piece, say so in a line and ask the creator before going on. The numbers below (when the hook lands, how often something changes, when an episode needs a mid hook) are the Story's `pacing` (story-rules § 1); micro-drama's are in brackets. The season's size is episodes and their length. The size may still be open (it is decided while the story is made): then propose one from the story and its length, marked **proposed**, and say what it trades (more episodes: more hooks to pay; fewer: less room for the middle).
 
 Done when the logline, the leads and a size (given or proposed) are on the table.
 
@@ -52,13 +52,13 @@ Inside each episode, a short grid by its length, as shares of it:
 - up to 60 s: **hook, set-up, catalyst, struggle, climax, ending hook**;
 - 1–3 min: **hook, set-up with the save-the-cat moment, catalyst, choice, midpoint, the villain's pressure, dark night, climax, ending hook**.
 
-The seconds of the hook and of the cliffhanger stay the writer's: give shares, and let the script set the plans. A longer episode (past about two and a half minutes) also needs a **mid hook** near its half: new information, a new threat or half a reversal that raises the price. It must not outshine the cliff.
+The seconds of the hook and of the cliffhanger stay the writer's: give shares, and let the script set the plans. An episode longer than the Story's `pacing.mid_hook_after` (micro-drama: 2:30) also needs a **mid hook** near its half: new information, a new threat or half a reversal that raises the price. It must not outshine the cliff.
 
-Every 15–30 seconds something visible changes: the stakes, the evidence, who stands where.
+Every `pacing.change_seconds` (micro-drama: 15–30 s) something visible changes: the stakes, the evidence, who stands where.
 
 ## 4. The hook
 
-Each episode opens straight on a peak of conflict or on something wrong, in its first three seconds. Seven kinds:
+Each episode opens straight on a peak of conflict or on something wrong, within its first `pacing.hook_seconds` (micro-drama: three seconds). Seven kinds:
 
 1. **Life or death**: the hero is thrown into an emergency in the first frame.
 2. **Humiliation**: the opposition attacks something concrete of the hero's (their work, their place, their name) in front of others, so we know at once whom to root for.

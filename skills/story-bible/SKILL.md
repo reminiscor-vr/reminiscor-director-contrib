@@ -1,6 +1,6 @@
 ---
 name: story-bible
-description: Build a short-drama season's bible from a premise, a treatment or a broken-down source - the story core and its knot, the engine that escalates it, world rules, characters as two-way leverage with their arcs and voices, looks, places and props, the secrets and set-ups with who knows what - and the season's episode map, each episode with its goal, opposition, turn, hook, cliff and hand-off. Use after the idea or the source is settled, before episode scripts are written.
+description: Build a Story's bible (a serial's season, a film…) from a premise, a treatment or a broken-down source - the story core and its knot, the engine that escalates it, world rules, characters as two-way leverage with their arcs and voices, looks, places and props, the secrets and set-ups with who knows what - and the episode map, each episode with its goal, opposition, turn, hook, cliff (where the format has them) and hand-off. Use after the idea or the source is settled, before episode scripts are written.
 ---
 
 # story-bible
@@ -80,7 +80,7 @@ Text on a prop the camera will read is one of: exact words, layout only, blank, 
 
 ## 6. The episode map
 
-For each episode: what the hero pushes to change (**goal**), the opposition's leverage and its push-back (**conflict**), the visible act that flips it (**turn**), the peak and what it pays, the **hook** that opens it, the **cliff** it ends on (or a soft landing), and the **hand-off**: the concrete facts handed to the next opening (who knows what, who holds what, who stands where, relations, a half-finished act). An episode carries only what it moves; it doesn't repeat the last one's state.
+For each episode: what the hero pushes to change (**goal**), the opposition's leverage and its push-back (**conflict**), the visible act that flips it (**turn**), the peak and what it pays, the **hook** that opens it and the **cliff** it ends on (or a soft landing), where the format has them (story-rules § 4), and the **hand-off**: the concrete facts handed to the next opening (who knows what, who holds what, who stands where, relations, a half-finished act). An episode carries only what it moves; it doesn't repeat the last one's state.
 
 **The shape of an episode**: it opens on the situation the last hand-off left → a crisis forces action → the counter-strike and its cost → a staged payoff → a new decision, danger or question → a clean stop. Feed before you hook: pay this episode's result first, then grow the next danger out of it.
 
@@ -110,7 +110,7 @@ Four beats that are not the same: a **reveal** (information only), a **reversal*
 
 ## What it fills
 
-`facts` ("Brief", "Core", "Engine": escalation table, world rules, theme); characters (`role`, `aliases`, `voice`, `notes`: the eight pivots, relationships as leverage, backstory layers, arc), their looks as Variants; places and props with what never changes, their changing states as Variants; Threads for secrets and set-ups (kind `question` or `object` or `expectation`, ends by episode), with who knows in the Episodes' `handoff`; the episode map in the script: `# Act` headings, `## Episode N: title`, `>` synopsis (goal, who opposes, the turn, in 2–3 sentences), `Hook:`, `Cliff:`; each Episode's `handoff`; `extras[story-bible]` on Episodes (peak and payoff, the reversal used), on Threads (truth and cover, evidence layers) and on Story settings (the rhythm defaults, proposed); findings `bible.*` for gaps it couldn't close.
+`facts` ("Brief", "Core", "Engine": escalation table, world rules, theme); characters (`role`, `aliases`, `voice`, `notes`: the eight pivots, relationships as leverage, backstory layers, arc), their looks as Variants; places and props with what never changes, their changing states as Variants; Threads for secrets and set-ups (kind `question` or `object` or `expectation`, ends by episode), with who knows in the Episodes' `handoff`; the episode map in the script: `# Act` headings, `## Episode N: title`, `>` synopsis (goal, who opposes, the turn, in 2–3 sentences), `Hook:`, `Cliff:` where the format has them; each Episode's `handoff`; `extras[story-bible]` on Episodes (peak and payoff, the reversal used), on Threads (truth and cover, evidence layers) and on Story settings (the rhythm defaults, proposed); findings `bible.*` for gaps it couldn't close.
 
 ---
 

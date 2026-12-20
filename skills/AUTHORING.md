@@ -63,6 +63,8 @@ Before the PR, every line holds:
 - [ ] **No acceptance flag**: landed and not undone is accepted.
 - [ ] It writes scenes, not plans; Claude cuts them.
 - [ ] It writes nothing about a paywall.
+- [ ] Its rhythm numbers (when the hook lands, how often something changes, the longest speech, when a mid hook is due) are the Story's `pacing` keys, named with micro-drama's value beside them, never numbers of its own (story-rules § 1).
+- [ ] It writes `Hook:` and `Cliff:` only where the format has them (story-rules § 4).
 - [ ] Findings carry `check`, `severity` (error / warning / note), `evidence` and a target.
 - [ ] It names every Story field it fills, in SKILL.md and FIELD-MAP.md alike.
 

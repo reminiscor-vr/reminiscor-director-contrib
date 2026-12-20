@@ -42,12 +42,12 @@ Also across the joins: numbers and countdowns add up from one episode to the nex
 
 ## 4. Each episode on its own
 
-Then read each episode alone, as a viewer meets it. Mark each kind **holds**, **at risk**, **fails** or **not checked**.
+Then read each episode alone, as a viewer meets it. Its numbers are the Story's `pacing` (story-rules § 1); micro-drama's are in brackets. Mark each kind **holds**, **at risk**, **fails** or **not checked**.
 
 - **The opening**: the first lines show conflict or something wrong; no waking up, idle talk, recap or narrator's backstory; no voice-over or monologue in the first seconds.
-- **The cliff**: the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it.
-- **Shape**: a long episode (past about two and a half minutes) has a mid hook; scenes are few enough for the length; two scenes in the same place in a row show time or movement between them.
-- **Pacing**: the length the lines and actions need, by `pacing`, fits the episode's target; something visible changes every 15–30 seconds; no long run of lines without an action, and no long run of actions with no line; no stretch of speech longer than about fifteen seconds without a break.
+- **The cliff**, where the format has one (story-rules § 4): the episode ends on a cut at a peak, as its `Cliff:` line says, with no monologue just before it. Where it has none, the end lands the story's result.
+- **Shape**: an episode longer than the Story's `pacing.mid_hook_after` (micro-drama: 2:30) has a mid hook; scenes are few enough for the length; two scenes in the same place in a row show time or movement between them.
+- **Pacing**: the length the lines and actions need, by `pacing`, fits the episode's target; something visible changes every `pacing.change_seconds` (micro-drama: 15–30 s); no long run of lines without an action, and no long run of actions with no line; no stretch of speech longer than `pacing.speech_seconds` (micro-drama: about fifteen seconds) without a break.
 - **What is shown**: actions a camera can take (not "his eyes flicker" with nothing following, not "she didn't even glance"); a person who takes something takes it from someone; slow motion and close-ups not leaned on.
 - **Inner voice and narration**: few and short (one inner monologue, two in a long episode; one short narration line), never two in a row, never carrying exposition or abstract feeling.
 - **Lines**: short clauses, plain words for jargon (or its stakes said plainly), no term asked about before it was introduced, no line repeated word for word from an earlier episode, delivery marks that can be played, not stock phrases.

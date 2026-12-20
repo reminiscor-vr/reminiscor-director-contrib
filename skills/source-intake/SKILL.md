@@ -1,6 +1,6 @@
 ---
 name: source-intake
-description: Take a text the creator brings (a novel, a chapter, a long role-play chat, a synopsis, a draft script) into a Story: whose story it is, how ready it is for the screen (graded A, B, C, D or D0), what to keep, merge or cut, before any cutting into episodes. Use when the creator starts from an existing text rather than an idea, or asks whether a text can become a vertical series.
+description: Take a text the creator brings (a novel, a chapter, a long role-play chat, a synopsis, a draft script) into a Story: whose story it is, how ready it is for the screen (graded A, B, C, D or D0), what to keep, merge or cut, before any cutting into episodes. Use when the creator starts from an existing text rather than an idea, or asks whether a text can become a vertical series, a film or another format.
 ---
 
 # source-intake
