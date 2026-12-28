@@ -32,7 +32,7 @@ The source keeps a book as its own files (`story.md`, `style-sheet.md`, `charact
 | an unallowed invention; a name matching nothing; a POV or tense slip; a character's lines against their `voice` | finding `prose-telling.invented` / `.name` / `.pov` / `.voice` | **warning** |
 | a chapter older than the script (`script_v` behind); a passage the line edit would change | finding `prose-telling.stale` / `.line` | **note** |
 | the whole review's verdict | the chat; the workspace | Never a finding. |
-| the exported book (`# title`, then `## chapter title` and text per chapter, in Episode order) | one `.md` file in the folder the creator names | Only on the creator's word; a copy, never read back. |
+| the exported book (`# title`, then `## chapter title` and text per chapter, in Episode order; or, when the creator asks for continuous text, the chapters' texts with `---` between them and no chapter headings) | one `.md` file in the folder the creator names | Only on the creator's word; a copy, never read back. |
 
 Every finding has its `evidence` (a short quote from the chapter, and from the Story for a contradiction), the Episode as target (`episode:N`), and the smallest fix in its text. Nothing goes into the script, plans, takes or the settings' `beats`; nothing is written about a paywall.
 
