@@ -1,0 +1,24 @@
+# A reminiscor-director plugin: text written by another model (Grok, DeepSeek,
+# Kimi, Qwen, GPT, Claude…) through ComfyUI's OpenRouter partner node, run as
+# a `text` generation. No program of its own: the director runs the workflow
+# with the creator's Comfy account, prices it and shows the Run card. The
+# request is a Prompt card, the answer the next version of another.
+
+[plugin]
+name = "llm-text"
+description = "Text from another model (Grok, DeepSeek, Kimi, Qwen, GPT, Claude) via OpenRouter, request and answer as Prompt cards"
+
+[plugin.meta]
+license = "Apache-2.0"
+homepage = "https://github.com/reminiscor-vr/reminiscor-director-contrib"
+
+[requires]
+plugin_api = 1
+systems = ["mac-arm64", "linux-x64", "windows-x64"]
+gpu = "none"
+
+[[comfy.workflows]]
+file = "workflows/openrouter.json"
+name = "openrouter"
+description = "a text answer from a model on OpenRouter (Grok, DeepSeek, Kimi, Qwen, GLM, GPT, Claude, Gemini, Muse; gen_model) to the request in PARM_PROMPT, with a system prompt (gen_system_prompt), as a Prompt"
+serves = { kinds = ["text"] }

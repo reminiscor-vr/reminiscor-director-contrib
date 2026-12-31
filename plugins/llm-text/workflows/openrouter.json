@@ -1,0 +1,41 @@
+{
+  "1": {
+    "inputs": {
+      "value": ""
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "PARM_PROMPT"
+    }
+  },
+  "2": {
+    "inputs": {
+      "prompt": [
+        "1",
+        0
+      ],
+      "model": "x-ai/grok-4.5",
+      "model.reasoning_effort": "off",
+      "seed": 0,
+      "system_prompt": "You write for a film project. Answer with the text that was asked for and nothing else: no preface, no notes about what you did, no questions back, no code fences. Write in the language of the request unless it names another."
+    },
+    "class_type": "OpenRouterLLMNode",
+    "_meta": {
+      "title": "GEN_TEXT"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": [
+        "2",
+        0
+      ],
+      "filename_prefix": "text/llm",
+      "format": "md"
+    },
+    "class_type": "SaveText",
+    "_meta": {
+      "title": "RESULT_TEXT"
+    }
+  }
+}
