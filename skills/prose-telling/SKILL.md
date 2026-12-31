@@ -257,6 +257,22 @@ On the creator's word, and only then, join the chapters into one Markdown file i
 …
 ```
 
+That is the default. When the creator asks for the book as one continuous text, without chapter division, leave out the chapters' `## <title>` headings and put a scene break between chapters instead:
+
+```markdown
+# <the Story's title>
+
+<chapter 1's text>
+
+---
+
+<chapter 2's text>
+
+…
+```
+
+Without that word, export with the headings.
+
 Read every chapter from the Story right before export (`episode show <p> N` for each Episode, its `extras["prose-telling"]`, in Episode order, then any in the settings' `chapters`), never from the workspace or from memory. Name a missing chapter in a line, and leave a gap rather than write it then. The file is a copy: the Story stays the source, and a later change to a chapter is made in the Story and exported again. Write only that one file, and say its path.
 
 To read and edit the chapters in a document, kept in step with the Story: `reminiscor-director plugin guide prose`.
