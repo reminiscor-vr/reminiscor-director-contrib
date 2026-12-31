@@ -1,0 +1,39 @@
+{
+  "1": {
+    "inputs": {
+      "value": ""
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "PARM_PROMPT"
+    }
+  },
+  "4": {
+    "inputs": {
+      "string_a": "Test twin: no model ran. The request was:",
+      "string_b": [
+        "1",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Echo the request"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": [
+        "4",
+        0
+      ],
+      "filename_prefix": "text/llm",
+      "format": "md"
+    },
+    "class_type": "SaveText",
+    "_meta": {
+      "title": "RESULT_TEXT"
+    }
+  }
+}

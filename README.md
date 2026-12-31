@@ -12,6 +12,7 @@ Each folder under `plugins/` is one plugin.
 | [ytdlp](plugins/ytdlp) | A video or only its sound from a link (YouTube and other sites) as a project asset, a stretch of it if asked; [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Deno for YouTube, both installed with the plugin |
 | [docx](plugins/docx) | A Word document (.docx) as Markdown, so the Canvas shows it as text and the story skills read it: headings, lists, tables, links; each picture a marked place; [mammoth](https://github.com/mwilliamson/python-mammoth) (BSD-2) and [markdownify](https://github.com/matthewwithanm/python-markdownify) (MIT), no AI |
 | [timeline](plugins/timeline) | A multitrack edit of clips as in DaVinci Resolve (cut, trim, move, overlay, speed, copy and paste, markers) in an editor page it opens in the browser, saved as JSON and rendered to MP4 by ffmpeg, no AI |
+| [llm-text](plugins/llm-text) | Text written by another model (Grok, DeepSeek, Kimi, Qwen, GLM, GPT, Claude…) through ComfyUI's OpenRouter partner node, as a paid `text` generation: the request and the answer are Prompt cards on the Canvas; no program, one workflow |
 
 Recipes (plugin API 3, [reminiscor-vr/seedance_director#370](https://github.com/reminiscor-vr/seedance_director/issues/370)):
 
