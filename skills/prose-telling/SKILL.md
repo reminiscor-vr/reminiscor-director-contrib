@@ -275,6 +275,8 @@ Without that word, export with the headings.
 
 Read every chapter from the Story right before export (`episode show <p> N` for each Episode, its `extras["prose-telling"]`, in Episode order, then any in the settings' `chapters`), never from the workspace or from memory. Name a missing chapter in a line, and leave a gap rather than write it then. The file is a copy: the Story stays the source, and a later change to a chapter is made in the Story and exported again. Write only that one file, and say its path.
 
+To read and edit the chapters in a document, kept in step with the Story: `reminiscor-director plugin guide prose`.
+
 ## What it fills
 
 The Story settings' `extras["prose-telling"]` (the telling: POV, tense, distance and voice with an approved sample, length per chapter, dialogue punctuation with a tagged example, what the prose may invent; and `chapters`, by Episode number, only while an Episode has no record); each Episode's `extras["prose-telling"]` (`title`, `text`, `words`, `script_v`); findings `prose-telling.*` in review-only runs; new subjects or aliases and facts only as proposals landed on the creator's word; and, on the creator's word, one exported `.md` file outside the Story. The script, plans and takes are never touched.
